@@ -2,281 +2,1450 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WELL ROXX STORE: Android apps, ISOs and open source from checked developers</title>
-<meta name="description" content="WELL ROXX STORE is a free community app store and creator hub. Download Android apps, custom Linux ISOs and open source code from checked developers.">
-<meta name="keywords" content="Android apps, APK download, Linux ISO, open source code, app store, developers, Well Roxx">
-<meta property="og:title" content="WELL ROXX STORE"><meta property="og:description" content="Community app store and creator hub for Android apps, ISOs and source code.">
-<meta name="theme-color" content="#0B0B0F">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WellROXX Store — Gaming Developer Hub</title>
+<link rel="icon" type="image/png" href="logo.png">
 <style>
-:root{--bg:#0B0B0F;--nav:#101015;--card:#16161D;--line:#2A2A35;--neon:#D9B15B;--gold:#F3D58E;--red:#FF2A4B}
-body{background:var(--bg);color:#F1F5F9;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:inset 0 1px 0 #ffffff0a}
-.btn{padding:.45rem .9rem;border-radius:10px;font-weight:700;font-size:12px;border:1px solid var(--line);background:#1d1d27;display:inline-flex;align-items:center;gap:.35rem}
-.pri{background:linear-gradient(135deg,#F3D58E,#C9963A);color:#1a1305;border-color:#C9963A}
-.gld{background:#d4af3722;color:var(--gold);border-color:#d4af3766}
-.red{background:#ff2a4b22;color:#ff6b80;border-color:#ff2a4b66}
-.grn{background:#10b98122;color:#34d399;border-color:#10b98166}
-.inp{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.55rem .75rem;font-size:13px;outline:none}
-.inp:focus{border-color:var(--neon)}
-.side.on{background:#D9B15B1f;border-left:3px solid var(--neon);color:var(--neon)}
-.tab.on{color:var(--neon);border-bottom:2px solid var(--neon)}
-.chip.on{background:#D9B15B22;border-color:var(--neon);color:var(--neon)}
-.nb::-webkit-scrollbar{display:none}.nb{scrollbar-width:none}
-.sw{width:38px;height:22px;border-radius:99px;background:#334155;position:relative;cursor:pointer;flex:none}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
-.sw.on{background:var(--neon)}.sw.on::after{left:19px}
-.ring{border:2.5px solid var(--red);border-radius:50%;padding:2px;position:relative;flex:none}
-.ring i{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:var(--red);font-style:normal;font-size:8px;font-weight:800;padding:0 5px;border-radius:5px}
-:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+  :root {
+    --bg-main: #0e0e10;
+    --bg-card: #151518;
+    --bg-card-hover: #1c1c21;
+    --bg-input: #1f1f24;
+    --border: rgba(255,255,255,0.08);
+    --border-copper: rgba(217,119,69,0.45);
+    --accent: #d97745;
+    --accent-light: #e88d5d;
+    --accent-soft: rgba(217,119,69,0.14);
+    --text-main: #f4f4f6;
+    --text-muted: #9a9aa2;
+    --text-dim: #666670;
+    --live-red: #ef4444;
+    --ok-green: #22c55e;
+    --blue-tick: #38bdf8;
+    --radius: 16px;
+    --nav-h: 64px;
+    --header-h: 62px;
+    --sidebar-w: 228px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Malayalam", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* App Shell — Mobile first (9:16) */
+  .app-shell {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding-top: var(--header-h);
+    padding-bottom: calc(var(--nav-h) + 20px);
+    position: relative;
+    background: var(--bg-main);
+  }
+
+  /* Header */
+  .top-header {
+    position: fixed;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 480px;
+    height: var(--header-h);
+    background: rgba(14,14,16,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px;
+    z-index: 120;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #241913, #121215);
+    border: 1px solid var(--border-copper);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: var(--accent-light); font-size: 16px;
+    overflow: hidden; flex-shrink: 0;
+  }
+  .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .brand-name { font-weight: 700; font-size: 15px; letter-spacing: 0.2px; }
+  .brand-sub { font-size: 10px; color: var(--accent-light); display: block; line-height: 1.1; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 12px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    color: var(--text-main); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; position: relative;
+  }
+  .icon-btn:hover { border-color: var(--border-copper); }
+  .dot-badge {
+    position: absolute; top: 7px; right: 7px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg-card);
+  }
+  .signin-btn {
+    height: 36px; padding: 0 14px; border-radius: 999px;
+    background: var(--accent-soft); border: 1px solid var(--border-copper);
+    color: var(--accent-light); font-size: 12px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 6px;
+  }
+  .signin-btn.signed {
+    background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.4); color: #86efac;
+  }
+
+  /* Bottom Nav (Mobile) */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 480px;
+    height: var(--nav-h);
+    background: rgba(14,14,16,0.95);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    z-index: 120;
+  }
+  .nav-item {
+    background: none; border: none; color: var(--text-muted);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; font-size: 10px; font-weight: 500; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .nav-item.active { color: var(--accent-light); }
+  .nav-item svg { width: 20px; height: 20px; }
+
+  /* Desktop Sidebar (hidden on mobile) */
+  .sidebar-nav { display: none; }
+
+  /* Views */
+  .view { display: none; padding: 14px; }
+  .view.active { display: block; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card-copper {
+    background: linear-gradient(145deg, rgba(217,119,69,0.11), var(--bg-card));
+    border-color: var(--border-copper);
+  }
+  .section-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 6px 0 10px;
+  }
+  .section-title { font-size: 14px; font-weight: 700; color: var(--text-main); }
+  .section-link { font-size: 12px; color: var(--accent-light); background: none; border: none; cursor: pointer; }
+  .disclaimer { font-size: 11.5px; line-height: 1.5; color: #c7b5aa; }
+  .disclaimer strong { color: var(--accent-light); }
+
+  /* Live Now */
+  .live-row {
+    display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .live-row::-webkit-scrollbar { display: none; }
+  .live-item {
+    flex: 0 0 76px; text-align: center; cursor: pointer; text-decoration: none; color: inherit;
+  }
+  .live-ring {
+    width: 62px; height: 62px; margin: 0 auto 6px; border-radius: 50%;
+    padding: 3px; background: var(--live-red);
+    position: relative;
+  }
+  .live-avatar {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: #1f1f24; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; color: #fff; border: 2px solid var(--bg-main);
+  }
+  .live-pill {
+    position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
+    background: var(--live-red); color: #fff; font-size: 8.5px; font-weight: 800;
+    padding: 1px 6px; border-radius: 999px; letter-spacing: 0.4px;
+    border: 1.5px solid var(--bg-main);
+  }
+  .live-name { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Chips */
+  .chip-row {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; padding: 7px 14px; border-radius: 999px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    color: var(--text-muted); font-size: 12px; font-weight: 500; cursor: pointer;
+  }
+  .chip.active {
+    background: var(--accent-soft); border-color: var(--border-copper); color: var(--accent-light);
+  }
+
+  /* Responsive Grids */
+  .apps-grid, .channels-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .home-top-grid {
+    display: block;
+  }
+
+  /* App Card */
+  .app-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .app-item:hover { background: var(--bg-card-hover); border-color: rgba(217,119,69,0.28); }
+  .app-icon {
+    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    background: linear-gradient(135deg, #272220, #16161a);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: var(--accent-light); font-size: 18px;
+    overflow: hidden;
+  }
+  .app-info { flex: 1; min-width: 0; }
+  .app-name { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .app-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .badge-assured {
+    font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+    background: rgba(34,197,94,0.14); color: #86efac; border: 1px solid rgba(34,197,94,0.3);
+  }
+  .badge-soon {
+    font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); color: var(--text-dim); border: 1px solid var(--border);
+  }
+  .btn {
+    border: none; border-radius: 10px; padding: 8px 14px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-copper { background: var(--accent); color: #fff; }
+  .btn-copper:hover { background: var(--accent-light); }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+  .btn-danger { background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.35); color: #fca5a5; }
+  .btn-green { background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.35); color: #86efac; }
+  .btn-full { width: 100%; padding: 11px; }
+
+  /* Grayed Out / Disabled */
+  .disabled-box { opacity: 0.45; pointer-events: none; filter: grayscale(1); }
+  .soon-wrap {
+    border: 1px dashed rgba(255,255,255,0.16);
+    border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    background: rgba(255,255,255,0.02);
+  }
+  .soon-overlay { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+
+  /* Forms */
+  .input, .textarea, .select {
+    width: 100%; background: var(--bg-input); border: 1px solid var(--border);
+    color: var(--text-main); border-radius: 11px; padding: 10px 12px;
+    font-size: 12.5px; margin-bottom: 10px; outline: none; font-family: inherit;
+  }
+  .input:focus, .textarea:focus, .select:focus { border-color: var(--border-copper); }
+  .label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; display: block; font-weight: 600; }
+
+  /* Banner Grid */
+  .banner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .banner-slot {
+    aspect-ratio: 16/9; border-radius: 10px; background: var(--bg-input);
+    border: 1px dashed rgba(255,255,255,0.18); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-size: 10px; color: var(--text-muted);
+    overflow: hidden; text-align: center; padding: 4px;
+  }
+
+  /* Sub Tabs */
+  .sub-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 14px; scrollbar-width: none; }
+  .sub-tabs::-webkit-scrollbar { display: none; }
+  .sub-tab {
+    flex: 0 0 auto; padding: 8px 14px; border-radius: 10px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .sub-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Chat */
+  .chat-box { max-height: 56vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .chat-msg {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 12px; font-size: 12.5px;
+  }
+  .chat-msg.pinned { border-color: var(--border-copper); background: rgba(217,119,69,0.08); }
+  .chat-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; }
+  .chat-author { font-weight: 700; font-size: 11.5px; color: var(--accent-light); }
+  .chat-time { font-size: 10px; color: var(--text-dim); }
+  .chat-actions { display: flex; gap: 10px; margin-top: 6px; }
+  .chat-act { font-size: 10.5px; color: var(--text-muted); background: none; border: none; cursor: pointer; }
+  .chat-composer { display: flex; gap: 8px; align-items: center; }
+  .chat-composer .input { margin-bottom: 0; }
+
+  /* Stats Grid */
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  .stat-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .stat-val { font-size: 20px; font-weight: 800; color: var(--accent-light); }
+  .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .tick { color: var(--blue-tick); font-weight: 800; font-size: 12px; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+    display: none; align-items: flex-end; justify-content: center; z-index: 200;
+  }
+  .modal-backdrop.center { align-items: center; padding: 16px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+    background: #141417; border: 1px solid var(--border);
+    border-radius: 20px 20px 0 0; padding: 18px 18px 24px;
+  }
+  .modal-backdrop.center .modal-sheet { border-radius: 20px; }
+  .modal-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+  .close-btn { background: none; border: none; color: var(--text-muted); font-size: 22px; cursor: pointer; }
+  .toast {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+    background: #232328; color: #fff; border: 1px solid var(--border-copper);
+    padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    z-index: 300; display: none; white-space: nowrap;
+  }
+  .toast.show { display: block; }
+
+  /* ================= DESKTOP 16:9 RESPONSIVE LAYOUT ================= */
+  @media (min-width: 900px) {
+    .app-shell {
+      max-width: 1440px;
+      padding-top: var(--header-h);
+      padding-left: var(--sidebar-w);
+      padding-bottom: 32px;
+    }
+    .top-header {
+      left: 0; transform: none; max-width: none; width: 100%;
+      padding: 0 24px;
+    }
+    .bottom-nav { display: none; }
+    .sidebar-nav {
+      display: flex; flex-direction: column; gap: 6px;
+      position: fixed; top: var(--header-h); left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: #111114;
+      border-right: 1px solid var(--border);
+      padding: 18px 12px;
+      z-index: 110;
+    }
+    .sidebar-btn {
+      width: 100%; border: 1px solid transparent; background: transparent;
+      color: var(--text-muted); padding: 11px 14px; border-radius: 12px;
+      display: flex; align-items: center; gap: 12px;
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease; text-align: left;
+    }
+    .sidebar-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .sidebar-btn:hover { background: var(--bg-card); color: var(--text-main); }
+    .sidebar-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--border-copper);
+      color: var(--accent-light);
+    }
+    .view { padding: 24px 28px; max-width: 1180px; }
+    .home-top-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+    .apps-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .channels-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .modal-backdrop { align-items: center; padding: 20px; }
+    .modal-sheet { border-radius: 20px; max-width: 560px; }
+    .toast { bottom: 28px; }
+  }
+  @media (min-width: 1280px) {
+    .apps-grid { grid-template-columns: repeat(3, 1fr); }
+  }
 </style>
 </head>
 <body>
-<!--
- WELL ROXX STORE, phase 1 (UI only).
- All data is sample data held in browser memory. Nothing is saved after reload.
- Real Google sign-in, uploads, chat, reports and the owner check arrive in phase 2 (Supabase + GitHub Releases).
- The owner check in this file is for show only. Do not publish this file as the live site before phase 2.
- To use your logo: paste its image link or data: address into LOGO below.
--->
-<div id="store">
-<div class="md:flex min-h-screen">
-  <aside class="hidden md:flex flex-col w-60 fixed h-full border-r z-40" style="background:var(--nav);border-color:var(--line)">
-    <div class="p-4 flex items-center gap-3 cursor-pointer" onclick="go('home')"><span id="lg1"></span>
-      <div><div class="font-bold text-sm" style="color:var(--gold)">WELL ROXX STORE</div><div class="text-[10px]" style="color:var(--neon)">BETA</div></div></div>
-    <nav id="side" class="flex-1 text-sm"></nav>
-    <div class="p-4 text-[11px] text-slate-500">Terms &amp; Policies · Version 2.6 Beta</div>
+
+<div class="app-shell">
+  <!-- Header -->
+  <header class="top-header">
+    <div class="brand" onclick="switchView('home')">
+      <div class="brand-logo" id="siteLogoBox"><img src="logo.png" alt="WellROXX Store" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=&quot;font-weight:900;color:#d4af37;letter-spacing:-1px;&quot;>WR</span>';" /></div>
+      <div>
+        <div class="brand-name">WellROXX Store</div>
+        <span class="brand-sub" id="roleBadge">Visitor</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="openInboxModal()" title="Direct Messages">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button class="icon-btn" onclick="openNotifModal()" title="Notifications">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="dot-badge"></span>
+      </button>
+      <button class="signin-btn" id="authBtn" onclick="openAuthModal()">Sign in</button>
+    </div>
+  </header>
+
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar-nav">
+    <button class="sidebar-btn active" data-view="home" onclick="switchView('home')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="sidebar-btn" data-view="chat" onclick="switchView('chat')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>Live Chat</span>
+    </button>
+    <button class="sidebar-btn" data-view="search" onclick="switchView('search')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+      <span>Search</span>
+    </button>
+    <button class="sidebar-btn" data-view="channels" onclick="switchView('channels')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3l-4 4-4-4"/></svg>
+      <span>Channels</span>
+    </button>
+    <button class="sidebar-btn" data-view="studio" onclick="switchView('studio')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+      <span>Studio</span>
+    </button>
   </aside>
-  <div class="flex-1 md:ml-60 min-h-screen pb-20 md:pb-6">
-    <header class="sticky top-0 z-30 flex items-center gap-2 px-3 md:px-6 py-2.5 border-b" style="background:#101015ee;backdrop-filter:blur(10px);border-color:var(--line)">
-      <span class="md:hidden cursor-pointer" id="lg2" onclick="go('home')"></span>
-      <input id="q" class="inp !rounded-full flex-1 max-w-xl" placeholder="Search apps, ISOs, creators" onkeydown="if(event.key==='Enter')search()">
-      <button id="adminBtn" class="btn gld hidden" onclick="openAdmin()">Admin</button>
-      <button class="relative btn !p-2 !rounded-full" onclick="go('notif')" aria-label="Notifications"><span id="bellI"></span><span id="nc" class="absolute -top-1 -right-1 w-4 h-4 rounded-full text-[9px] flex items-center justify-center" style="background:var(--red)"></span></button>
-      <button id="acct" class="btn" onclick="openSign()">Sign in</button>
-    </header>
-    <main id="main" class="p-3 md:p-6 max-w-6xl mx-auto"></main>
+
+  <!-- HOME VIEW -->
+  <section id="view-home" class="view active">
+    <div class="home-top-grid">
+      <div>
+        <div class="card card-copper">
+          <div class="disclaimer">
+            <strong>SAFETY &amp; STORAGE NOTICE:</strong> ഈ സൈറ്റിൽ വലിയ APK/ISO ഫയലുകൾ നേരിട്ട് ഹോസ്റ്റ് ചെയ്യുന്നില്ല. ഓരോ ആപ്പിന്റെയും <strong>Install</strong> ബട്ടൺ ക്ലിക്ക് ചെയ്യുമ്പോൾ ഡെവലപ്പറുടെ ഒഫീഷ്യൽ <strong>GitHub</strong> പേജിലേക്ക് പോകും. <strong>Assured</strong> ബാഡ്ജ് ഉള്ളവ ഓണർ പരിശോധിച്ചവയാണ്.
+          </div>
+        </div>
+        <div class="section-head">
+          <span class="section-title">Live now (YouTube)</span>
+          <span class="badge-assured">Auto-Link</span>
+        </div>
+        <div class="live-row" id="liveRow"></div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <span class="section-title">Suggested Ads</span>
+          <span class="section-link" id="adCounter">1 / 3</span>
+        </div>
+        <div class="card" id="suggestedAdCard"></div>
+      </div>
+    </div>
+
+    <div class="chip-row" id="homeChips">
+      <button class="chip active" onclick="filterHome('All', this)">All</button>
+      <button class="chip" onclick="filterHome('Games', this)">Games</button>
+      <button class="chip" onclick="filterHome('Tools', this)">Tools</button>
+      <button class="chip" onclick="filterHome('ISO', this)">ISO / OS</button>
+      <button class="chip" onclick="filterHome('Photos', this)">Photos</button>
+    </div>
+
+    <div class="section-head">
+      <span class="section-title">Featured Apps &amp; Builds</span>
+      <span class="section-link" onclick="switchView('search')">See all</span>
+    </div>
+    <div class="apps-grid" id="homeAppsList"></div>
+  </section>
+
+  <!-- CHAT VIEW -->
+  <section id="view-chat" class="view">
+    <div class="section-head">
+      <span class="section-title">Live Chat</span>
+      <span class="section-link" id="chatRoleHint">View only (Sign in to chat)</span>
+    </div>
+    <div id="chatModBar" style="display:none; margin-bottom:10px;">
+      <button class="btn btn-danger" onclick="clearChat()">Clear Chat (Mod)</button>
+    </div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="chat-composer">
+      <input class="input" id="chatInput" placeholder="Write a message..." />
+      <button class="btn btn-copper" onclick="sendChat()">Send</button>
+    </div>
+  </section>
+
+  <!-- SEARCH VIEW -->
+  <section id="view-search" class="view">
+    <input class="input" id="searchInput" placeholder="Search apps, channels, GitHub releases..." oninput="renderSearch()" />
+    <div class="chip-row">
+      <button class="chip active" onclick="setSearchCat('All', this)">All</button>
+      <button class="chip" onclick="setSearchCat('Games', this)">Games</button>
+      <button class="chip" onclick="setSearchCat('Tools', this)">Tools</button>
+      <button class="chip" onclick="setSearchCat('ISO', this)">ISO</button>
+      <button class="chip" onclick="setSearchCat('Channels', this)">Channels</button>
+    </div>
+    <div class="apps-grid" id="searchResults"></div>
+  </section>
+
+  <!-- CHANNELS VIEW -->
+  <section id="view-channels" class="view">
+    <div class="section-head">
+      <span class="section-title">Developer Channels (Limit: 100)</span>
+      <span class="badge-assured" id="devCountBadge">3 / 100</span>
+    </div>
+    <div class="channels-grid" id="channelsList"></div>
+  </section>
+
+  <!-- STUDIO / OWNER VIEW -->
+  <section id="view-studio" class="view">
+    <div id="studioGate"></div>
+    <div id="studioContent" style="display:none;">
+      <div class="sub-tabs" id="studioTabs"></div>
+      <div id="studioBody"></div>
+    </div>
+  </section>
+
+  <!-- Bottom Nav (Mobile) -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="home" onclick="switchView('home')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" data-view="chat" onclick="switchView('chat')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>Chat</span>
+    </button>
+    <button class="nav-item" data-view="search" onclick="switchView('search')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+      <span>Search</span>
+    </button>
+    <button class="nav-item" data-view="channels" onclick="switchView('channels')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3l-4 4-4-4"/></svg>
+      <span>Channels</span>
+    </button>
+    <button class="nav-item" data-view="studio" onclick="switchView('studio')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+      <span>Studio</span>
+    </button>
+  </nav>
+</div>
+
+<!-- MODALS -->
+<div class="modal-backdrop center" id="authModal">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span>Google Sign-In</span>
+      <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
+    </div>
+    <div id="authBody"></div>
   </div>
 </div>
-<nav id="bot" class="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-6 border-t text-[10px] text-center" style="background:var(--nav);border-color:var(--line);padding-bottom:env(safe-area-inset-bottom)"></nav>
+
+<div class="modal-backdrop" id="appModal">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span id="appModalTitle">App Details</span>
+      <button class="close-btn" onclick="closeModal('appModal')">&times;</button>
+    </div>
+    <div id="appModalBody"></div>
+  </div>
 </div>
-<div id="adm" class="hidden min-h-screen"></div>
-<div id="modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-end md:items-center justify-center p-3"><div id="mbox" class="card w-full max-w-md p-4 max-h-[90vh] overflow-y-auto"></div></div>
-<div id="toast" class="hidden fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-xl text-xs font-bold text-center" style="background:#0f2a22;border:1px solid #10b981;color:#6ee7b7"></div>
+
+<div class="modal-backdrop" id="channelModal">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span id="channelModalTitle">Channel</span>
+      <button class="close-btn" onclick="closeModal('channelModal')">&times;</button>
+    </div>
+    <div id="channelModalBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="notifModal">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span>Notifications</span>
+      <button class="close-btn" onclick="closeModal('notifModal')">&times;</button>
+    </div>
+    <div id="notifBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="inboxModal">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span>Direct Messages</span>
+      <button class="close-btn" onclick="closeModal('inboxModal')">&times;</button>
+    </div>
+    <div id="inboxBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop center" id="adminReqModal">
+  <div class="modal-sheet" style="text-align:center; border-color:var(--border-copper);">
+    <div style="font-size:16px; font-weight:800; color:var(--accent-light); margin-bottom:8px;">Admin Request</div>
+    <p style="font-size:13px; color:var(--text-main); margin-bottom:14px;">ഓണർ നിങ്ങളെ <strong>WellROXX Admin</strong> ആക്കാൻ ക്ഷണിച്ചിട്ടുണ്ട്. അക്സെപ്റ്റ് ചെയ്യുന്നുണ്ടോ?</p>
+    <div id="adminVerifyStep" style="display:none; text-align:left; margin-bottom:12px;">
+      <label class="label">Verify Gmail</label>
+      <input class="input" id="reqGmailInput" placeholder="Enter your Gmail" />
+      <label class="label">Admin PIN</label>
+      <input class="input" id="reqPinInput" placeholder="Enter Owner PIN" />
+      <button class="btn btn-copper btn-full" onclick="confirmAdminInvite()">Verify &amp; Activate Admin</button>
+    </div>
+    <div id="adminChoiceBtns" style="display:flex; gap:12px; justify-content:center;">
+      <button class="btn btn-danger" style="flex:1; padding:12px;" onclick="declineAdminInvite()">&times; Decline</button>
+      <button class="btn btn-green" style="flex:1; padding:12px;" onclick="showAdminVerifyStep()">&#10003; Accept</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-const LOGO='data:image/png;base64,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';
-if(LOGO){const l=document.createElement('link');l.rel='icon';l.href=LOGO;document.head.appendChild(l)}
-const OWNER='wrgofficialgamerlive@gmail.com';
-const $=s=>document.querySelector(s);
-const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const IC={home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',chat:'M4 5h16v11H9l-5 4z',live:'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10',search:'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM16 16l5 5',tv:'M3 6h18v12H3zM8 21h8',up:'M12 16V4M7 9l5-5 5 5M4 20h16',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',folder:'M3 6h7l2 2h9v11H3z',flag:'M5 21V4h12l-2 4 2 4H5',globe:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'};
-const I=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="${IC[n]}"/></svg>`;
-const BR={
-wr:'<rect width="48" height="48" fill="#0B0B0F"/><circle cx="24" cy="24" r="20" fill="none" stroke="#D4AF37" stroke-width="3"/><text x="24" y="30" text-anchor="middle" font-size="16" font-weight="900" fill="#D4AF37" font-family="Arial">WR</text>',
-insta:'<defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FDC830"/><stop offset=".5" stop-color="#F5365C"/><stop offset="1" stop-color="#7B2FF7"/></linearGradient></defs><rect width="48" height="48" fill="url(#ig)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/>',
-fb:'<rect width="48" height="48" fill="#1877F2"/><path d="M26 40V26h5l1-6h-6v-4c0-2 1-3 3-3h3V8h-5c-5 0-7 3-7 7v5h-5v6h5v14z" fill="#fff"/>',
-gem:'<rect width="48" height="48" fill="#1E3A8A"/><path d="M7 34a17 17 0 0 1 34 0M12 34a12 12 0 0 1 24 0M17 34a7 7 0 0 1 14 0" fill="none" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round"/>',
-abc:'<rect width="48" height="48" fill="#F59E0B"/><text x="24" y="31" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Arial">ABC</text>',
-shop:'<rect width="48" height="48" fill="#7C3AED"/><path d="M14 18h20l-2 18H16z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M19 18a5 5 0 0 1 10 0" fill="none" stroke="#fff" stroke-width="3"/>',
-iso:'<rect width="48" height="48" fill="#101015"/><circle cx="24" cy="21" r="12" fill="none" stroke="#D9B15B" stroke-width="3"/><circle cx="24" cy="21" r="3.5" fill="#D9B15B"/><text x="24" y="43" text-anchor="middle" font-size="8" fill="#D9B15B" font-family="Arial" font-weight="700">ISO</text>'};
-const logo=(k,s=48)=>(k==='wr'&&LOGO)?`<img src="${LOGO}" alt="" style="width:${s}px;height:${s}px;border-radius:${Math.round(s*.22)}px;object-fit:cover;flex:none">`:`<svg width="${s}" height="${s}" viewBox="0 0 48 48" style="border-radius:${Math.round(s*.22)}px;flex:none;display:block">${BR[k]||BR.iso}</svg>`;
-const CH={
- wr:{n:'Well Roxx Maker',h:'@wellroxxgaming-maker',bio:'Android developer · Custom Linux ISO maker · Modder',fol:'100K',fing:'348',up:12,dl:'482K',ver:1,rate:4.9,live:false,soc:{github:'https://github.com/wellroxxgaming-maker',youtube:'',telegram:'',instagram:'',playstore:''}},
- indie:{n:'IndieDev Studio',h:'@indiedevstudio',bio:'Android apps and tools',up:9,ver:0,rate:4.3,live:true,liveUrl:'https://www.youtube.com/@IndieDevStudio/live',soc:{github:'',youtube:'https://www.youtube.com/@IndieDevStudio',telegram:'',instagram:'',playstore:''}},
- kerala:{n:'Kerala Bus World',h:'@keralabusworld',bio:'Bus simulator skins and mods',up:5,ver:1,rate:4.6,live:false,soc:{github:'',youtube:'',telegram:'',instagram:'',playstore:'https://play.google.com/store/apps'}}};
-const APPS=[
- {id:'a1',n:'Well Roxx Maker',t:'Community utility · v2.4',r:'4.9',sz:'18 MB',ic:'wr',ch:'wr',k:'Tools',ty:'apk+src',lic:'MIT',as:1},
- {id:'a2',n:'Well Roxx OS (ISO)',t:'Custom Linux ISO',r:'4.8',sz:'1.8 GB',ic:'iso',ch:'wr',k:'ISO',ty:'iso',as:1},
- {id:'a3',n:'Instagram',t:'Social',r:'4.5',sz:'14 MB',ic:'insta',ch:'wr',k:'Social',ty:'apk'},
- {id:'a4',n:'Gemini Notebook',t:'Notes and AI',r:'4.4',sz:'42 MB',ic:'gem',ch:'indie',k:'Tools',ty:'apk'},
- {id:'a5',n:'Facebook',t:'Social',r:'4.3',sz:'58 MB',ic:'fb',ch:'wr',k:'Social',ty:'apk'},
- {id:'a6',n:'Kids Learn ABC',t:'Children',r:'4.6',sz:'22 MB',ic:'abc',ch:'indie',k:'Children',ty:'apk'},
- {id:'a7',n:'ShopEasy',t:'Shopping',r:'4.2',sz:'31 MB',ic:'shop',ch:'kerala',k:'Shopping',ty:'apk'}];
-const CATS=['All','Top Games','Shopping','Children','Tools','ISO','Social'];
-const UT=['APK app','Source code','APK + source','ISO','Package (folder)','Video','Short','Photo','Post','Document','Import from another site'];
-const LIC=['MIT (others may reuse)','Apache-2.0 (others may reuse)','GPL-3.0 (reuse must stay open)','CC BY 4.0','All rights reserved (view only)'];
-const FOLD={'APK app':'Apps','APK + source':'Apps','Source code':'Source code','Package (folder)':'Source code','ISO':'ISOs','Video':'Videos','Short':'Shorts','Photo':'Photos','Post':'Posts','Document':'Documents','Import from another site':'Apps'};
-const S={page:'home',user:null,role:null,admin:false,cat:'All',tab:'Apps',pch:'wr',app:null,st:'Upload',ut:'APK app',folder:null,cf:null,at:'Alerts',
- ads:{on:true,home:true,app:true,sp:'a4'},toggles:{beta:true,maint:false,uploads:true},
- disc:'SAFETY AND RISK DISCLAIMER: This site is not 100% risk-free. Every file is checked by the owner, our developers, an automatic safety bot and AI tools, so we take maximum care. Still, there are developers in the world more skilled than us, and some may try to slip something in. Download at your own risk. Files marked Assured were run and tested by the owner. Dating, payment and adult apps are banned.',
- chat:[['Well Roxx Maker','Admin','Welcome to WELL ROXX STORE chat.'],['IndieDev Studio','','Pushed the latest update to GitHub. Tell me about any bugs.'],['Vipin_K','','Is the custom Linux ISO ready?'],['Well Roxx Maker','Admin','It is in the approval queue now.']],
- reviews:[['cyber_dev21','4.5','Smooth install, runs great.'],['Vipin_K','5.0','Verified safe, no ads.']],
- queue:[{id:'q1',name:'custom_rom_v1.0.iso',by:'IndieDev Studio',type:'ISO',size:'1.8 GB',flag:'Waiting for approval'},
-  {id:'q2',name:'insta_plus.apk',by:'NewUser88',type:'APK app',size:'42 MB',flag:'Package name matches Instagram. Same file hash as an earlier upload.'},
-  {id:'q3',name:'cool_tool.apk',by:'ModKing',type:'Import from another site',size:'9 MB',flag:'External import. Source: example.com/cool_tool. Permission claimed.'}],
- reports:[],sites:[{id:'s1',n:'Linux ISO Mirror (sample)',d:'Mirrors of popular open source Linux ISOs.',url:'https://example.org/iso',by:'Well Roxx Maker',ok:1},{id:'s2',n:'Android Mod Tips (sample)',d:'Guides for Android modding.',url:'https://example.org/tips',by:'NewUser88',ok:0}],bot:{dup:true,pkg:true,speed:true,spam:true,notif:true,words:true},myCh:null,adminOK:false,nsent:0,nd:0,rf:null,
- mine:{'Apps':[['Well Roxx Maker v2.4.apk','Live · 482K downloads']],'ISOs':[['custom_rom_v1.0.iso','Waiting for approval']],'Source code':[['well-roxx-maker-src.zip','MIT license']],'Videos':[['THE GAME IS NOT OVER!','48K views']],'Shorts':[],'Photos':[],'Posts':[],'Documents':[]},
- notifs:[['Admin','2 files are waiting for approval','Open the Admin panel to review them.',true],['Admin','Possible copied file: insta_plus.apk','Matches a known app package.',true],['Update','Well Roxx Maker v2.4 is out','Bug fixes and speed improvements.',false]]};
-const isOwner=()=>S.user===OWNER;
-const isDev=()=>!!S.user&&(isOwner()||S.role==='dev');
-const me=()=>S.myCh||(isOwner()?'wr':null);
-const vis=k=>!CH[k].pend||isOwner()||S.myCh===k;
-const tick=c=>CH[c].ver?`<svg width="14" height="14" viewBox="0 0 24 24" style="display:inline;vertical-align:-2px" aria-label="Verified"><circle cx="12" cy="12" r="11" fill="#1D9BF0"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'';
-const av=(c,s=44,live)=>{const o=CH[c];const inner=c==='wr'?logo('wr',s).replace(/border-radius:\d+px/,'border-radius:50%'):`<div style="width:${s}px;height:${s}px;border-radius:50%;background:#2A2A35;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:${s/3}px;color:var(--neon)">${o.n.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>`;
- const b=`<div style="width:${s}px;height:${s}px;border-radius:50%;overflow:hidden;flex:none">${inner}</div>`;return live?`<div class="ring">${b}<i>LIVE</i></div>`:b};
-function kind(u){try{const h=new URL(u).hostname.replace(/^www\./,'');if(/(^|\.)youtube\.com$|^youtu\.be$/.test(h))return'YouTube';if(/(^|\.)instagram\.com$/.test(h))return'Instagram';if(/(^|\.)facebook\.com$|^fb\.watch$/.test(h))return'Facebook';if(h==='t.me'||h==='telegram.me')return'Telegram';if(h==='github.com')return'GitHub';if(h==='play.google.com')return'Play Store'}catch(e){}return null}
-const SK={telegram:'Telegram',youtube:'YouTube',github:'GitHub',instagram:'Instagram',playstore:'Play Store'};
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add('hidden'),3000)}
-function nav(){return[['home','home','Home'],['chat','chat','Chat'],['live','live','Live'],['search','search','Search'],['channels','tv','Channels'],['sites','globe','Sites'],['studio','up','Studio']]}
-function go(p,x){S.page=p;if(p==='app'&&x)S.app=x;if(p==='profile'&&x)S.pch=x;render();scrollTo(0,0)}
-function render(){
- const adm=S.admin&&isOwner()&&S.adminOK;$('#store').classList.toggle('hidden',adm);$('#adm').classList.toggle('hidden',!adm);
- if(adm){renderAdmin();return}
- $('#lg1').innerHTML=logo('wr',40);$('#lg2').innerHTML=logo('wr',36);$('#bellI').innerHTML=I('bell',16);
- const N=nav();
- $('#side').innerHTML=N.map(n=>`<button onclick="go('${n[0]}')" class="side w-full text-left px-5 py-3 flex items-center gap-3 text-slate-400 ${S.page===n[0]?'on':''}">${I(n[1])} ${n[2]}</button>`).join('');
- $('#bot').innerHTML=N.filter(n=>n[0]!=='live').map(n=>`<button onclick="go('${n[0]}')" class="py-2 flex flex-col items-center gap-0.5 ${S.page===n[0]?'text-amber-300':'text-slate-400'}">${I(n[1],20)}${n[2]}</button>`).join('')+'';
- $('#bot').className=$('#bot').className.replace('grid-cols-5','grid-cols-5');
- const nn=S.notifs.filter(x=>x[3]&&(isOwner()||x[0]!=='Admin')).length;$('#nc').textContent=nn;$('#nc').style.display=nn?'flex':'none';
- $('#acct').textContent=S.user?(isOwner()?'Owner':'Account'):'Sign in';$('#adminBtn').classList.toggle('hidden',!isOwner());
- $('#main').innerHTML=(P[S.page]||P.home)();
-}
-const disc=()=>`<div class="rounded-xl p-3 text-[11px] leading-relaxed" style="border:1px solid #d4af3766;background:#d4af3710"><b style="color:var(--gold)">${esc(S.disc)}</b><div class="text-slate-400 mt-1">Uploaders are responsible for their own files. This site is not responsible for them. Please upload honestly.</div></div>`;
-const appCard=a=>`<div class="card p-3 cursor-pointer hover:border-amber-400" onclick="go('app','${a.id}')"><div class="mb-2">${logo(a.ic,48)}</div><div class="font-bold text-xs truncate">${a.n}</div><div class="text-[10px] text-slate-400 truncate">${a.t}</div><div class="text-[10px] mt-1 text-slate-400">${a.r} ★ · ${a.sz}${a.as?' · <span style="color:#34d399">Assured</span>':''}</div></div>`;
-const chCard=c=>`<div class="card p-3 flex items-center gap-3 cursor-pointer hover:border-amber-400" onclick="go('profile','${c}')">${av(c,44,CH[c].live&&CH[c].liveUrl)}<div class="flex-1 min-w-0"><div class="font-bold text-sm truncate">${CH[c].n} ${tick(c)}</div><div class="text-[11px] text-slate-400">${c==='wr'?CH.wr.fol+' followers · ':''}${CH[c].up} uploads</div></div></div>`;
-const rbtn=(w,id)=>`<button class="btn red" onclick="openReport('${w}','${id}')">${I('flag',14)} Report</button>`;
-const sw=(o,k,l)=>`<div class="flex items-center justify-between gap-3 py-2"><span class="text-xs">${l}</span><div class="sw ${S[o][k]?'on':''}" role="switch" tabindex="0" onclick="S['${o}']['${k}']=!S['${o}']['${k}'];render();toast('Saved')"></div></div>`;
-const liveNow=()=>Object.keys(CH).filter(c=>CH[c].live&&CH[c].liveUrl&&!CH[c].pend);
-const liveStrip=()=>{const l=liveNow();return l.length?`<div><div class="text-xs font-bold mb-2">Live now</div><div class="flex gap-4 overflow-x-auto nb pb-3">${l.map(c=>`<a href="${esc(CH[c].liveUrl)}" target="_blank" rel="noopener" class="text-center text-[10px] shrink-0">${av(c,56,true)}<div class="mt-2 w-16 truncate">${CH[c].n}</div></a>`).join('')}</div></div>`:''};
-const sponsor=()=>{if(!S.ads.on||!S.ads.home)return'';const a=APPS.find(x=>x.id===S.ads.sp);if(!a)return'';return`<div><div class="text-[11px] text-slate-400 mb-1">Advertisement · <span class="px-1.5 rounded bg-slate-800">Sponsored</span></div><div class="card p-4 flex items-center justify-between gap-3" style="background:linear-gradient(90deg,#16161D,#101015)"><div class="flex items-center gap-3 cursor-pointer" onclick="go('app','${a.id}')">${logo(a.ic,52)}<div><div class="font-bold text-sm">${a.n}</div><div class="text-xs text-slate-400">${a.t} · ${a.r} ★</div></div></div><button class="btn pri" onclick="go('app','${a.id}')">Install</button></div></div>`};
+const OWNER_EMAIL = "wrgofficialgamerlive@gmail.com";
+const MAX_DEVS = 100;
+const STORE_KEY = "wellroxx_store_prod_v3";
 
-const P={
-home(){const l=APPS.filter(a=>S.cat==='All'||a.k===S.cat);return`<div class="space-y-4">${nbanner()}${disc()}${liveStrip()}
-<div class="flex gap-2 overflow-x-auto nb text-xs">${CATS.map(c=>`<button onclick="S.cat='${c}';render()" class="shrink-0 px-3.5 py-1.5 rounded-full card ${S.cat===c?'!border-amber-400 text-amber-300':''}">${c}</button>`).join('')}<a target="_blank" rel="noopener" href="https://github.com/wellroxxgaming-maker" class="shrink-0 px-3.5 py-1.5 rounded-full card">GitHub: wellroxxgaming-maker ↗</a></div>
-${sponsor()}
-<div><div class="flex justify-between mb-2"><h2 class="font-bold text-sm">Suggested for you</h2><button class="text-xs text-amber-300" onclick="go('search')">See all</button></div><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">${l.map(appCard).join('')||'<div class="text-xs text-slate-400">Nothing in this category yet.</div>'}</div></div></div>`},
-
-app(){const a=APPS.find(x=>x.id===S.app)||APPS[0];const c=CH[a.ch];const more=APPS.filter(x=>x.ch===a.ch&&x.id!==a.id);
- const ad=(S.ads.on&&S.ads.app)?`<div class="text-[11px] text-slate-500">Ad · <a class="underline cursor-pointer" onclick="go('app','${S.ads.sp}')">${APPS.find(x=>x.id===S.ads.sp).n}</a> · Sponsored</div>`:'';
- return`<div class="space-y-4"><button class="text-xs text-slate-400" onclick="go('home')">← Back to apps</button>
-<div class="card p-4"><div class="flex gap-4 items-center flex-wrap">${logo(a.ic,80)}<div class="flex-1 min-w-[160px]"><div class="text-xl font-bold">${a.n}</div><div class="text-xs text-slate-400">${a.t} · ${a.sz} · ${a.r} ★</div>${a.as?'<div class="text-[11px] text-emerald-400 mt-1">Assured: the owner ran and tested this file. Safer to download, but still at your own risk.</div>':'<div class="text-[11px] text-amber-300 mt-1">Approved by the admin. Not run or tested by the owner. Download at your own risk.</div>'}</div>
-<div class="flex gap-2 flex-wrap"><button class="btn pri" onclick="toast('Download starts in phase 2')">Install</button>${a.ty==='apk+src'?`<button class="btn" onclick="toast('Source download starts in phase 2')">Source code</button>`:''}<button class="btn" onclick="navigator.share?navigator.share({title:'${a.n}',url:location.href}):toast('Link copied')">Share</button>${rbtn('app',a.id)}</div></div>
-${a.lic?`<div class="text-[11px] mt-3 text-slate-400">Source license: <b>${a.lic}</b>. Others may reuse the source under this license.</div>`:''}</div>${ad}
-<div><div class="text-xs font-bold mb-2">Uploaded by</div>${chCard(a.ch)}</div>
-${more.length?`<div><div class="text-xs font-bold mb-2">More from ${c.n}</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${more.map(appCard).join('')}</div></div>`:''}
-<div class="card p-4"><div class="font-bold text-sm mb-2">Reviews</div>${S.reviews.map(r=>`<div class="py-2 border-b text-xs" style="border-color:var(--line)"><b style="color:var(--gold)">${esc(r[0])} · ${r[1]} ★</b><div class="text-slate-300">${esc(r[2])}</div></div>`).join('')}<div class="flex gap-2 mt-3"><input id="rv" class="inp" placeholder="Write a review or ask for an update"><button class="btn pri" onclick="addRev()">Post</button></div></div>${disc()}</div>`},
-
-channels(){return`<div class="space-y-3"><h2 class="font-bold">Channels</h2><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${Object.keys(CH).filter(vis).map(chCard).join('')}</div><div class="card p-3 text-xs text-slate-400">Want your own channel? Sign in as a developer, then open Studio to create your channel. New channels go public after the owner approves them, within 24 hours.</div></div>`},
-
-profile(){const id=S.pch,c=CH[id];const T=['Videos','Shorts','Photos','Apps','ISOs','Source code','Documents','Posts'].concat(c.soc.github?['GitHub']:[]);let body='';
- const mine=APPS.filter(a=>a.ch===id);
- if(S.tab==='Apps')body=mine.filter(a=>a.ty!=='iso').length?`<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${mine.filter(a=>a.ty!=='iso').map(appCard).join('')}</div>`:'';
- else if(S.tab==='ISOs')body=mine.filter(a=>a.ty==='iso').length?`<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${mine.filter(a=>a.ty==='iso').map(appCard).join('')}</div>`:'';
- else if(S.tab==='Source code')body=mine.filter(a=>a.lic).length?mine.filter(a=>a.lic).map(a=>`<div class="card p-3 flex items-center gap-3">${logo(a.ic,40)}<div class="flex-1 text-sm font-bold">${a.n}<div class="text-[11px] text-slate-400 font-normal">License: ${a.lic}</div></div><button class="btn" onclick="toast('Source download starts in phase 2')">Download</button></div>`).join(''):'';
- else if(S.tab==='GitHub')body=`<div class="card p-3 flex items-center justify-between gap-2"><div class="text-sm font-bold">${esc(c.soc.github.replace('https://github.com/',''))}</div><div class="flex gap-2"><a class="btn" target="_blank" rel="noopener" href="${esc(c.soc.github)}">Open GitHub ↗</a><a class="btn pri" target="_blank" rel="noopener" href="${esc(c.soc.github)}?tab=repositories">Download</a></div></div>`;
- if(!body)body=`<div class="card p-6 text-center text-xs text-slate-400">No ${S.tab.toLowerCase()} yet. New uploads appear here after approval.</div>`;
- const soc=Object.entries(c.soc).filter(e=>e[1]).map(e=>`<a class="btn" target="_blank" rel="noopener" href="${esc(e[1])}">${SK[e[0]]||e[0]} ↗</a>`).join('');
- return`<div class="space-y-4"><button class="text-xs text-slate-400" onclick="go('channels')">← Channels</button><div class="rounded-2xl h-28 md:h-40 flex items-center justify-center font-black text-lg md:text-xl tracking-widest text-center px-3" style="background:linear-gradient(135deg,#3a2d0c,#0B0B0F 55%,#1a1407);color:var(--gold)">${c.n.toUpperCase()}</div>
-<div class="flex gap-4 items-center flex-wrap">${av(id,80,c.live&&c.liveUrl)}<div class="flex-1 min-w-[180px]"><div class="text-lg font-bold">${c.n} ${tick(id)}</div><div class="text-xs text-slate-400">${c.h}</div><div class="text-xs text-slate-400">${esc(c.bio)}</div><div class="flex gap-5 text-xs mt-2">${id==='wr'?`<span><b>${c.fol}</b> followers</span><span><b>${c.fing}</b> following</span>`:''}<span><b>${c.up}</b> uploads</span>${c.dl?`<span><b>${c.dl}</b> downloads</span>`:''}</div></div>
-<div class="flex gap-2 flex-wrap"><button class="btn pri" onclick="toast('Followed')">Follow</button><button class="btn gld" onclick="toast('Collab request sent')">Collab</button>${rbtn('channel',id)}</div></div>
-<div class="flex gap-2 flex-wrap text-[11px]">${soc||'<span class="text-slate-500">No social links yet.</span>'}</div>
-<div class="flex gap-4 overflow-x-auto nb border-b text-xs" style="border-color:var(--line)">${T.map(t=>`<button class="tab py-2 shrink-0 text-slate-400 ${S.tab===t?'on':''}" onclick="S.tab='${t}';render()">${t}</button>`).join('')}</div>${body}</div>`},
-
-live(){const l=liveNow();return`<div class="space-y-4"><div class="card overflow-hidden"><div class="aspect-video flex items-center justify-center text-center p-6" style="background:#000"><div><div style="color:var(--red)" class="flex justify-center">${I('live',44)}</div><div class="font-bold mt-2">Built-in live streaming is coming soon</div><div class="text-xs text-slate-400 mt-1 max-w-sm">Creators will get one stream key and go live up to 1080p. Lives will not be saved.</div></div></div></div>
-<div class="card p-4"><div class="font-bold text-sm mb-3">Live now from creators</div>${l.length?`<div class="flex gap-5 flex-wrap">${l.map(c=>`<a href="${esc(CH[c].liveUrl)}" target="_blank" rel="noopener" class="text-center text-xs">${av(c,64,true)}<div class="mt-2">${CH[c].n}</div><div class="text-[10px] text-slate-400">${kind(CH[c].liveUrl)} ↗</div></a>`).join('')}</div>`:'<div class="text-xs text-slate-400">Nobody is live right now.</div>'}<div class="text-[11px] text-slate-500 mt-3">Creators add a YouTube, Facebook or Instagram live link in Studio. The site checks the link type automatically and rejects other links.</div></div></div>`},
-
-chat(){return`<div class="grid lg:grid-cols-2 gap-4"><div class="card flex flex-col h-[70vh] lg:h-[520px]"><div class="p-3 border-b font-bold text-sm" style="border-color:var(--line)">Live chat</div>
-<div id="cm" class="flex-1 overflow-y-auto p-3 space-y-3 text-xs">${S.chat.map((m,i)=>`<div class="flex justify-between gap-2"><div><b style="color:${m[1]?'var(--neon)':'#cbd5e1'}">${esc(m[0])}${m[1]?' [Admin]':''}:</b> ${esc(m[2])}</div><button class="text-slate-500" aria-label="Report message" onclick="openReport('chat','msg${i}')">${I('flag',13)}</button></div>`).join('')}</div>
-<div class="p-2.5 border-t flex gap-2" style="border-color:var(--line)"><input id="ci" class="inp" placeholder="Type a message" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn pri" onclick="sendChat()">Send</button></div></div>
-<div class="card p-4 space-y-3"><div class="font-bold text-sm">Comments and app feedback</div>${S.reviews.map(r=>`<div class="rounded-lg p-3 text-xs" style="background:#0B0B0Faa;border:1px solid var(--line)"><b style="color:var(--gold)">${esc(r[0])} · ${r[1]} ★</b><p class="text-slate-300">${esc(r[2])}</p></div>`).join('')}</div></div>`},
-
-sites(){const L=S.sites.filter(x=>x.ok);return`<div class="space-y-4 max-w-3xl"><div><h2 class="font-bold">Sites</h2><div class="text-xs text-slate-400">Websites shared by our developers. They open outside this store.</div></div><div class="rounded-xl p-3 text-[11px]" style="border:1px solid #d4af3766;background:#d4af3710">You leave WELL ROXX STORE when you open a site. The other site may show ads. We check listings, but we are not responsible for other websites.</div>${L.map(x=>`<div class="card p-3 flex items-center gap-3 flex-wrap"><div class="flex-1 min-w-[180px]"><div class="font-bold text-sm">${esc(x.n)}</div><div class="text-xs text-slate-400">${esc(x.d)}</div><div class="text-[11px] text-slate-500 truncate">${esc(x.url)} · shared by ${esc(x.by)}</div></div><button class="btn pri" onclick="openExt('${x.id}')">Open</button>${rbtn('site',x.id)}</div>`).join('')||'<div class="text-xs text-slate-400">No sites yet.</div>'}${isDev()?`<div class="card p-4 space-y-2"><div class="font-bold text-sm">Share a site</div><input id="sn" class="inp" placeholder="Site name"><input id="su" class="inp" placeholder="https://"><textarea id="sd" class="inp" rows="2" placeholder="What is on this site?"></textarea><button class="btn pri" onclick="addSite()">Send for approval</button></div>`:'<div class="text-xs text-slate-400">Developers can share sites after signing in.</div>'}</div>`},
-
-search(){const q=(S.q||'').toLowerCase();const a=APPS.filter(x=>!q||(x.n+x.t+x.k+CH[x.ch].n).toLowerCase().includes(q));const c=Object.keys(CH).filter(vis).filter(k=>!q||(CH[k].n+CH[k].bio).toLowerCase().includes(q));
- return`<div class="space-y-4"><h2 class="font-bold">${q?'Results for "'+esc(S.q)+'"':'Everything on the store'}</h2>${c.length?`<div><div class="text-xs font-bold mb-2">Channels</div><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${c.map(chCard).join('')}</div></div>`:''}<div><div class="text-xs font-bold mb-2">Apps and files</div><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">${a.map(appCard).join('')||'<div class="text-xs text-slate-400">No match. Try another word.</div>'}</div></div></div>`},
-
-notif(){const l=S.notifs.filter(x=>isOwner()||x[0]!=='Admin');return`<div class="space-y-3 max-w-2xl"><h2 class="font-bold">Notifications</h2><div class="card p-3 text-xs flex items-center gap-3"><div class="flex-1">Today: ${S.nsent}${isOwner()?' (no limit for the owner)':' of 10'}. Users and developers get at most 10 notifications a day.</div><button class="btn" onclick="pushN('WELL ROXX STORE','Test notification');render()">Send test</button></div>${l.map(n=>`<div class="card p-3 ${n[3]?'!border-amber-500/50':''}"><div class="text-sm font-bold">${n[1]}</div><div class="text-xs text-slate-400">${n[2]}</div>${n[0]==='Admin'?`<button class="btn mt-2" onclick="S.at='Alerts';openAdmin()">Open Admin panel</button>`:''}</div>`).join('')||'<div class="text-xs text-slate-400">You are all caught up.</div>'}</div>`},
-
-studio(){const T=['Upload','Studio','Profile'];
- let head=`<div class="grid grid-cols-3 gap-1 card p-1 mb-4 text-xs font-bold">${T.map(t=>`<button class="py-2 rounded-lg ${S.st===t?'bg-amber-900/30 text-amber-300':'text-slate-400'}" onclick="S.st='${t}';render()">${t}</button>`).join('')}</div>`;
- if(!isDev())return`<div class="max-w-xl mx-auto">${head}<div class="card p-6 text-center space-y-3"><div class="font-bold">Sign in to upload</div><div class="text-xs text-slate-400">Anyone can browse and download without an account. To upload an app, ISO, source code or video you must sign in as a developer.</div><button class="btn pri" onclick="openSign()">Sign in</button></div></div>`;
- if(!isOwner()&&!S.myCh)return`<div class="max-w-xl mx-auto"><div class="card p-4 space-y-3"><div class="font-bold text-sm">Create your channel</div><div class="text-xs text-slate-400">Your channel goes public only after the owner approves it. This can take up to 24 hours. You can upload once it is approved.</div><input id="cn" class="inp" placeholder="Channel name"><input id="ch" class="inp" placeholder="handle (letters and numbers)"><button class="btn pri" onclick="createCh()">Create channel</button></div></div>`;
- const c=CH[me()];
- if(c.pend)head+=`<div class="card p-3 text-xs mb-3" style="border-color:#d4af3766">Your channel is waiting for the owner's approval. It goes public within 24 hours of approval. Uploads open after that.</div>`;
- if(S.st==='Upload'&&c.pend)return`<div class="max-w-2xl mx-auto">${head}</div>`;
- if(S.st==='Upload'){const lic=['Source code','APK + source','Package (folder)'].includes(S.ut),imp=S.ut==='Import from another site';
-  return`<div class="max-w-2xl mx-auto">${head}<div class="card p-4 space-y-3"><div class="font-bold text-sm">What are you uploading?</div>
-<div class="flex flex-wrap gap-2">${UT.map(t=>`<button class="chip btn ${S.ut===t?'on':''}" onclick="S.ut='${t}';render()">${t}</button>`).join('')}</div>
-<label class="btn w-full justify-center cursor-pointer">${I('up',16)} Choose file${S.ut==='Package (folder)'?' or folder':''}<input type="file" id="uf" class="hidden" ${S.ut==='Package (folder)'?'webkitdirectory multiple':''}></label>
-<input id="un" class="inp" placeholder="Title"><select id="uc" class="inp">${CATS.slice(1).map(x=>`<option>${x}</option>`).join('')}</select><textarea id="ud" class="inp" rows="2" placeholder="Release notes"></textarea>
-${lic?`<select id="ul" class="inp">${LIC.map(x=>`<option>${x}</option>`).join('')}</select>`:''}
-${imp?`<input id="us" class="inp" placeholder="Link to the original site"><label class="flex gap-2 text-xs items-start"><input type="checkbox" id="up2" class="mt-0.5"> I own this file or have permission to share it. I understand the admin will check it.</label>`:''}
-<label class="flex gap-2 text-xs items-center"><input type="checkbox" id="uk"> This is for children</label>${disc()}<button class="btn pri w-full justify-center" onclick="submitUp()">Send for approval</button></div></div>`}
- if(S.st==='Studio'){const F=Object.keys(S.mine);
-  return`<div class="grid lg:grid-cols-2 gap-4 max-w-5xl mx-auto"><div class="lg:col-span-2">${head}</div>
-<div class="card p-4 lg:col-span-2"><div class="font-bold text-sm mb-3">My files</div><div class="grid grid-cols-4 md:grid-cols-4 gap-2">${F.map(f=>`<button class="card p-2 md:p-4 text-center ${S.folder===f?'!border-amber-400':''}" onclick="S.folder=S.folder==='${f}'?null:'${f}';render()"><div class="flex justify-center text-amber-300">${I('folder',26)}</div><div class="text-[10px] md:text-xs mt-1 truncate">${f}</div><div class="text-[10px] text-slate-500">${S.mine[f].length}</div></button>`).join('')}</div>
-${S.folder?`<div class="mt-3 space-y-1">${S.mine[S.folder].map(x=>`<div class="flex justify-between text-xs py-2 border-b" style="border-color:var(--line)"><span>${esc(x[0])}</span><span class="text-slate-400">${esc(x[1])}</span></div>`).join('')||'<div class="text-xs text-slate-400">This folder is empty.</div>'}</div>`:''}</div>
-<div class="card p-4"><div class="font-bold text-sm">Live link</div><div class="text-xs text-slate-400 mb-2">Paste your YouTube, Facebook or Instagram live link. Your profile circle shows LIVE.</div><input id="ll" class="inp" placeholder="https://www.youtube.com/@you/live" value="${esc(c.liveUrl||'')}"><div class="flex gap-2 mt-2"><button class="btn pri" onclick="setLive()">Go live</button><button class="btn red" onclick="endLive()">End live</button></div></div>
-<div class="card p-4"><div class="font-bold text-sm">Daily online time</div><div class="text-xs text-slate-400 mb-2">Developers stay online 30 to 60 minutes a day.</div><div class="h-2 rounded bg-slate-800"><div class="h-2 rounded" style="width:55%;background:var(--neon)"></div></div><div class="text-[11px] mt-1 text-slate-400">Sample: 33 of 60 minutes today</div></div>
-<div class="card p-4"><div class="font-bold text-sm mb-2">Collab requests</div>${['@IndieDevStudio','@KeralaBusWorld'].map(x=>`<div class="flex items-center justify-between py-2 text-xs"><span>${x}</span><span class="flex gap-1"><button class="btn grn" onclick="toast('Accepted')">Accept</button><button class="btn red" onclick="toast('Declined')">Decline</button></span></div>`).join('')}</div>
-<div class="card p-4"><div class="font-bold text-sm">Built-in live stream</div><div class="text-xs text-slate-400 mt-1">Stream key and Start Live appear here when built-in streaming launches.</div><button class="btn mt-2" disabled style="opacity:.5">Coming soon</button></div></div>`}
- const s=c.soc;return`<div class="max-w-2xl mx-auto">${head}<div class="card p-4 space-y-3"><div class="font-bold text-sm">Edit channel</div>
-<div class="flex gap-2 flex-wrap"><button class="btn" onclick="toast('Avatar picker opens in phase 2')">Add avatar</button><button class="btn" onclick="toast('Banner picker opens in phase 2')">Add banner</button></div>
-<div class="grid grid-cols-2 gap-2"><input id="pn" class="inp" placeholder="Channel name" value="${esc(c.n)}"><input id="ph" class="inp" placeholder="@handle" value="${esc(c.h)}"></div><textarea id="pb" class="inp" rows="2" placeholder="Bio">${esc(c.bio)}</textarea>
-<div class="text-xs font-bold">Social links</div>${Object.keys(SK).map(k=>`<input id="s_${k}" class="inp" placeholder="${SK[k]} link" value="${esc(s[k]||'')}">`).join('')}
-<div class="flex gap-2 flex-wrap"><button class="btn pri" onclick="saveProf()">Save channel</button><button class="btn" onclick="go('profile','${me()}')">View my channel</button>${rbtn('channel',me())}</div></div></div>`}
+const DEFAULT_STATE = {
+  siteLogoDataUrl: "",
+  user: null,
+  pendingOwnerOtp: null,
+  ownerVerified: false,
+  homeCat: "All",
+  searchCat: "All",
+  studioTab: "profile",
+  adIndex: 0,
+  apps: [
+    {
+      id: "app1",
+      name: "WellROXX Linux ISO",
+      cat: "ISO",
+      author: "WELL ROXX GAMING",
+      authorEmail: OWNER_EMAIL,
+      assured: true,
+      logo: "W",
+      desc: "Custom lightweight bootable Linux ISO build for PC & recovery installation. Official release hosted on GitHub.",
+      githubUrl: "https://github.com/wellroxx",
+      banners: ["Bootable Recovery", "Fast Desktop", "Open Tools"]
+    },
+    {
+      id: "app2",
+      name: "DriftX Mobile",
+      cat: "Games",
+      author: "Arkin Dev",
+      authorEmail: "arkin@example.com",
+      assured: true,
+      logo: "D",
+      desc: "Low-spec optimized mobile racing build with touch controls. Download directly from GitHub Releases.",
+      githubUrl: "https://github.com",
+      banners: ["Garage UI", "Night Track", "60 FPS Lite"]
+    },
+    {
+      id: "app3",
+      name: "DevLite Toolkit",
+      cat: "Tools",
+      author: "KeralamDevs",
+      authorEmail: "keralam@example.com",
+      assured: false,
+      logo: "T",
+      desc: "Compact utility suite for indie creators and Android testers. Source and releases linked on GitHub.",
+      githubUrl: "https://github.com",
+      banners: ["Inspector", "Logs View", "Export"]
+    }
+  ],
+  channels: [
+    {
+      id: "ch1", name: "WELL ROXX GAMING", handle: "@wellroxx", email: OWNER_EMAIL,
+      verified: true, role: "Owner", bio: "Official WellROXX Store channel — Linux ISO & Android TV launcher builds.",
+      youtubeUrl: "https://www.youtube.com", isLive: true,
+      followers: 100000, followingCount: 349, following: false
+    },
+    {
+      id: "ch2", name: "Arkin Dev", handle: "@arkindev", email: "arkin@example.com",
+      verified: true, role: "Developer", bio: "Mobile racing & Truckers of Europe 3 creator.",
+      youtubeUrl: "https://www.youtube.com", isLive: true,
+      followers: 480, followingCount: 42, following: false
+    },
+    {
+      id: "ch3", name: "KeralamDevs", handle: "@keralamdevs", email: "keralam@example.com",
+      verified: false, role: "Developer", bio: "Indie Android tools and UI experiments.",
+      youtubeUrl: "https://www.youtube.com", isLive: false,
+      followers: 190, followingCount: 18, following: false
+    }
+  ],
+  admins: [],
+  chat: [
+    { id: 1, author: "WELL ROXX GAMING", role: "Owner", text: "Welcome to WellROXX Store! Large builds are linked directly via GitHub.", time: "7:30 PM", pinned: true },
+    { id: 2, author: "Arkin Dev", role: "Developer", text: "New racing banner screenshots uploaded on my channel!", time: "7:42 PM", pinned: false }
+  ],
+  messages: [
+    { id: 1, from: "WELL ROXX GAMING", to: "all", text: "Official notice: Image uploads are limited to 1 MB each (max 3 MB for 3 banners)." }
+  ],
+  notifications: [
+    { id: 1, title: "Owner Broadcast", body: "Welcome to WellROXX Store! Upload photo banners up to 1 MB each.", type: "alert" },
+    { id: 2, title: "Storage Mode", body: "Direct APK/ISO uploads are disabled (Coming Soon). Use GitHub links for app downloads.", type: "info" }
+  ],
+  reports: [
+    { id: 1, target: "KeralamDevs", text: "Check GitHub link description formatting.", ml: "GitHub ലിങ്ക് വിവരണത്തിന്റെ ഫോർമാറ്റിംഗ് പരിശോധിക്കുക." }
+  ]
 };
 
-function search(){S.q=$('#q').value;go('search')}
-function sendChat(){const v=$('#ci').value.trim();if(!v)return;S.chat.push([S.user?'You':'Guest',isOwner()?'Admin':'',v]);render();const c=$('#cm');if(c)c.scrollTop=c.scrollHeight}
-function addRev(){const v=$('#rv').value.trim();if(!v)return;S.reviews.unshift([S.user?'You':'Guest','5.0',v]);render();toast('Posted')}
-function submitUp(){const n=$('#un').value.trim();if(!n)return toast('Add a title first');
- const imp=S.ut==='Import from another site';if(imp){if(!$('#us').value.trim())return toast('Add the link to the original site');if(!$('#up2').checked)return toast('Please confirm you have permission')}
- const flag=imp?'External import. Source: '+$('#us').value.trim()+'. Permission claimed.':'Waiting for approval';
- S.queue.unshift({id:'q'+Date.now(),name:n,by:S.user,type:S.ut,size:'sample',flag});
- S.mine[FOLD[S.ut]].unshift([n,'Waiting for approval']);S.notifs.unshift(['Admin','New upload waiting: '+n,S.ut+' by '+S.user,true]);
- toast('Sent for approval. It stays private until the owner approves.');render()}
-function setLive(){const u=$('#ll').value.trim(),k=kind(u);if(!['YouTube','Facebook','Instagram'].includes(k))return toast('Only YouTube, Facebook or Instagram live links are allowed');CH[me()].live=true;CH[me()].liveUrl=u;render();toast(k+' live link saved. Your profile now shows LIVE.')}
-function endLive(){CH[me()].live=false;CH[me()].liveUrl='';render();toast('Live ended')}
-function saveProf(){const c=CH[me()],o={};for(const k of Object.keys(SK)){const v=$('#s_'+k).value.trim();if(v&&kind(v)!==SK[k])return toast(SK[k]+' link must be a real '+SK[k]+' link');o[k]=v}
- c.n=$('#pn').value.trim()||c.n;c.h=$('#ph').value.trim()||c.h;c.bio=$('#pb').value;c.soc=o;render();toast('Channel saved')}
-function openModal(h){$('#mbox').innerHTML=h;$('#modal').classList.remove('hidden')}
-function closeModal(){$('#modal').classList.add('hidden')}
-$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-function signIn(u,r){S.user=u;S.role=r;closeModal();render();toast('Signed in (sample)')}
-function openSign(){if(S.user)return openModal(`<div class="font-bold mb-1">Signed in</div><div class="text-xs text-slate-400 mb-3">${esc(S.user)}</div><button class="btn red w-full justify-center" onclick="S.user=null;S.role=null;S.admin=false;S.adminOK=false;S.myCh=null;closeModal();go('home')">Sign out</button>`);
- openModal(`<div class="text-center"><div class="font-black text-lg" style="color:var(--gold)">Sign in to WELL ROXX STORE</div><div class="text-xs text-slate-400 mb-3">Use your Google account. Developers need to sign in before they can upload.</div>
- <button class="btn pri w-full justify-center mb-2" onclick="signIn(OWNER,'owner')">Google: owner (sample)</button><button class="btn w-full justify-center mb-2" onclick="signIn('developer@example.com','dev')">Google: developer (sample)</button><button class="btn w-full justify-center" onclick="signIn('visitor@example.com','user')">Google: visitor (sample)</button><div class="text-[11px] text-slate-500 mt-3">Real Google sign-in is added in phase 2.</div></div>`)}
-function openReport(w,id){const R=['Spam or fake information','Inappropriate content or rule break','Copyright or copied file','Live chat abuse','Site bug or wrong link','Other'];
- openModal(`<div class="font-bold mb-2">Report ${w}</div><div class="space-y-2 text-xs">${R.map((r,i)=>`<label class="flex gap-2 items-center"><input type="radio" name="rr" value="${r}" ${i?'':'checked'}>${r}</label>`).join('')}</div><textarea id="rn" class="inp mt-3" rows="3" placeholder="What happened? (optional)"></textarea><div class="text-[11px] text-slate-500 mt-1">Item ID ${esc(id)} is attached automatically.</div><div class="flex gap-2 mt-3"><button class="btn flex-1 justify-center" onclick="closeModal()">Cancel</button><button class="btn pri flex-1 justify-center" onclick="sendRep('${w}','${esc(id)}')">Send report</button></div>`)}
-function sendRep(w,id){const r=document.querySelector('input[name=rr]:checked').value;S.reports.unshift({what:w,id,reason:r,note:$('#rn').value,status:'Pending',ch:w==='channel'?id:(w==='app'?(APPS.find(a=>a.id===id)||{}).ch:null)});S.notifs.unshift(['Admin','New report: '+r,w+' '+id,true]);closeModal();render();toast('Your report was received')}
-function dec(id,d){const q=S.queue.find(x=>x.id===id);S.queue=S.queue.filter(x=>x.id!==id);render();toast(q.name+': '+d)}
+let state = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function fmtCount(n) {
+  if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+  if (n >= 1000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + "K";
+  return String(n);
+}
+function getUploadCountFor(email) {
+  return state.apps.filter(a => a.authorEmail === email).length;
+}
+function getPhotoCountFor(email) {
+  return state.apps.filter(a => a.authorEmail === email && a.cat === "Photos").length;
+}
+function renderSiteLogo() {
+  const box = document.getElementById("siteLogoBox");
+  if (state.siteLogoDataUrl) {
+    box.innerHTML = `<img src="${state.siteLogoDataUrl}" alt="WellROXX Store" />`;
+  } else {
+    box.innerHTML = `<img src="logo.png" alt="WellROXX Store" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=&quot;font-weight:900;color:#d4af37;letter-spacing:-1px;&quot;>WR</span>';" />`;
+  }
+}
+function uploadSiteLogo(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (file.size > 1024 * 1024) {
+    toast("Logo must be under 1 MB");
+    input.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    state.siteLogoDataUrl = reader.result;
+    saveState();
+    renderSiteLogo();
+    toast("Site logo updated!");
+  };
+  reader.readAsDataURL(file);
+}
 
-function renderAdmin(){const A=['Alerts','Approvals','Channels','Sites','Reports','Creators','Bot','Ads','Live links','Settings'];let b='';
- if(S.at==='Alerts')b=S.notifs.filter(n=>n[0]==='Admin').map(n=>`<div class="card p-3"><div class="text-sm font-bold">${esc(n[1])}</div><div class="text-xs text-slate-400">${esc(n[2])}</div></div>`).join('')||'<div class="text-xs text-slate-400">No alerts.</div>';
- if(S.at==='Approvals')b=`<div class="text-xs text-slate-400 mb-2">Nothing becomes public until you approve it.</div>`+(S.queue.map(q=>`<div class="card p-3 text-xs"><div class="font-bold">${esc(q.name)} <span class="text-slate-400 font-normal">${esc(q.type)} · by ${esc(q.by)} · ${q.size}</span></div><div class="${q.flag.startsWith('Waiting')?'text-amber-300':'text-red-300'} my-1">${esc(q.flag)}</div><div class="flex gap-2 flex-wrap"><button class="btn grn" onclick="dec('${q.id}','approved')">Approve</button><button class="btn red" onclick="dec('${q.id}','rejected')">Reject</button><button class="btn" onclick="dec('${q.id}','channel blocked')">Block channel</button></div></div>`).join('')||'<div class="text-xs text-slate-400">The queue is empty.</div>');
- if(S.at==='Reports')b=(S.rf?`<div class="text-xs mb-2">Reports about <b>${esc(CH[S.rf]?CH[S.rf].n:S.rf)}</b> <button class="btn" onclick="S.rf=null;render()">Show all</button></div>`:'')+(S.reports.map((r,i)=>({r,i})).filter(o=>!S.rf||o.r.ch===S.rf).map(({r,i})=>`<div class="card p-3 text-xs"><b>${esc(r.reason)}</b> on ${r.what} <code>${esc(r.id)}</code>${r.ch&&CH[r.ch]?' · channel '+esc(CH[r.ch].n):''}<div class="text-slate-400">${esc(r.note||'No details')}</div><div class="flex gap-2 mt-2 flex-wrap items-center"><span class="text-amber-300">${r.status}</span><button class="btn" onclick="S.reports[${i}].status='Reviewed';render()">Reviewed</button><button class="btn grn" onclick="S.reports[${i}].status='Resolved';render()">Resolved</button><button class="btn red" onclick="S.reports.splice(${i},1);render();toast('Content removed')">Remove content</button>${r.note?`<a class="btn" target="_blank" rel="noopener" href="https://translate.google.com/?sl=auto&amp;tl=ml&amp;op=translate&amp;text=${encodeURIComponent(r.note)}">Translate to Malayalam</a>`:''}</div></div>`).join('')||'<div class="text-xs text-slate-400">No reports.</div>');
- if(S.at==='Creators')b=`<div class="text-xs text-slate-400 mb-2">Only you (the owner) can give the blue tick, edit, message, block or remove channels and files.</div>`+Object.keys(CH).map(k=>`<div class="card p-3 space-y-2"><div class="flex items-center gap-3">${av(k,40)}<div class="flex-1 min-w-0 text-xs"><div class="font-bold text-sm truncate">${CH[k].n} ${tick(k)}${CH[k].blocked?' <span class="text-red-300">blocked</span>':''}${CH[k].pend?' <span class="text-amber-300">waiting</span>':''}</div><div class="text-slate-400">${CH[k].rate} ★ · ${APPS.filter(a=>a.ch===k).length} files · ${S.reports.filter(r=>r.ch===k).length} reports</div></div></div><div class="flex gap-1 flex-wrap"><button class="btn ${CH[k].ver?'':'pri'}" onclick="CH['${k}'].ver=${CH[k].ver?0:1};render();toast('Saved')">${CH[k].ver?'Remove tick':'Verify'}</button><button class="btn" onclick="S.cf=S.cf==='${k}'?null:'${k}';render()">Files</button><button class="btn" onclick="editCh('${k}')">Edit</button><button class="btn" onclick="msgCh('${k}')">Message</button><button class="btn" onclick="S.rf='${k}';S.at='Reports';render()">Reports</button>${k==='wr'?'':`<button class="btn red" onclick="CH['${k}'].blocked=!CH['${k}'].blocked;render();toast('Saved')">${CH[k].blocked?'Unblock':'Block'}</button><button class="btn red" onclick="askRmCh('${k}')">Remove channel</button>`}</div>${S.cf===k?(APPS.filter(a=>a.ch===k).map(a=>`<div class="flex items-center gap-2 text-xs py-1 flex-wrap">${logo(a.ic,28)}<span class="flex-1 truncate">${a.n}</span><button class="btn ${a.as?'grn':''}" onclick="APPS.find(x=>x.id==='${a.id}').as=${a.as?0:1};render()">${a.as?'Assured':'Mark Assured'}</button><button class="btn red" onclick="rmApp('${a.id}')">Remove file</button></div>`).join('')||'<div class="text-xs text-slate-400">No files.</div>'):''}</div>`).join('');
- if(S.at==='Channels'){const pc=Object.keys(CH).filter(k=>CH[k].pend);b=`<div class="text-xs text-slate-400 mb-2">New channels stay hidden until you approve them. Check each one within 24 hours.</div>`+(pc.map(k=>`<div class="card p-3 flex items-center gap-3 flex-wrap">${av(k,40)}<div class="flex-1 text-xs"><div class="font-bold text-sm">${esc(CH[k].n)}</div><div class="text-slate-400">${esc(CH[k].h)}</div></div><button class="btn grn" onclick="delete CH['${k}'].pend;render();toast('Channel approved')">Approve</button><button class="btn red" onclick="rejCh('${k}')">Reject</button></div>`).join('')||'<div class="text-xs text-slate-400">No channels waiting.</div>')}
- if(S.at==='Sites')b=S.sites.map(x=>`<div class="card p-3 text-xs"><div class="font-bold text-sm">${esc(x.n)} ${x.ok?'<span class="text-emerald-400">live</span>':'<span class="text-amber-300">waiting</span>'}</div><div class="text-slate-400">${esc(x.d)}</div><div class="text-slate-500 truncate">${esc(x.url)} · by ${esc(x.by)}</div><div class="flex gap-2 mt-2">${x.ok?'':`<button class="btn grn" onclick="S.sites.find(s=>s.id==='${x.id}').ok=1;render()">Approve</button>`}<button class="btn red" onclick="S.sites=S.sites.filter(s=>s.id!=='${x.id}');render()">Remove</button></div></div>`).join('')||'<div class="text-xs text-slate-400">No sites yet.</div>';
- if(S.at==='Bot')b=`<div class="card p-4"><div class="font-bold text-sm mb-1">Safety bot checks</div><div class="text-[11px] text-slate-400 mb-2">Simple rule checks that flag things for you. You make the final decision.</div>${sw('bot','dup','Same file already uploaded (file hash)')}${sw('bot','pkg','App package matches a known app')}${sw('bot','speed','Upload finished unusually fast or slow')}${sw('bot','spam','Too many uploads in a short time')}${sw('bot','notif','Notification limit: 10 a day for users and developers')}${sw('bot','words','Banned words and categories')}</div><div class="card p-4"><div class="font-bold text-sm mb-2">Recent flags (sample)</div>${['ModKing uploaded 14 files in 10 minutes.','NewUser88: a 42 MB file finished uploading in 3 seconds.','insta_plus.apk has the same file hash as an earlier upload.','Channel name "Instagrarn Official" looks like another brand.'].map(f=>`<div class="py-2 border-b text-xs" style="border-color:var(--line)">${f}</div>`).join('')}</div><div class="text-[11px] text-slate-500">Virus scanning (VirusTotal) is added in phase 2.</div>`;
- if(S.at==='Ads')b=`<div class="card p-4">${sw('ads','on','Show ads on the whole site')}${sw('ads','home','Banner on Home')}${sw('ads','app','Line on app pages')}</div><div class="card p-4"><div class="text-xs font-bold mb-2">Sponsored app (shown with an Install button)</div><select class="inp" onchange="S.ads.sp=this.value;toast('Saved')">${APPS.map(a=>`<option value="${a.id}" ${S.ads.sp===a.id?'selected':''}>${a.n}</option>`).join('')}</select><div class="text-[11px] text-slate-500 mt-2">Ad network code (for example AdSense) can be pasted here in phase 2.</div></div>`;
- if(S.at==='Live links')b=liveNow().map(k=>`<div class="card p-3 flex items-center gap-3">${av(k,40,true)}<div class="flex-1 min-w-0 text-xs"><div class="font-bold text-sm">${CH[k].n}</div><div class="text-slate-400 truncate">${kind(CH[k].liveUrl)} · ${esc(CH[k].liveUrl)}</div></div><button class="btn red" onclick="CH['${k}'].live=false;CH['${k}'].liveUrl='';render()">Remove</button></div>`).join('')||'<div class="text-xs text-slate-400">No live links right now.</div>';
- if(S.at==='Settings')b=`<div class="card p-4">${sw('toggles','beta','Beta label')}${sw('toggles','maint','Maintenance mode')}${sw('toggles','uploads','Allow uploads from developers')}</div><div class="card p-4"><div class="text-xs font-bold mb-2">Disclaimer text</div><textarea id="dt" class="inp" rows="3">${esc(S.disc)}</textarea><button class="btn pri mt-2" onclick="S.disc=$('#dt').value;toast('Saved')">Save disclaimer</button></div><div class="card p-4 text-xs"><b>Roles</b><div class="mt-1">Owner: ${OWNER} (all permissions)</div><button class="btn mt-2" onclick="toast('Moderator roles work in phase 2')">Add moderator</button></div>`;
- $('#adm').innerHTML=`<div class="sticky top-0 z-30 flex items-center gap-3 px-4 py-3 border-b" style="background:#101015;border-color:var(--line)"><div style="color:var(--gold)" class="font-bold flex-1">Admin Control Center</div><span class="text-[11px] text-slate-400 hidden sm:inline">${OWNER}</span><button class="btn" onclick="S.admin=false;render()">Exit to store</button></div>
-<div class="max-w-3xl mx-auto p-3 space-y-3"><div class="flex gap-4 overflow-x-auto nb border-b text-xs" style="border-color:var(--line)">${A.map(t=>`<button class="tab py-2 shrink-0 text-slate-400 ${S.at===t?'on':''}" onclick="S.at='${t}';render()">${t}${t==='Approvals'?' ('+S.queue.length+')':''}${t==='Reports'?' ('+S.reports.length+')':''}${t==='Channels'?' ('+Object.keys(CH).filter(k=>CH[k].pend).length+')':''}</button>`).join('')}</div>${b}</div>`}
-function nbanner(){return(typeof Notification!=='undefined'&&Notification.permission==='default'&&!S.nd)?`<div class="card p-3 flex items-center gap-3 text-xs"><div class="flex-1">Allow notifications to get updates on your phone. You get at most 10 a day.</div><button class="btn pri" onclick="askNotif()">Allow</button><button class="btn" onclick="S.nd=1;render()">Not now</button></div>`:''}
-function askNotif(){Notification.requestPermission().then(()=>render())}
-function pushN(t,b){if(!isOwner()&&S.nsent>=10)return toast('Daily limit reached: 10 notifications');if(typeof Notification!=='undefined'&&Notification.permission==='granted')new Notification(t,{body:b,icon:LOGO||undefined});S.nsent++;toast('Notification sent')}
-function openAdmin(){if(!isOwner())return;if(S.adminOK){S.admin=true;render();return}
- openModal(`<div class="font-bold mb-1">Admin code</div><div class="text-xs text-slate-400 mb-3">Your Google account is verified. Enter your admin code to open the Admin panel.</div><input id="ac" type="password" class="inp" placeholder="Admin code" onkeydown="if(event.key==='Enter')adminCode()"><div class="text-[11px] text-slate-500 mt-2">Sample page: any code with 4 or more characters opens it. In phase 2 the code is checked on the server and is never stored in this file.</div><button class="btn pri w-full justify-center mt-3" onclick="adminCode()">Open Admin panel</button>`)}
-function adminCode(){if(($('#ac').value||'').length<4)return toast('Enter your admin code');S.adminOK=true;S.admin=true;closeModal();render()}
-function createCh(){const n=$('#cn').value.trim(),h=$('#ch').value.trim().replace(/[^a-zA-Z0-9_]/g,'');if(!n||!h)return toast('Add a channel name and a handle');const id='c'+Date.now();CH[id]={n,h:'@'+h,bio:'',up:0,ver:0,rate:0,live:false,pend:true,soc:{github:'',youtube:'',telegram:'',instagram:'',playstore:''}};S.myCh=id;S.notifs.unshift(['Admin','New channel waiting: '+n,'Approve or reject it within 24 hours.',true]);render();toast('Channel sent for approval')}
-function rejCh(k){if(S.myCh===k)S.myCh=null;delete CH[k];render();toast('Channel rejected')}
-function editCh(k){const c=CH[k];openModal(`<div class="font-bold mb-2">Edit ${esc(c.n)}</div><div class="space-y-2"><input id="en" class="inp" value="${esc(c.n)}" placeholder="Channel name"><input id="eh" class="inp" value="${esc(c.h)}" placeholder="@handle"><textarea id="eb" class="inp" rows="2" placeholder="Bio">${esc(c.bio)}</textarea>${Object.keys(SK).map(x=>`<input id="e_${x}" class="inp" value="${esc(c.soc[x]||'')}" placeholder="${SK[x]} link">`).join('')}</div><div class="flex gap-2 mt-3"><button class="btn flex-1 justify-center" onclick="closeModal()">Cancel</button><button class="btn pri flex-1 justify-center" onclick="saveCh('${k}')">Save</button></div>`)}
-function saveCh(k){const c=CH[k],o={};for(const x of Object.keys(SK)){const v=$('#e_'+x).value.trim();if(v&&kind(v)!==SK[x])return toast(SK[x]+' link must be a real '+SK[x]+' link');o[x]=v}c.n=$('#en').value.trim()||c.n;c.h=$('#eh').value.trim()||c.h;c.bio=$('#eb').value;c.soc=o;closeModal();render();toast('Channel updated')}
-function msgCh(k){openModal(`<div class="font-bold mb-2">Message ${esc(CH[k].n)}</div><textarea id="mt" class="inp" rows="4" placeholder="Write your message"></textarea><div class="flex gap-2 mt-3"><button class="btn flex-1 justify-center" onclick="closeModal()">Cancel</button><button class="btn pri flex-1 justify-center" onclick="sendMsg('${k}')">Send</button></div>`)}
-function sendMsg(k){const t=$('#mt').value.trim();if(!t)return toast('Write a message first');S.notifs.unshift(['Owner','Message from the owner to '+CH[k].n,t,true]);closeModal();render();toast('Message sent')}
-function addSite(){const n=$('#sn').value.trim(),u=$('#su').value.trim();if(!n||!/^https:\/\//.test(u))return toast('Add a name and a link that starts with https://');S.sites.push({id:'s'+Date.now(),n,d:$('#sd').value.trim(),url:u,by:S.user,ok:0});S.notifs.unshift(['Admin','New site waiting: '+n,u,true]);render();toast('Sent for approval')}
-function openExt(id){const x=S.sites.find(v=>v.id===id);openModal(`<div class="font-bold mb-2">You are leaving WELL ROXX STORE</div><div class="text-xs text-slate-300 mb-3">${esc(x.n)} is another website. It may show ads. We are not responsible for it.</div><div class="flex gap-2"><button class="btn flex-1 justify-center" onclick="closeModal()">Stay here</button><a class="btn pri flex-1 justify-center" target="_blank" rel="noopener" href="${esc(x.url)}" onclick="closeModal()">Continue</a></div>`)}
-const DEMO=true; // Set to false for the real site: removes every sample person, file, number and message.
-function rmApp(id){const i=APPS.findIndex(a=>a.id===id);if(i>-1)APPS.splice(i,1);render();toast('File removed')}
-function askRmCh(k){openModal(`<div class="font-bold mb-2">Remove channel?</div><div class="text-xs text-slate-400 mb-3">${esc(CH[k].n)} and all its files will be removed.</div><div class="flex gap-2"><button class="btn flex-1 justify-center" onclick="closeModal()">Cancel</button><button class="btn red flex-1 justify-center" onclick="rmCh('${k}')">Remove</button></div>`)}
-function rmCh(k){for(let i=APPS.length-1;i>=0;i--)if(APPS[i].ch===k)APPS.splice(i,1);delete CH[k];closeModal();if(S.pch===k)S.pch='wr';S.cf=null;render();toast('Channel removed')}
-if(!DEMO){delete CH.indie;delete CH.kerala;APPS.length=0;S.queue=[];S.reports=[];S.sites=[];S.notifs=[];S.chat=[];S.reviews=[];Object.keys(S.mine).forEach(k=>S.mine[k]=[]);Object.assign(CH.wr,{fol:'0',fing:'0',up:0,dl:'0',rate:0,live:false})}
-render();
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function switchView(name) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + name).classList.add("active");
+  document.querySelectorAll(".nav-item, .sidebar-btn").forEach(n => n.classList.toggle("active", n.dataset.view === name));
+  if (name === "home") renderHome();
+  if (name === "chat") renderChat();
+  if (name === "search") renderSearch();
+  if (name === "channels") renderChannels();
+  if (name === "studio") renderStudio();
+}
+
+function requireAuth(action) {
+  if (!state.user) {
+    openAuthModal();
+    toast("Sign in with Google to " + action);
+    return false;
+  }
+  return true;
+}
+
+function updateHeader() {
+  renderSiteLogo();
+  const btn = document.getElementById("authBtn");
+  const badge = document.getElementById("roleBadge");
+  if (!state.user) {
+    btn.textContent = "Sign in";
+    btn.classList.remove("signed");
+    badge.textContent = "Visitor";
+  } else {
+    btn.textContent = state.user.name.split(" ")[0];
+    btn.classList.add("signed");
+    badge.textContent = state.user.role.toUpperCase();
+  }
+  document.getElementById("chatRoleHint").textContent = state.user ? "Signed in as " + state.user.role : "View only (Sign in to chat)";
+  const canMod = state.user && (state.user.role === "admin" || state.user.role === "owner");
+  document.getElementById("chatModBar").style.display = canMod ? "block" : "none";
+}
+
+/* HOME */
+function renderHome() {
+  const liveRow = document.getElementById("liveRow");
+  const lives = state.channels.filter(c => c.isLive);
+  liveRow.innerHTML = lives.map(c => `
+    <a class="live-item" href="${c.youtubeUrl}" target="_blank" rel="noopener">
+      <div class="live-ring">
+        <div class="live-avatar">${c.name[0]}</div>
+        <span class="live-pill">LIVE</span>
+      </div>
+      <div class="live-name">${c.name}</div>
+    </a>
+  `).join("");
+
+  renderAdCard();
+  const list = document.getElementById("homeAppsList");
+  const items = state.homeCat === "All" ? state.apps : state.apps.filter(a => a.cat === state.homeCat);
+  if (!items.length) {
+    list.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);font-size:12px;">No items in ${state.homeCat} yet.</div>`;
+    return;
+  }
+  list.innerHTML = items.map(a => appCardHTML(a)).join("");
+}
+
+function renderAdCard() {
+  const app = state.apps[state.adIndex % state.apps.length];
+  document.getElementById("adCounter").textContent = `${(state.adIndex % state.apps.length) + 1} / ${state.apps.length}`;
+  document.getElementById("suggestedAdCard").innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="app-icon" style="background:linear-gradient(135deg,#3a2216,#19191d);color:#fff;">${app.logo}</div>
+      <div class="app-info">
+        <div class="app-name">${app.name} ${app.assured ? '<span class="badge-assured">Assured</span>' : ''}</div>
+        <div class="app-meta">by ${app.author} &bull; ${app.cat}</div>
+      </div>
+      <button class="btn btn-copper" onclick="installApp('${app.id}')">Install</button>
+    </div>
+  `;
+}
+setInterval(() => {
+  state.adIndex = (state.adIndex + 1) % state.apps.length;
+  if (document.getElementById("view-home").classList.contains("active")) renderAdCard();
+}, 6000);
+
+function filterHome(cat, el) {
+  state.homeCat = cat;
+  document.querySelectorAll("#homeChips .chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  renderHome();
+}
+
+function appCardHTML(a) {
+  return `
+    <div class="app-item" onclick="openAppModal('${a.id}')">
+      <div class="app-icon">${a.logo}</div>
+      <div class="app-info">
+        <div class="app-name">${a.name} ${a.assured ? '<span class="badge-assured">Assured</span>' : ''}</div>
+        <div class="app-meta">${a.author} &bull; ${a.cat} &bull; GitHub Release</div>
+      </div>
+      <button class="btn btn-copper" onclick="event.stopPropagation(); installApp('${a.id}')">Install</button>
+    </div>
+  `;
+}
+
+function installApp(id) {
+  if (!requireAuth("download / open app")) return;
+  const app = state.apps.find(x => x.id === id);
+  if (!app) return;
+  window.open(app.githubUrl, "_blank", "noopener");
+  toast("Opening GitHub page for " + app.name);
+}
+
+function openAppModal(id) {
+  const a = state.apps.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById("appModalTitle").textContent = a.name;
+  document.getElementById("appModalBody").innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <div class="app-icon" style="width:56px;height:56px;font-size:22px;">${a.logo}</div>
+      <div class="app-info">
+        <div class="app-name">${a.name} ${a.assured ? '<span class="badge-assured">Assured</span>' : ''}</div>
+        <div class="app-meta">Channel: ${a.author} &bull; ${a.cat}</div>
+      </div>
+    </div>
+    <div class="banner-grid">
+      ${a.banners.map(b => `<div class="banner-slot" style="border-style:solid;background:#1e1e24;color:var(--accent-light);font-weight:600;">${b}</div>`).join("")}
+    </div>
+    <p style="font-size:12.5px;line-height:1.5;color:#d4d4d8;margin-bottom:14px;">${a.desc}</p>
+    <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">Official download link opens securely via the Install button.</p>
+    <button class="btn btn-copper btn-full" onclick="installApp('${a.id}')">Install via GitHub</button>
+  `;
+  document.getElementById("appModal").classList.add("open");
+}
+
+/* CHAT */
+function renderChat() {
+  const box = document.getElementById("chatBox");
+  const canMod = state.user && (state.user.role === "admin" || state.user.role === "owner");
+  box.innerHTML = state.chat.map(m => `
+    <div class="chat-msg ${m.pinned ? 'pinned' : ''}">
+      <div class="chat-head">
+        <span class="chat-author">${m.pinned ? '&#128204; ' : ''}${m.author} (${m.role})</span>
+        <span class="chat-time">${m.time}</span>
+      </div>
+      <div>${m.text}</div>
+      <div class="chat-actions">
+        ${canMod ? `<button class="chat-act" onclick="togglePin(${m.id})">${m.pinned ? 'Unpin' : 'Pin'}</button>
+        <button class="chat-act" style="color:#fca5a5" onclick="deleteChat(${m.id})">Delete</button>` : ''}
+        <button class="chat-act" onclick="reportItem('Chat: ${m.author}')">Report</button>
+      </div>
+    </div>
+  `).join("");
+  box.scrollTop = box.scrollHeight;
+}
+function sendChat() {
+  if (!requireAuth("send chat messages")) return;
+  const inp = document.getElementById("chatInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  state.chat.push({
+    id: Date.now(),
+    author: state.user.channelName || state.user.name,
+    role: state.user.role,
+    text,
+    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    pinned: false
+  });
+  inp.value = "";
+  saveState(); renderChat();
+}
+function togglePin(id) {
+  const m = state.chat.find(x => x.id === id);
+  if (m) m.pinned = !m.pinned;
+  saveState(); renderChat();
+}
+function deleteChat(id) {
+  state.chat = state.chat.filter(x => x.id !== id);
+  saveState(); renderChat(); toast("Message removed");
+}
+function clearChat() {
+  if (!confirm("Clear all live chat messages?")) return;
+  state.chat = [];
+  saveState(); renderChat(); toast("Chat cleared");
+}
+function reportItem(target) {
+  if (!requireAuth("report")) return;
+  state.reports.unshift({ id: Date.now(), target, text: "User submitted report.", ml: "യൂസർ നൽകിയ റിപ്പോർട്ട്." });
+  saveState(); toast("Report sent to Owner");
+}
+
+/* SEARCH */
+function setSearchCat(cat, el) {
+  state.searchCat = cat;
+  el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  renderSearch();
+}
+function renderSearch() {
+  const q = (document.getElementById("searchInput").value || "").toLowerCase();
+  const res = document.getElementById("searchResults");
+  if (state.searchCat === "Channels") {
+    const ch = state.channels.filter(c => c.name.toLowerCase().includes(q) || c.handle.toLowerCase().includes(q));
+    res.innerHTML = ch.map(c => channelCardHTML(c)).join("") || `<div class="card" style="font-size:12px;color:var(--text-muted);">No channels found.</div>`;
+    return;
+  }
+  const apps = state.apps.filter(a =>
+    (state.searchCat === "All" || a.cat === state.searchCat) &&
+    (a.name.toLowerCase().includes(q) || a.author.toLowerCase().includes(q))
+  );
+  res.innerHTML = apps.map(a => appCardHTML(a)).join("") || `<div class="card" style="font-size:12px;color:var(--text-muted);">No matching apps found.</div>`;
+}
+
+/* CHANNELS */
+function channelCardHTML(c) {
+  const uploads = getUploadCountFor(c.email);
+  return `
+    <div class="app-item" onclick="openChannelModal('${c.id}')">
+      <div class="app-icon" style="border-radius:50%;">${c.name[0]}</div>
+      <div class="app-info">
+        <div class="app-name">${c.name} ${c.verified ? '<span class="tick">&#10004;</span>' : ''}</div>
+        <div class="app-meta">${c.handle} &bull; ${fmtCount(c.followers)} followers &bull; ${c.followingCount || 0} following &bull; ${uploads} uploads</div>
+      </div>
+      <button class="btn ${c.following ? 'btn-outline' : 'btn-copper'}" onclick="event.stopPropagation(); toggleFollow('${c.id}')">${c.following ? 'Following' : 'Follow'}</button>
+    </div>
+  `;
+}
+function renderChannels() {
+  document.getElementById("devCountBadge").textContent = `${state.channels.length} / ${MAX_DEVS}`;
+  document.getElementById("channelsList").innerHTML = state.channels.map(c => channelCardHTML(c)).join("");
+}
+function toggleFollow(id) {
+  if (!requireAuth("follow channels")) return;
+  const c = state.channels.find(x => x.id === id);
+  if (!c) return;
+  c.following = !c.following;
+  c.followers += c.following ? 1 : -1;
+  saveState(); renderChannels();
+}
+function openChannelModal(id) {
+  const c = state.channels.find(x => x.id === id);
+  if (!c) return;
+  const isOwner = state.user && state.user.role === "owner";
+  const chApps = state.apps.filter(a => a.author === c.name || a.authorEmail === c.email);
+  const photoCnt = getPhotoCountFor(c.email);
+  document.getElementById("channelModalTitle").textContent = c.name;
+  document.getElementById("channelModalBody").innerHTML = `
+    <div class="card" style="background:#1c1c21;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="app-icon" style="border-radius:50%;width:52px;height:52px;">${c.name[0]}</div>
+        <div>
+          <div class="app-name">${c.name} ${c.verified ? '<span class="tick">&#10004;</span>' : ''}</div>
+          <div class="app-meta">${c.handle} &bull; ${c.role}</div>
+        </div>
+      </div>
+      <div class="stats-grid" style="margin-top:12px;margin-bottom:8px;grid-template-columns:repeat(3,1fr);">
+        <div class="stat-card" style="padding:8px;"><div class="stat-val" style="font-size:15px;">${fmtCount(c.followers)}</div><div class="stat-lbl">Followers</div></div>
+        <div class="stat-card" style="padding:8px;"><div class="stat-val" style="font-size:15px;">${c.followingCount || 0}</div><div class="stat-lbl">Following</div></div>
+        <div class="stat-card" style="padding:8px;"><div class="stat-val" style="font-size:15px;">${chApps.length}</div><div class="stat-lbl">Uploads (${photoCnt} photos)</div></div>
+      </div>
+      <p style="font-size:12px;color:#d4d4d8;margin-top:6px;">${c.bio}</p>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn btn-copper" onclick="toggleFollow('${c.id}');openChannelModal('${c.id}')">${c.following ? 'Following' : 'Follow'}</button>
+        <button class="btn btn-outline" onclick="openDirectMsg('${c.name}')">Message</button>
+        ${isOwner && c.email !== OWNER_EMAIL ? `<button class="btn btn-green" onclick="sendAdminInvite('${c.email}','${c.name}')">Make Admin</button>` : ''}
+      </div>
+    </div>
+    <div class="section-title" style="margin:8px 0;">Channel Uploads (GitHub Linked)</div>
+    ${chApps.length ? chApps.map(a => appCardHTML(a)).join("") : '<div style="font-size:12px;color:var(--text-muted);">No uploads listed yet.</div>'}
+  `;
+  document.getElementById("channelModal").classList.add("open");
+}
+
+/* AUTH & OWNER OTP */
+function openAuthModal() {
+  const body = document.getElementById("authBody");
+  if (state.user) {
+    const ch = state.channels.find(c => c.email === state.user.email);
+    body.innerHTML = `
+      <div class="card">
+        <div style="font-weight:700;">${state.user.name}</div>
+        <div style="font-size:12px;color:var(--text-muted);">${state.user.email} &bull; Role: <strong>${state.user.role}</strong></div>
+        ${ch ? `<div style="font-size:11.5px;color:var(--accent-light);margin-top:6px;">${fmtCount(ch.followers)} followers &bull; ${ch.followingCount || 0} following &bull; ${getUploadCountFor(ch.email)} uploads</div>` : ''}
+      </div>
+      <button class="btn btn-danger btn-full" onclick="logout()">Sign Out</button>
+    `;
+  } else {
+    body.innerHTML = `
+      <label class="label">Google Email</label>
+      <input class="input" id="loginEmail" placeholder="name@gmail.com" />
+      <label class="label">Display Name</label>
+      <input class="input" id="loginName" placeholder="Your name" />
+      <div id="otpBox" style="display:none;">
+        <label class="label">5-Digit Owner Verification Code</label>
+        <input class="input" id="otpInput" placeholder="Enter 5-digit code" maxlength="5" />
+        <p style="font-size:11px;color:var(--accent-light);margin-bottom:8px;" id="otpHint"></p>
+      </div>
+      <button class="btn btn-copper btn-full" onclick="handleLogin()">Continue with Google</button>
+      <p style="font-size:10.5px;color:var(--text-dim);margin-top:10px;line-height:1.4;">
+        Owner Gmail (${OWNER_EMAIL}) automatically opens the official WELL ROXX GAMING channel (100K followers, 349 following) without needing channel creation.
+      </p>
+    `;
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+
+function handleLogin() {
+  const email = (document.getElementById("loginEmail").value || "").trim().toLowerCase();
+  const name = (document.getElementById("loginName").value || "WELL ROXX GAMING").trim();
+  if (!email || !email.includes("@")) return toast("Enter a valid Gmail address");
+
+  if (email === OWNER_EMAIL) {
+    const otpBox = document.getElementById("otpBox");
+    if (otpBox.style.display === "none") {
+      state.pendingOwnerOtp = String(Math.floor(10000 + Math.random() * 90000));
+      otpBox.style.display = "block";
+      document.getElementById("otpHint").textContent = "Verification Code: " + state.pendingOwnerOtp;
+      toast("Owner Gmail detected! Enter 5-digit code.");
+      return;
+    }
+    const entered = (document.getElementById("otpInput").value || "").trim();
+    if (entered !== state.pendingOwnerOtp) return toast("Invalid 5-digit code");
+    // Ensure Owner channel always exists with 100K followers & 349 following
+    let ownerCh = state.channels.find(c => c.email === OWNER_EMAIL);
+    if (!ownerCh) {
+      ownerCh = {
+        id: "ch1", name: "WELL ROXX GAMING", handle: "@wellroxx", email: OWNER_EMAIL,
+        verified: true, role: "Owner", bio: "Official WellROXX Store channel — Linux ISO & Android TV launcher builds.",
+        youtubeUrl: "https://www.youtube.com", isLive: true,
+        followers: 100000, followingCount: 349, following: false
+      };
+      state.channels.unshift(ownerCh);
+    }
+    state.user = {
+      email, name: ownerCh.name, role: "owner", hasChannel: true,
+      channelName: ownerCh.name, handle: ownerCh.handle, bio: ownerCh.bio
+    };
+    state.ownerVerified = true;
+    state.pendingOwnerOtp = null;
+    saveState(); updateHeader(); closeModal("authModal");
+    toast("Owner verified — Official channel active!");
+    switchView(document.querySelector(".nav-item.active, .sidebar-btn.active").dataset.view);
+    return;
+  }
+
+  const activeAdmin = state.admins.find(a => a.email === email && a.status === "active");
+  const existingCh = state.channels.find(c => c.email === email);
+  state.user = {
+    email,
+    name: existingCh ? existingCh.name : name,
+    role: activeAdmin ? "admin" : (existingCh ? "dev" : "user"),
+    hasChannel: !!existingCh,
+    channelName: existingCh ? existingCh.name : "",
+    handle: existingCh ? existingCh.handle : "",
+    bio: existingCh ? existingCh.bio : ""
+  };
+  saveState(); updateHeader(); closeModal("authModal");
+  checkAdminInvitePopup();
+  toast("Signed in as " + state.user.role);
+  switchView(document.querySelector(".nav-item.active, .sidebar-btn.active").dataset.view);
+}
+function logout() {
+  state.user = null;
+  state.ownerVerified = false;
+  saveState(); updateHeader(); closeModal("authModal");
+  toast("Signed out (data preserved)");
+  switchView("home");
+}
+
+/* ADMIN INVITE FLOW */
+function sendAdminInvite(email, name) {
+  const pin = String(Math.floor(1000 + Math.random() * 9000));
+  if (state.admins.length >= 50) return toast("Max 50 admin slots reached");
+  const existing = state.admins.find(a => a.email === email);
+  if (existing) { existing.pin = pin; existing.status = "invited"; }
+  else state.admins.push({ email, name, pin, status: "invited" });
+  saveState();
+  toast(`Admin invite sent to ${email} (PIN: ${pin})`);
+}
+function checkAdminInvitePopup() {
+  if (!state.user) return;
+  const inv = state.admins.find(a => a.email === state.user.email && a.status === "invited");
+  if (inv) {
+    document.getElementById("adminVerifyStep").style.display = "none";
+    document.getElementById("adminChoiceBtns").style.display = "flex";
+    document.getElementById("adminReqModal").classList.add("open");
+  }
+}
+function showAdminVerifyStep() {
+  document.getElementById("adminChoiceBtns").style.display = "none";
+  document.getElementById("adminVerifyStep").style.display = "block";
+}
+function declineAdminInvite() {
+  state.admins = state.admins.filter(a => a.email !== state.user.email);
+  saveState(); closeModal("adminReqModal"); toast("Invite declined.");
+}
+function confirmAdminInvite() {
+  const g = (document.getElementById("reqGmailInput").value || "").trim().toLowerCase();
+  const p = (document.getElementById("reqPinInput").value || "").trim();
+  const inv = state.admins.find(a => a.email === state.user.email && a.status === "invited");
+  if (!inv || g !== inv.email || p !== inv.pin) return toast("Gmail or PIN does not match Owner's invite");
+  inv.status = "active";
+  state.user.role = "admin";
+  saveState(); updateHeader(); closeModal("adminReqModal");
+  toast("Admin role activated!");
+}
+
+/* STUDIO */
+function renderStudio() {
+  const gate = document.getElementById("studioGate");
+  const content = document.getElementById("studioContent");
+  if (!state.user) {
+    gate.style.display = "block"; content.style.display = "none";
+    gate.innerHTML = `
+      <div class="card card-copper" style="text-align:center;">
+        <h3 style="margin-bottom:8px;">Sign in to access Studio</h3>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Guest users can browse only. Sign in with Google to create a channel or manage content.</p>
+        <button class="btn btn-copper" onclick="openAuthModal()">Google Sign-In</button>
+      </div>`;
+    return;
+  }
+  if (!state.user.hasChannel && state.user.role !== "owner") {
+    gate.style.display = "block"; content.style.display = "none";
+    gate.innerHTML = `
+      <div class="card">
+        <h3 style="margin-bottom:6px;">Create Your Developer Channel</h3>
+        <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:12px;">Developer slots: ${state.channels.length} / ${MAX_DEVS}. Create a channel to list your GitHub apps &amp; upload banners (max 1 MB each).</p>
+        <label class="label">Channel Name</label>
+        <input class="input" id="newChName" placeholder="e.g. PixelCraft Studio" />
+        <label class="label">Handle</label>
+        <input class="input" id="newChHandle" placeholder="@pixelcraft" />
+        <label class="label">Bio</label>
+        <textarea class="textarea" id="newChBio" rows="2" placeholder="What games/tools do you build?"></textarea>
+        <button class="btn btn-copper btn-full" onclick="createChannel()">Create Channel</button>
+      </div>`;
+    return;
+  }
+  gate.style.display = "none"; content.style.display = "block";
+  const tabs = [
+    { id: "upload", label: "Apps & Photos" },
+    { id: "profile", label: "Profile" },
+    { id: "live", label: "Live (Soon)" }
+  ];
+  if (state.user.role === "owner") tabs.push({ id: "owner", label: "Owner Panel" });
+  if (!tabs.find(t => t.id === state.studioTab)) state.studioTab = tabs[0].id;
+
+  document.getElementById("studioTabs").innerHTML = tabs.map(t =>
+    `<button class="sub-tab ${state.studioTab === t.id ? 'active' : ''}" onclick="state.studioTab='${t.id}';renderStudio()">${t.label}</button>`
+  ).join("");
+  renderStudioBody();
+}
+
+function createChannel() {
+  if (state.channels.length >= MAX_DEVS) return toast("Developer limit (100) reached");
+  const name = (document.getElementById("newChName").value || "").trim();
+  const handle = (document.getElementById("newChHandle").value || "@dev").trim();
+  const bio = (document.getElementById("newChBio").value || "Indie Developer").trim();
+  if (!name) return toast("Enter a channel name");
+  state.channels.push({
+    id: "ch" + Date.now(), name, handle, email: state.user.email,
+    verified: false, role: "Developer", bio, youtubeUrl: "https://www.youtube.com",
+    isLive: false, followers: 1, followingCount: 0, following: false
+  });
+  state.user.hasChannel = true;
+  state.user.channelName = name;
+  state.user.handle = handle;
+  state.user.bio = bio;
+  if (state.user.role === "user") state.user.role = "dev";
+  saveState(); updateHeader(); renderStudio(); toast("Channel created!");
+}
+
+function renderStudioBody() {
+  const body = document.getElementById("studioBody");
+  const myCh = state.channels.find(c => c.email === state.user.email) || { followers: 0, followingCount: 0 };
+  const myUploads = getUploadCountFor(state.user.email);
+  const myPhotos = getPhotoCountFor(state.user.email);
+
+  if (state.studioTab === "upload") {
+    body.innerHTML = `
+      <div class="card">
+        <div class="section-title" style="margin-bottom:8px;">List App via GitHub Link + 3 Banners</div>
+        <label class="label">App / Photo Title</label>
+        <input class="input" id="upAppName" placeholder="App, Game or Photo Title" />
+        <label class="label">Category</label>
+        <select class="select" id="upAppCat">
+          <option>Games</option><option>Tools</option><option>ISO</option><option>Photos</option>
+        </select>
+        <label class="label">Official GitHub Link (Hidden behind Install button)</label>
+        <input class="input" id="upAppGh" placeholder="https://github.com/username/repo" />
+        <label class="label">Short Description</label>
+        <textarea class="textarea" id="upAppDesc" rows="2" placeholder="Describe your release..."></textarea>
+        <label class="label">Upload Banners / Photos (Max 1 MB each, 3 MB total)</label>
+        <input class="input" type="file" accept="image/*" multiple onchange="validateBannerFiles(this)" />
+        <button class="btn btn-copper btn-full" onclick="publishApp()">Publish to Store</button>
+      </div>
+      <div class="soon-wrap">
+        <div class="soon-overlay">
+          <span class="section-title" style="font-size:12.5px;">Direct File Uploads (APK / ISO / Source)</span>
+          <span class="badge-soon">Coming Soon</span>
+        </div>
+        <div class="disabled-box">
+          <input class="input" type="file" disabled />
+          <p style="font-size:11px;color:var(--text-muted);">Disabled due to cloud storage limits. Use GitHub Releases link above.</p>
+        </div>
+      </div>
+    `;
+  } else if (state.studioTab === "profile") {
+    body.innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val">${fmtCount(myCh.followers)}</div><div class="stat-lbl">Followers</div></div>
+        <div class="stat-card"><div class="stat-val">${myCh.followingCount || 0}</div><div class="stat-lbl">Following</div></div>
+        <div class="stat-card"><div class="stat-val">${myUploads}</div><div class="stat-lbl">Total Uploads</div></div>
+        <div class="stat-card"><div class="stat-val">${myPhotos}</div><div class="stat-lbl">Photos Uploaded</div></div>
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-bottom:8px;">Channel Profile</div>
+        <label class="label">Channel Name</label>
+        <input class="input" id="profName" value="${state.user.channelName || state.user.name}" />
+        <label class="label">Bio</label>
+        <textarea class="textarea" id="profBio" rows="2">${state.user.bio || ''}</textarea>
+        <label class="label">Avatar / Banner Photo (Max 1 MB)</label>
+        <input class="input" type="file" accept="image/*" onchange="validateBannerFiles(this, 1)" />
+        <button class="btn btn-copper btn-full" onclick="saveProfile()">Save Profile</button>
+      </div>
+    `;
+  } else if (state.studioTab === "live") {
+    body.innerHTML = `
+      <div class="soon-wrap">
+        <div class="soon-overlay">
+          <span class="section-title">Live Stream Key (RTMP)</span>
+          <span class="badge-soon">Coming Soon</span>
+        </div>
+        <div class="disabled-box">
+          <input class="input" value="rtmp://live.wellroxx.store/app/••••-••••" disabled />
+          <button class="btn btn-outline btn-full" disabled>Copy Stream Key</button>
+        </div>
+      </div>
+      <div class="card">
+        <p style="font-size:12px;color:var(--text-muted);">Live status on the Home screen links out directly to your YouTube Live channel.</p>
+      </div>
+    `;
+  } else if (state.studioTab === "owner") {
+    body.innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val">${state.apps.length}</div><div class="stat-lbl">Total Store Uploads</div></div>
+        <div class="stat-card"><div class="stat-val">${state.channels.length}/${MAX_DEVS}</div><div class="stat-lbl">Developers</div></div>
+        <div class="stat-card"><div class="stat-val">${state.admins.length}/50</div><div class="stat-lbl">Admins</div></div>
+        <div class="stat-card"><div class="stat-val">${state.reports.length}</div><div class="stat-lbl">Reports</div></div>
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-bottom:8px;">Upload Site Logo (Max 1 MB)</div>
+        <input class="input" type="file" accept="image/*" onchange="uploadSiteLogo(this)" />
+        <p style="font-size:11px;color:var(--text-muted);">Updates the WellROXX Store logo in the top header across Desktop &amp; Mobile.</p>
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-bottom:8px;">Global Broadcast Alert</div>
+        <input class="input" id="ownerAlertTxt" placeholder="Send alert to all users..." />
+        <button class="btn btn-copper btn-full" onclick="sendBroadcast()">Send Alert</button>
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-bottom:8px;">Manage Admins (50+ Slots)</div>
+        <input class="input" id="addAdminEmail" placeholder="Admin Gmail" />
+        <input class="input" id="addAdminPin" placeholder="Set PIN (e.g. 4821)" />
+        <button class="btn btn-green btn-full" onclick="ownerAddAdmin()">Send Admin Invite</button>
+        <div style="margin-top:10px;">
+          ${state.admins.map(a => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:11.5px;">
+              <span>${a.email} (${a.status})</span>
+              <button class="btn btn-danger" style="padding:4px 8px;font-size:10px;" onclick="removeAdmin('${a.email}')">Remove</button>
+            </div>
+          `).join("") || '<div style="font-size:11px;color:var(--text-dim);">No admins added yet.</div>'}
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-bottom:8px;">Data Backup &amp; Restore</div>
+        <button class="btn btn-outline btn-full" style="margin-bottom:8px;" onclick="exportBackup()">Download JSON Backup</button>
+        <input class="input" type="file" accept=".json" onchange="importBackup(this)" />
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-bottom:8px;">Reports</div>
+        ${state.reports.map(r => `<div style="font-size:11.5px;padding:6px 0;border-bottom:1px solid var(--border);"><strong>${r.target}:</strong> ${r.ml}</div>`).join("")}
+      </div>
+    `;
+  }
+}
+
+function validateBannerFiles(input, maxCount = 3) {
+  const files = Array.from(input.files || []);
+  if (files.length > maxCount) { toast(`Max ${maxCount} images allowed`); input.value = ""; return; }
+  let total = 0;
+  for (const f of files) {
+    if (f.size > 1024 * 1024) { toast(`${f.name} exceeds 1 MB limit`); input.value = ""; return; }
+    total += f.size;
+  }
+  if (total > 3 * 1024 * 1024) { toast("Total image size exceeds 3 MB"); input.value = ""; return; }
+  toast(`${files.length} image(s) accepted`);
+}
+
+function publishApp() {
+  const name = (document.getElementById("upAppName").value || "").trim();
+  const cat = document.getElementById("upAppCat").value;
+  const gh = (document.getElementById("upAppGh").value || "").trim();
+  const desc = (document.getElementById("upAppDesc").value || "Official GitHub release.").trim();
+  if (!name || !gh) return toast("Enter App Name and GitHub Link");
+  state.apps.unshift({
+    id: "app" + Date.now(), name, cat, author: state.user.channelName || state.user.name,
+    authorEmail: state.user.email, assured: state.user.role === "owner", logo: name[0].toUpperCase(),
+    desc, githubUrl: gh, banners: ["Banner 1", "Banner 2", "Banner 3"]
+  });
+  saveState(); toast("Published! Upload count updated.");
+  document.getElementById("upAppName").value = "";
+  document.getElementById("upAppGh").value = "";
+  document.getElementById("upAppDesc").value = "";
+}
+function saveProfile() {
+  state.user.channelName = document.getElementById("profName").value.trim() || state.user.name;
+  state.user.bio = document.getElementById("profBio").value.trim();
+  const ch = state.channels.find(c => c.email === state.user.email);
+  if (ch) { ch.name = state.user.channelName; ch.bio = state.user.bio; }
+  saveState(); toast("Profile saved!");
+}
+function sendBroadcast() {
+  const t = (document.getElementById("ownerAlertTxt").value || "").trim();
+  if (!t) return;
+  state.notifications.unshift({ id: Date.now(), title: "Owner Alert", body: t, type: "alert" });
+  saveState(); document.getElementById("ownerAlertTxt").value = ""; toast("Alert broadcast sent");
+}
+function ownerAddAdmin() {
+  const email = (document.getElementById("addAdminEmail").value || "").trim().toLowerCase();
+  const pin = (document.getElementById("addAdminPin").value || "").trim();
+  if (!email || !pin) return toast("Enter Gmail & PIN");
+  const existing = state.admins.find(a => a.email === email);
+  if (existing) { existing.pin = pin; existing.status = "invited"; }
+  else state.admins.push({ email, name: email.split("@")[0], pin, status: "invited" });
+  saveState(); renderStudioBody(); toast("Admin invite created");
+}
+function removeAdmin(email) {
+  state.admins = state.admins.filter(a => a.email !== email);
+  saveState(); renderStudioBody(); toast("Admin removed");
+}
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "wellroxx-backup.json";
+  a.click();
+  toast("Backup downloaded");
+}
+function importBackup(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      state = Object.assign(state, JSON.parse(r.result));
+      saveState(); updateHeader(); renderStudio(); toast("Backup restored!");
+    } catch (e) { toast("Invalid JSON file"); }
+  };
+  r.readAsText(file);
+}
+
+/* MODALS */
+function openNotifModal() {
+  document.getElementById("notifBody").innerHTML = state.notifications.map(n => `
+    <div class="card" style="margin-bottom:8px;">
+      <div style="font-size:12.5px;font-weight:700;color:var(--accent-light);">${n.title}</div>
+      <div style="font-size:12px;color:#d4d4d8;margin-top:3px;">${n.body}</div>
+    </div>
+  `).join("");
+  document.getElementById("notifModal").classList.add("open");
+}
+function openInboxModal() {
+  if (!requireAuth("use Direct Messages")) return;
+  document.getElementById("inboxBody").innerHTML = `
+    <div style="margin-bottom:10px;">
+      ${state.messages.map(m => `<div class="chat-msg" style="margin-bottom:6px;"><strong>${m.from}:</strong> ${m.text}</div>`).join("")}
+    </div>
+    <div class="chat-composer">
+      <input class="input" id="dmInput" placeholder="Write a direct message..." />
+      <button class="btn btn-copper" onclick="sendDM()">Send</button>
+    </div>
+  `;
+  document.getElementById("inboxModal").classList.add("open");
+}
+function openDirectMsg(targetName) {
+  closeModal("channelModal");
+  openInboxModal();
+  setTimeout(() => {
+    const inp = document.getElementById("dmInput");
+    if (inp) inp.value = `@${targetName} `;
+  }, 80);
+}
+function sendDM() {
+  const inp = document.getElementById("dmInput");
+  if (!inp || !inp.value.trim()) return;
+  state.messages.push({ id: Date.now(), from: state.user.channelName || state.user.name, to: "all", text: inp.value.trim() });
+  saveState(); openInboxModal(); toast("Message sent");
+}
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+// Init
+updateHeader();
+renderHome();
 </script>
 </body>
 </html>
