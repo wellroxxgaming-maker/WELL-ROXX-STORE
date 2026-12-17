@@ -1,1347 +1,664 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" /> 
-  <meta name="google-site-verification" content="TCSH1QE5BvM1Icf3tAg4K9GDc8UBo6Y7edzB6xYX6bQ" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WELL ROXX STORE — Community App & Dev Hub</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WELL ROXX STORE • [BETA • NO SERVER]</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070A14',
+            navy: '#0D1322',
+            card: '#11192C',
+            neon: '#00D2FF',
+            gold: '#D4AF37',
+            crimson: '#FF2A4B',
+            borderDark: '#1E293B'
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg-main: #07090d;
-      --bg-panel: rgba(15, 19, 28, 0.88);
-      --bg-card: rgba(22, 28, 40, 0.92);
-      --bg-soft: rgba(30, 38, 54, 0.72);
-      --border: rgba(148, 163, 184, 0.18);
-      --border-strong: rgba(56, 189, 248, 0.45);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --cyan: #38bdf8;
-      --blue: #2563eb;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --rose: #f43f5e;
-      --purple: #a855f7;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
-    }
-
     body {
-      background:
-        radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.16), transparent 35%),
-        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.12), transparent 35%),
-        var(--bg-main);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
+      background-color: #070A14;
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      color: var(--text);
+    .glass { background: rgba(13, 19, 34, 0.94); backdrop-filter: blur(12px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .active-nav { color: #00D2FF !important; }
+    .active-sidebar {
+      background: rgba(0, 210, 255, 0.12);
+      border-left: 3px solid #00D2FF;
+      color: #00D2FF;
     }
-
-    button {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: 0.18s ease;
-    }
-
-    button:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
-    button.primary {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      border-color: transparent;
-      color: #fff;
-    }
-
-    button.success {
-      background: linear-gradient(135deg, #059669, #10b981);
-      border-color: transparent;
-      color: #fff;
-    }
-
-    button.danger {
-      background: rgba(244, 63, 94, 0.16);
-      border-color: rgba(244, 63, 94, 0.45);
-      color: #fda4af;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: rgba(9, 12, 18, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--cyan);
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      background: rgba(8, 11, 17, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-      background: linear-gradient(135deg, #2563eb, #06b6d4);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-
-    .pill.blue-tick {
-      background: rgba(37, 99, 235, 0.22);
-      color: #93c5fd;
-      border-color: rgba(96, 165, 250, 0.5);
-    }
-
-    .pill.warn {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-
-    .pill.danger {
-      background: rgba(244, 63, 94, 0.16);
-      color: #fda4af;
-      border-color: rgba(244, 63, 94, 0.35);
-    }
-
-    .container {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 14px 16px 40px;
-    }
-
-    .disclaimer-board {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(244, 63, 94, 0.12));
-      border: 1px solid rgba(245, 158, 11, 0.45);
-    }
-
-    .disclaimer-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      max-width: 980px;
-    }
-
-    .disclaimer-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #fde68a;
-    }
-
-    .disclaimer-text {
-      font-size: 12px;
-      color: #e2e8f0;
-    }
-
-    .live-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      overflow-x: auto;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      border-radius: 14px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-    }
-
-    .live-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      min-width: 78px;
-      cursor: pointer;
-    }
-
-    .avatar-ring {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      padding: 2.5px;
-      background: var(--border);
-      display: grid;
-      place-items: center;
-    }
-
-    .avatar-ring.is-live {
-      background: linear-gradient(135deg, #f43f5e, #f59e0b, #ec4899);
-      box-shadow: 0 0 14px rgba(244, 63, 94, 0.45);
-    }
-
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #111827;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    .live-tag {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 6px;
-      background: #e11d48;
-      color: #fff;
-    }
-
-    .mobile-tabs {
-      display: none;
-      gap: 6px;
-      margin-bottom: 12px;
-      overflow-x: auto;
-    }
-
-    .grid-main {
-      display: grid;
-      grid-template-columns: 310px 1fr 350px;
-      gap: 14px;
-      align-items: start;
-    }
-
-    @media (max-width: 1120px) {
-      .grid-main {
-        grid-template-columns: 1fr;
-      }
-      .mobile-tabs {
-        display: flex;
-      }
-      .col-pane {
-        display: none;
-      }
-      .col-pane.active-pane {
-        display: block;
-      }
-    }
-
-    .panel {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .panel-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
-
-    .stat-box {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      text-align: center;
-    }
-
-    .stat-val {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--cyan);
-    }
-
-    .stat-lbl {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 10px 0;
-    }
-
-    .chip {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-    }
-
-    .chip.active {
-      background: var(--cyan);
-      color: #061018;
-      border-color: var(--cyan);
-      font-weight: 700;
-    }
-
-    .app-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .app-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .app-thumb {
-      width: 68px;
-      height: 52px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: #1e293b;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .chat-box {
-      max-height: 240px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 8px;
-      border-radius: 12px;
-      background: rgba(8, 11, 17, 0.72);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-
-    .msg {
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--bg-soft);
-      font-size: 12px;
-    }
-
-    .msg-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .social-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .social-tag {
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid var(--border);
-      text-decoration: none;
-      color: #bae6fd;
-    }
-
-    .live-stage {
-      border-radius: 14px;
-      padding: 14px;
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 75, 0.65));
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      margin-bottom: 12px;
-    }
-
-    .live-stage.portrait-mode {
-      max-width: 360px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(2, 6, 23, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 540px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: #0f172a;
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .mt-8 { margin-top: 8px; }
-    .mt-12 { margin-top: 12px; }
-    .small { font-size: 12px; color: var(--muted); }
   </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">WR</div>
+<body class="bg-obsidian text-slate-100 min-h-screen flex flex-col md:flex-row">
+
+  <!-- DESKTOP SIDEBAR (16:9 PC) -->
+  <aside class="hidden md:flex md:flex-col md:w-64 bg-navy border-r border-borderDark fixed h-full z-40">
+    <div class="p-4 border-b border-borderDark flex items-center gap-3 cursor-pointer" onclick="showTab('home')">
+      <div class="w-10 h-10 rounded-full border-2 border-gold bg-obsidian flex items-center justify-center font-black text-gold text-sm shadow-lg shadow-gold/20">
+        WR
+      </div>
       <div>
-        <div class="brand-title">WELL ROXX STORE <span class="pill">BETA • NO SERVER</span></div>
-        <div class="brand-sub">Community App Hub • GitHub Maker • Live & Studio</div>
+        <div class="font-bold text-sm tracking-wide text-gold">WELL ROXX STORE</div>
+        <div class="text-[10px] text-neon font-semibold tracking-wider">[BETA • NO SERVER]</div>
       </div>
     </div>
 
-    <div class="top-actions">
-      <span id="currentUserBadge" class="pill">Guest Visitor</span>
-      <button id="openAccountBtn" class="primary">Account & Google Login</button>
-      <button id="adminPanelBtn" style="display:none;" class="success">Admin Command (@423)</button>
-      <button id="resetDemoBtn" title="Reset local prototype state">Reset Demo</button>
-    </div>
-  </header>
+    <nav class="flex-1 py-4 space-y-1 text-sm font-medium">
+      <button onclick="showTab('home')" id="side-home" class="w-full flex items-center gap-3 px-5 py-3 hover:bg-slate-800/50 transition active-sidebar">
+        <i class="fa-solid fa-house w-5"></i> Home Store
+      </button>
+      <button onclick="showTab('chat')" id="side-chat" class="w-full flex items-center gap-3 px-5 py-3 text-slate-400 hover:bg-slate-800/50 transition">
+        <i class="fa-regular fa-comment-dots w-5"></i> Live Chat • Comment
+      </button>
+      <button onclick="showTab('live')" id="side-live" class="w-full flex items-center gap-3 px-5 py-3 text-slate-400 hover:bg-slate-800/50 transition">
+        <i class="fa-solid fa-tower-broadcast w-5"></i> Live • Streams
+      </button>
+      <button onclick="showTab('search')" id="side-search" class="w-full flex items-center gap-3 px-5 py-3 text-slate-400 hover:bg-slate-800/50 transition">
+        <i class="fa-solid fa-magnifying-glass w-5"></i> Search
+      </button>
+      <button onclick="showTab('channels')" id="side-channels" class="w-full flex items-center gap-3 px-5 py-3 text-slate-400 hover:bg-slate-800/50 transition">
+        <i class="fa-solid fa-tv w-5"></i> Channels
+      </button>
+      <button onclick="showTab('upload')" id="side-upload" class="w-full flex items-center gap-3 px-5 py-3 text-slate-400 hover:bg-slate-800/50 transition">
+        <i class="fa-solid fa-cloud-arrow-up w-5"></i> Upload • Studio • Profile
+      </button>
+      <div class="pt-4 mt-4 border-t border-borderDark px-3">
+        <button onclick="openAdminOrLogin()" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-gold/10 border border-gold/40 text-gold text-xs font-bold hover:bg-gold/20 transition">
+          <i class="fa-solid fa-crown"></i> Owner / Admin Panel
+        </button>
+      </div>
+    </nav>
 
-  <div class="container">
-    <!-- Visual Security & Risk Signboard -->
-    <section class="disclaimer-board">
-      <div class="disclaimer-left">
-        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M24 4L42 11V24C42 35.1 34.3 43.8 24 46C13.7 43.8 6 35.1 6 24V11L24 4Z" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="2.5"/>
-          <path d="M24 14V26" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="24" cy="33" r="2.2" fill="#fde68a"/>
-        </svg>
+    <div class="p-4 border-t border-borderDark text-[11px] text-slate-500">
+      wellroxxgaming-maker.github.io<br>Version 2.5 Beta • Mobile & PC
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="flex-1 md:ml-64 flex flex-col min-h-screen pb-20 md:pb-6">
+
+    <!-- TOP HEADER -->
+    <header class="sticky top-0 z-30 glass border-b border-borderDark px-3 md:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Mobile Logo -->
+      <div class="flex items-center gap-2.5 cursor-pointer md:hidden" onclick="showTab('home')">
+        <div class="w-9 h-9 rounded-full border-2 border-gold bg-obsidian flex items-center justify-center font-black text-gold text-xs">
+          WR
+        </div>
         <div>
-          <div class="disclaimer-title">SAFETY & RISK DISCLAIMER — NOT 100% RISK-FREE • DOWNLOAD AT YOUR OWN RISK</div>
-          <div class="disclaimer-text">
-            No dedicated backend servers are running yet (Beta). Files are <strong>not guaranteed 100% risk-free</strong> — download strictly at <strong>your own risk</strong>.
-            ISO files stay in <strong>Next-Day Quarantine</strong> after scan & admin check. Dating/payment apps and adult content are banned.
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold text-sm text-white">WELL ROXX STORE</span>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-neon/15 text-neon border border-neon/30 font-bold">BETA</span>
           </div>
-        </div>
-      </div>
-      <div class="row">
-        <button id="openCourtInfoBtn">Future Court & Rules</button>
-      </div>
-    </section>
-
-    <!-- YouTube-Style Live Rings Strip -->
-    <section class="live-bar" id="liveRingsBar"></section>
-
-    <!-- Mobile Pane Switcher -->
-    <div class="mobile-tabs" id="mobileTabs">
-      <button class="chip active" data-pane="left">GitHub & Channel</button>
-      <button class="chip" data-pane="center">Store & Upload</button>
-      <button class="chip" data-pane="right">Live, Studio & Chat</button>
-    </div>
-
-    <div class="grid-main">
-      <!-- LEFT COLUMN: Official 100K Channel + GitHub + Social Links -->
-      <div class="col-pane active-pane" id="pane-left">
-        <div class="panel">
-          <div class="panel-title">
-            <span>WELL ROXX MAKER</span>
-            <span class="pill blue-tick">🔵 Certified</span>
-          </div>
-          <div class="small">Official Admin Channel • GitHub: <strong>wellroxxgaming-maker</strong></div>
-          <div class="stats-row">
-            <div class="stat-box">
-              <div class="stat-val">100K</div>
-              <div class="stat-lbl">Followers</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">348</div>
-              <div class="stat-lbl">Following</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val" id="dailyRotationCount">12</div>
-              <div class="stat-lbl">Today Rotated</div>
-            </div>
-          </div>
-          <div class="small" id="officialSocialList"></div>
-          <div class="row mt-8">
-            <button id="openSocialManagerBtn">Manage 65+ Global Socials</button>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-title">
-            <span>GitHub Maker Zone</span>
-            <span class="pill">Read-Only</span>
-          </div>
-          <div class="small mb-8">Projects from <strong>wellroxxgaming-maker</strong>:</div>
-          <div id="githubRepoList" class="mt-8"></div>
+          <div class="text-[10px] text-slate-400 leading-none">Community Hub • GitHub Maker</div>
         </div>
       </div>
 
-      <!-- CENTER COLUMN: Store Showcase, Rotation & File Browse Upload -->
-      <div class="col-pane" id="pane-center">
-        <div class="panel">
-          <div class="panel-title">
-            <span>Community Store & 25-Day Rotation Showcase</span>
-            <span class="pill" id="uploadQuotaBadge">Daily Upload: 0/1</span>
-          </div>
-          <div class="row">
-            <input id="searchInput" type="text" placeholder="Search apps, games, ISO builds, certified creators..." />
-          </div>
-          <div class="chips" id="categoryChips"></div>
-          <div id="storeFeed"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-title">
-            <span>Upload App / Game / ISO (Mobile & PC File Browser)</span>
-            <span class="pill warn">2-Step Review</span>
-          </div>
-          <form id="uploadForm">
-            <div class="row">
-              <input id="appTitleInput" type="text" placeholder="App / Game / ISO Name" required />
-              <select id="appCatInput">
-                <option value="Mobile APK">Mobile APK</option>
-                <option value="Games">Games</option>
-                <option value="TV Apps">TV Apps</option>
-                <option value="ISO Build">ISO Build (Next-Day Quarantine)</option>
-                <option value="Utility">Utility</option>
-              </select>
-            </div>
-            <div class="row mt-8">
-              <input id="appAuthorInput" type="text" placeholder="Creator / Developer Name" required />
-              <select id="appSourceInput">
-                <option value="Original Build">Original Build</option>
-                <option value="Edited / Modded">Edited / Modded (Editor Badge)</option>
-                <option value="External Source">External Source (External Badge)</option>
-              </select>
-            </div>
-            <div class="mt-8">
-              <label class="small">Select File from Mobile Storage / PC Explorer (reads real file name & size):</label>
-              <input id="appFileInput" type="file" class="mt-8" />
-            </div>
-            <div class="mt-8">
-              <label class="small">Select Thumbnail Image (optional — shows real image preview):</label>
-              <input id="appThumbInput" type="file" accept="image/*" class="mt-8" />
-            </div>
-            <div id="fileInspectBox" class="small mt-8">No file selected yet.</div>
-            <div class="row mt-12">
-              <button type="submit" class="primary">Submit to Review Queue</button>
-            </div>
-          </form>
-        </div>
+      <!-- Desktop Search -->
+      <div class="hidden md:flex items-center flex-1 max-w-md relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 text-slate-500 text-xs"></i>
+        <input type="text" placeholder="Search apps, tools, ISOs, streams, or creators..." onfocus="showTab('search')"
+          class="w-full bg-obsidian border border-borderDark rounded-full pl-9 pr-4 py-1.5 text-xs focus:outline-none focus:border-neon transition" />
       </div>
 
-      <!-- RIGHT COLUMN: Live TV + Creator Studio + Chat & Requests -->
-      <div class="col-pane" id="pane-right">
-        <div class="panel">
-          <div class="panel-title">
-            <span>Live Stage (TV / Ephemeral)</span>
-            <div class="row">
-              <button id="toggleOrientationBtn">Landscape</button>
-              <button id="endLiveBtn" class="danger">Auto-Delete Live</button>
-            </div>
-          </div>
-          <div id="liveStage" class="live-stage">
-            <div class="row" style="justify-content: space-between;">
-              <strong id="liveHostTitle">WELL ROXX MAKER 🔵</strong>
-              <span class="live-tag" id="liveStatusTag">LIVE</span>
-            </div>
-            <div class="small mt-8" id="liveStreamDesc">
-              Ephemeral stream: vanishes automatically when ended; nothing is stored permanently.
-            </div>
-          </div>
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 md:gap-3">
+        <span id="roleBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-borderDark text-[11px] text-slate-300">
+          <i class="fa-regular fa-user text-neon"></i> <span id="userEmailText">roxxgaming56@gmail.com</span>
+        </span>
+        <button onclick="openModal('notifModal')" class="relative w-8 h-8 rounded-full bg-card border border-borderDark flex items-center justify-center hover:border-neon transition">
+          <i class="fa-regular fa-bell text-sm text-slate-200"></i>
+          <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-crimson text-[9px] font-bold flex items-center justify-center">3</span>
+        </button>
+        <button onclick="openModal('loginModal')" class="w-8 h-8 rounded-full bg-gradient-to-tr from-gold to-neon p-0.5">
+          <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center text-[10px] font-bold text-white">G</div>
+        </button>
+      </div>
+    </header>
 
-          <div class="panel-title mt-12">
-            <span>Live Viewer Chat (AI Moderated)</span>
-            <select id="aiModModeSelect" style="width:auto; padding:4px 8px; font-size:11px;">
-              <option value="healthy">Healthy AI Mode</option>
-              <option value="basic">Basic Banned-Words Mode</option>
-            </select>
+    <!-- CONTENT AREA -->
+    <main class="flex-1 p-3 md:p-6 max-w-7xl w-full mx-auto space-y-5">
+
+      <!-- 1. HOME SCREEN -->
+      <section id="tab-home" class="space-y-4">
+        <!-- Safety Disclaimer -->
+        <div class="rounded-xl border border-gold/40 bg-gradient-to-r from-gold/10 to-obsidian p-3.5 text-xs">
+          <div class="font-bold text-gold flex items-center gap-2 mb-1">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            SAFETY & RISK DISCLAIMER — NOT 100% RISK-FREE • DOWNLOAD AT YOUR OWN RISK
           </div>
-          <div class="row">
-            <input id="bannedWordsInput" type="text" placeholder="Custom banned words (comma separated, e.g. spam, scam)" />
-            <button id="saveBannedWordsBtn">Save Words</button>
-          </div>
-          <div class="chat-box mt-8" id="liveChatBox"></div>
-          <form id="liveChatForm" class="row">
-            <input id="liveChatInput" type="text" placeholder="Type in live chat..." required />
-            <button type="submit" class="primary">Send</button>
-          </form>
+          <p class="text-slate-300 text-[11px] leading-relaxed">
+            No dedicated backend servers are running yet (Beta). ISO files stay in Next-Day Quarantine after scan & admin check. Dating/payment apps and adult content are banned.
+          </p>
+          <a href="#" onclick="alert('Future Court & Rules Modal')" class="inline-block mt-1.5 text-gold underline text-[10px] font-semibold">Future Court & Rules ↗</a>
         </div>
 
-        <div class="panel">
-          <div class="panel-title">
-            <span>Creator Studio & Build Requests</span>
-            <span class="pill">1/Day Req</span>
-          </div>
-          <div class="small">
-            Monetization & payouts are <strong>Coming Soon (Beta)</strong> — hooks ready for future updates.
-          </div>
-          <form id="requestForm" class="mt-8">
-            <input id="requestInput" type="text" placeholder="Send build request or feedback to Admin..." required />
-            <div class="row mt-8">
-              <button type="submit" class="primary">Send Request</button>
-            </div>
-          </form>
-          <div id="publicQueuePreview" class="mt-12"></div>
+        <!-- Category Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 text-xs font-medium">
+          <button onclick="showTab('home')" class="shrink-0 px-3.5 py-1.5 rounded-full bg-card border border-neon/50 text-neon"><i class="fa-solid fa-gamepad mr-1"></i> Top Games</button>
+          <button onclick="showTab('search')" class="shrink-0 px-3.5 py-1.5 rounded-full bg-card border border-borderDark hover:border-slate-500"><i class="fa-solid fa-bag-shopping mr-1"></i> Shopping Apps</button>
+          <button onclick="showTab('search')" class="shrink-0 px-3.5 py-1.5 rounded-full bg-card border border-borderDark hover:border-slate-500"><i class="fa-regular fa-star mr-1"></i> Children</button>
+          <button onclick="showTab('channels')" class="shrink-0 px-3.5 py-1.5 rounded-full bg-card border border-borderDark hover:border-neon"><i class="fa-solid fa-tv mr-1"></i> Channels</button>
+          <a href="https://github.com/wellroxxgaming-maker" target="_blank" class="shrink-0 px-3.5 py-1.5 rounded-full bg-card border border-borderDark hover:border-gold text-slate-300">
+            <i class="fa-brands fa-github mr-1"></i> GitHub: wellroxxgaming-maker
+          </a>
         </div>
-      </div>
-    </div>
 
-    <!-- Bottom Sections: Reports, Status Tags, Pinned Notice & Local Backup -->
-    <section class="panel mt-12">
-      <div class="panel-title">
-        <span>Reports, Status Tracker, Pinned Notice & Backup</span>
-        <span class="pill" id="pinnedNoticeBadge">Pinned: Beta rules active</span>
-      </div>
-      <form id="reportForm" class="row">
-        <input id="reportTargetInput" type="text" placeholder="App or channel name to report" required />
-        <input id="reportReasonInput" type="text" placeholder="Reason (bug, broken link, policy issue)" required />
-        <button type="submit" class="danger">Submit Report</button>
-      </form>
-      <div id="reportsList" class="mt-12"></div>
-      <div class="row mt-12">
-        <button id="exportStateBtn">Copy JSON Backup</button>
-        <span id="backupStatus" class="small"></span>
-      </div>
-    </section>
+        <!-- Sponsored Ad Banner -->
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 text-[11px] text-slate-400">
+            <i class="fa-solid fa-tag text-neon"></i> App Displaying Ad • <span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px]">Sponsored</span>
+          </div>
+          <div class="rounded-xl bg-gradient-to-r from-card via-navy to-obsidian border border-borderDark p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-crimson/20 border border-crimson/40 flex items-center justify-center text-crimson font-black text-xs">LIVE</div>
+              <div>
+                <div class="font-bold text-sm text-white">FanCode — Watch Live Sports</div>
+                <div class="text-xs text-slate-400">Australia vs New Zealand • 12+ • 4.1★ • Streaming Live Now</div>
+              </div>
+            </div>
+            <button onclick="openAppDetail('FanCode - Watch Live Sports', 'Live Sports & Creator Review', '4.1★', '28 MB')" class="px-5 py-2 rounded-lg bg-neon text-obsidian font-bold text-xs hover:brightness-110 transition">
+              Install
+            </button>
+          </div>
+        </div>
+
+        <!-- Suggested Apps Grid -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-sm md:text-base">Suggested for You</h2>
+            <button onclick="showTab('search')" class="text-xs text-neon hover:underline">See All</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div onclick="openAppDetail('Well Roxx Maker', 'v2.4 • Community Utility App', '4.9★', '18 MB')" class="cursor-pointer bg-card border border-borderDark hover:border-neon rounded-xl p-3 transition">
+              <div class="w-12 h-12 rounded-xl bg-obsidian border-2 border-neon flex items-center justify-center font-black text-neon mb-2">WR</div>
+              <div class="font-bold text-xs truncate">Well Roxx Maker</div>
+              <div class="text-[10px] text-emerald-400">Uploaded App • Community</div>
+              <div class="text-[10px] text-slate-400 mt-1">4.9★ • Installed</div>
+            </div>
+            <div onclick="openAppDetail('Well Roxx OS (ISO)', 'v1.0 x86_64 Linux ISO', '4.8★', '1.8 GB')" class="cursor-pointer bg-card border border-borderDark hover:border-gold rounded-xl p-3 transition">
+              <div class="w-12 h-12 rounded-xl bg-obsidian border-2 border-gold flex items-center justify-center text-gold text-xl mb-2"><i class="fa-brands fa-linux"></i></div>
+              <div class="font-bold text-xs truncate">Well Roxx OS (ISO)</div>
+              <div class="text-[10px] text-gold">Next-Day Quarantine Clear</div>
+              <div class="text-[10px] text-slate-400 mt-1">4.8★ • Download</div>
+            </div>
+            <div onclick="openAppDetail('Instagram', 'Social • Verified App', '4.5★', '14 MB')" class="cursor-pointer bg-card border border-borderDark hover:border-neon rounded-xl p-3 transition">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-xl mb-2"><i class="fa-brands fa-instagram"></i></div>
+              <div class="font-bold text-xs truncate">Instagram</div>
+              <div class="text-[10px] text-slate-400">Verified Channel</div>
+              <div class="text-[10px] text-slate-400 mt-1">4.5★ • Install</div>
+            </div>
+            <div onclick="openAppDetail('Gemini Notebook', 'Productivity • AI Notes', '4.4★', '42 MB')" class="cursor-pointer bg-card border border-borderDark hover:border-neon rounded-xl p-3 transition">
+              <div class="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 text-xl mb-2"><i class="fa-solid fa-book-open"></i></div>
+              <div class="font-bold text-xs truncate">Gemini Notebook</div>
+              <div class="text-[10px] text-slate-400">AI Tools</div>
+              <div class="text-[10px] text-slate-400 mt-1">4.4★ • Install</div>
+            </div>
+            <div onclick="openAppDetail('Facebook', 'Social • Verified App', '4.3★', '58 MB')" class="cursor-pointer bg-card border border-borderDark hover:border-neon rounded-xl p-3 transition">
+              <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xl mb-2"><i class="fa-brands fa-facebook-f"></i></div>
+              <div class="font-bold text-xs truncate">Facebook</div>
+              <div class="text-[10px] text-slate-400">Meta Verified</div>
+              <div class="text-[10px] text-slate-400 mt-1">4.3★ • Install</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CHANNELS TAB -->
+      <section id="tab-channels" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-base">Channels • Creator Community</h2>
+          <span class="text-xs text-slate-400">Verified Makers & Streamers</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-card border border-neon/40 rounded-xl p-4 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-obsidian border-2 border-neon flex items-center justify-center font-black text-neon text-xs">WR</div>
+              <div>
+                <div class="font-bold text-xs flex items-center gap-1">Well Roxx Maker <i class="fa-solid fa-circle-check text-neon text-[10px]"></i></div>
+                <div class="text-[11px] text-slate-400">100K Followers • 12 Apps</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="toggleFollow(this)" class="flex-1 py-1.5 rounded-lg bg-neon text-obsidian font-bold text-xs">✓ Following</button>
+              <button onclick="alert('Collab request sent to Well Roxx Maker!')" class="px-3 py-1.5 rounded-lg bg-gold/20 border border-gold/50 text-gold text-xs font-bold">Collab</button>
+            </div>
+          </div>
+          <div class="bg-card border border-borderDark rounded-xl p-4 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-obsidian border-2 border-crimson flex items-center justify-center font-black text-crimson text-xs">WAX</div>
+              <div>
+                <div class="font-bold text-xs flex items-center gap-1">WAX 777 <span class="text-[9px] bg-crimson px-1 rounded text-white">LIVE</span></div>
+                <div class="text-[11px] text-slate-400">75K Followers • Gaming</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="toggleFollow(this)" class="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-neon hover:text-obsidian font-bold text-xs transition">+ Follow</button>
+              <button onclick="showTab('live')" class="px-3 py-1.5 rounded-lg bg-crimson/20 border border-crimson/40 text-crimson text-xs font-bold">Watch</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. LIVE CHAT & COMMENT -->
+      <section id="tab-chat" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-card border border-borderDark rounded-xl flex flex-col h-[500px]">
+          <div class="p-3 border-b border-borderDark flex items-center justify-between">
+            <span class="font-bold text-sm"><i class="fa-regular fa-comment-dots text-neon mr-1"></i> Live Chat</span>
+            <span class="text-[11px] text-emerald-400">● 1,420 Online</span>
+          </div>
+          <div id="chatMessages" class="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
+            <div><span class="font-bold text-neon">Well Roxx Maker [Admin]:</span> Welcome to WELL ROXX STORE Live Chat!</div>
+            <div><span class="font-bold text-crimson">WAX 777:</span> Streaming live Free Fire & ROM review soon!</div>
+            <div><span class="font-bold text-slate-300">Aju_Gamer:</span> Well Roxx Maker v2.4 works super smooth on my POCO!</div>
+          </div>
+          <div class="p-2.5 border-t border-borderDark flex gap-2">
+            <input id="chatInput" type="text" placeholder="Type a message..." class="flex-1 bg-obsidian border border-borderDark rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-neon" />
+            <button onclick="sendChat()" class="px-4 py-2 rounded-lg bg-neon text-obsidian font-bold text-xs"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+
+        <div class="bg-card border border-borderDark rounded-xl p-4 space-y-3 h-[500px] overflow-y-auto">
+          <div class="font-bold text-sm border-b border-borderDark pb-2">Community Comments & App Feedback</div>
+          <div class="bg-obsidian/70 p-3 rounded-lg border border-borderDark text-xs space-y-1">
+            <div class="font-bold text-gold">cyber_dev21 • 4.5★</div>
+            <p class="text-slate-300">Custom Linux ISO scan completed in Next-Day Quarantine. Clean and fast install!</p>
+          </div>
+          <div class="bg-obsidian/70 p-3 rounded-lg border border-borderDark text-xs space-y-1">
+            <div class="font-bold text-neon">Vipin_K • 5.0★</div>
+            <p class="text-slate-300">Verified safe package, thanks creator!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. LIVE STREAMS -->
+      <section id="tab-live" class="hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-card border border-borderDark rounded-xl overflow-hidden">
+            <div class="relative bg-black aspect-video flex items-center justify-center">
+              <div class="text-center space-y-2">
+                <i class="fa-solid fa-tower-broadcast text-4xl text-crimson animate-pulse"></i>
+                <div class="font-bold text-sm">LIVE: WAX 777 • Free Fire & Custom ROM Review</div>
+                <div class="text-xs text-slate-400">14.2K watching • Quality: <span id="streamResLabel" class="text-neon font-bold">1080p60</span></div>
+              </div>
+              <div class="absolute top-3 left-3 flex gap-2">
+                <span class="px-2 py-0.5 rounded bg-crimson text-[10px] font-bold">● LIVE</span>
+                <button onclick="showTab('home')" class="px-2 py-0.5 rounded bg-black/70 border border-slate-600 text-[10px]"><i class="fa-solid fa-arrow-left mr-1"></i>Exit Stream</button>
+              </div>
+            </div>
+            <div class="p-3 flex flex-wrap items-center justify-between gap-2 border-t border-borderDark text-xs">
+              <div class="flex items-center gap-2">
+                <button onclick="alert('Stream Paused/Resumed')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700"><i class="fa-solid fa-pause mr-1"></i>Pause</button>
+                <button onclick="alert('Synced to Live Edge')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700"><i class="fa-solid fa-rotate-right mr-1"></i>Sync Live</button>
+                <button onclick="alert('Seeked back 10s')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">-10s</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <select onchange="document.getElementById('streamResLabel').innerText=this.value" class="bg-obsidian border border-borderDark rounded px-2 py-1 text-xs">
+                  <option>1080p60</option>
+                  <option>720p60</option>
+                  <option>480p</option>
+                  <option>360p</option>
+                  <option>Auto</option>
+                </select>
+                <button onclick="alert('Stream reported to Admin Moderation Queue!')" class="px-2.5 py-1 rounded bg-crimson/20 border border-crimson/40 text-crimson font-bold">
+                  <i class="fa-solid fa-flag mr-1"></i>Report
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-card border border-borderDark rounded-xl p-3 flex flex-col justify-between">
+            <div class="space-y-2 text-xs">
+              <div class="font-bold border-b border-borderDark pb-2">Stream Info</div>
+              <div class="font-bold text-white">WAX 777</div>
+              <p class="text-slate-400">Gaming & App Review • Streamed via FanCode Network</p>
+              <div class="flex gap-2 pt-2">
+                <button onclick="toggleFollow(this)" class="flex-1 py-1.5 rounded bg-neon text-obsidian font-bold">+ Follow</button>
+                <button onclick="alert('Collab Request Sent!')" class="flex-1 py-1.5 rounded bg-gold/20 text-gold border border-gold/40 font-bold">Collab</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SEARCH TAB -->
+      <section id="tab-search" class="hidden space-y-4">
+        <div class="flex gap-2">
+          <input type="text" placeholder="Search verified apps, tools, ISOs, or creators..." class="flex-1 bg-card border border-borderDark rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-neon" />
+          <button class="px-5 py-2.5 rounded-xl bg-neon text-obsidian font-bold text-xs">Search</button>
+        </div>
+        <div class="bg-card border border-gold/40 rounded-xl p-4 space-y-2">
+          <div class="text-[10px] font-bold text-gold uppercase">Promoted • Verified Creator</div>
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-bold text-sm">Well Roxx Maker • Official Community Tools v2.4</div>
+              <div class="text-xs text-slate-400">100K Followers • 4.9★ • 482K Installs</div>
+            </div>
+            <button onclick="openAppDetail('Well Roxx Maker', 'v2.4 • Community Utility App', '4.9★', '18 MB')" class="px-4 py-1.5 rounded-lg bg-neon text-obsidian font-bold text-xs">Install</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. UPLOAD / STUDIO / PROFILE -->
+      <section id="tab-upload" class="hidden space-y-4">
+        <div class="flex gap-2 border-b border-borderDark pb-2 text-xs font-bold">
+          <button onclick="showSubTab('sub-upload')" class="px-4 py-1.5 rounded-lg bg-neon text-obsidian">Upload</button>
+          <button onclick="showSubTab('sub-studio')" class="px-4 py-1.5 rounded-lg bg-card border border-borderDark text-slate-300">Studio</button>
+          <button onclick="showSubTab('sub-profile')" class="px-4 py-1.5 rounded-lg bg-card border border-borderDark text-slate-300">Profile</button>
+        </div>
+
+        <!-- Upload SubTab -->
+        <div id="sub-upload" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="cursor-pointer bg-card border border-neon/40 hover:bg-neon/10 rounded-xl p-4 text-center space-y-1 transition">
+              <input type="file" multiple accept=".apk" class="hidden" onchange="addFilesToQueue(this.files, 'APK')" />
+              <i class="fa-brands fa-android text-2xl text-neon"></i>
+              <div class="font-bold text-xs">Choose APK File</div>
+              <div class="text-[10px] text-slate-400">Multi-select supported</div>
+            </label>
+            <label class="cursor-pointer bg-card border border-purple-500/40 hover:bg-purple-500/10 rounded-xl p-4 text-center space-y-1 transition">
+              <input type="file" multiple accept=".zip,.iso,.tar,.git" class="hidden" onchange="addFilesToQueue(this.files, 'ISO/ZIP')" />
+              <i class="fa-solid fa-file-code text-2xl text-purple-400"></i>
+              <div class="font-bold text-xs">Choose Source / ISO</div>
+              <div class="text-[10px] text-slate-400">24-hr Quarantine check</div>
+            </label>
+            <label class="cursor-pointer bg-card border border-gold/40 hover:bg-gold/10 rounded-xl p-4 text-center space-y-1 transition">
+              <input type="file" multiple accept="video/*,image/*" class="hidden" onchange="addFilesToQueue(this.files, 'Media')" />
+              <i class="fa-solid fa-photo-film text-2xl text-gold"></i>
+              <div class="font-bold text-xs">Choose Video / Photo</div>
+              <div class="text-[10px] text-slate-400">Shorts, Thumbnails</div>
+            </label>
+          </div>
+
+          <div class="bg-card border border-borderDark rounded-xl p-4 space-y-2">
+            <div class="font-bold text-xs">File Upload Queue (Next-Day Quarantine)</div>
+            <div id="uploadQueue" class="space-y-2 text-xs text-slate-300">
+              <div class="flex justify-between items-center bg-obsidian p-2.5 rounded-lg border border-borderDark">
+                <span>wellroxx_app.apk (42.5 MB)</span>
+                <span class="text-emerald-400 text-[10px]">Ready • Waiting in Queue</span>
+              </div>
+              <div class="flex justify-between items-center bg-obsidian p-2.5 rounded-lg border border-gold/30">
+                <span>custom_rom_v1.0.iso (1.8 GB)</span>
+                <span class="text-gold text-[10px]">⏳ Next-Day Quarantine (24h)</span>
+              </div>
+            </div>
+            <button onclick="alert('All queued files submitted to Next-Day Quarantine & Admin Scan!')" class="w-full py-2.5 mt-2 rounded-lg bg-neon text-obsidian font-bold text-xs">
+              Upload All Files to Queue
+            </button>
+          </div>
+        </div>
+
+        <!-- Studio SubTab -->
+        <div id="sub-studio" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-card border border-borderDark rounded-xl p-4 space-y-3 text-xs">
+            <div class="font-bold text-sm text-crimson"><i class="fa-solid fa-circle-dot mr-1"></i> Go Live & Stream Setup</div>
+            <div>
+              <label class="text-[10px] text-slate-400">RTMP URL</label>
+              <input type="text" value="rtmp://live.wellroxx.io/app" readonly class="w-full bg-obsidian border border-borderDark rounded px-2.5 py-1.5 mt-1" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400">Stream Key</label>
+              <input id="streamKeyInput" type="password" value="wr_live_777_secret_key" readonly class="w-full bg-obsidian border border-borderDark rounded px-2.5 py-1.5 mt-1" />
+            </div>
+            <button onclick="alert('Live Broadcast Started!')" class="w-full py-2 rounded-lg bg-crimson text-white font-bold">Start Live Broadcast</button>
+          </div>
+          <div class="bg-card border border-borderDark rounded-xl p-4 space-y-3 text-xs">
+            <div class="font-bold text-sm text-gold">Collab Manager (2 Pending)</div>
+            <div class="bg-obsidian p-2.5 rounded-lg border border-borderDark flex justify-between items-center">
+              <span>@IndieDevStudio • Joint App</span>
+              <button onclick="alert('Collab Accepted!')" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 font-bold">Accept</button>
+            </div>
+            <div class="bg-obsidian p-2.5 rounded-lg border border-borderDark flex justify-between items-center">
+              <span>@WAX777 • Live Review</span>
+              <button onclick="alert('Collab Accepted!')" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 font-bold">Accept</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile SubTab -->
+        <div id="sub-profile" class="hidden bg-card border border-borderDark rounded-xl p-4 space-y-3 text-xs max-w-lg">
+          <div class="font-bold text-sm">Edit Channel Settings</div>
+          <div>
+            <label class="text-[10px] text-slate-400">Channel Name</label>
+            <input type="text" value="Well Roxx Maker" class="w-full bg-obsidian border border-borderDark rounded px-3 py-2 mt-1" />
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400">Handle</label>
+            <input type="text" value="@roxxgaming56" class="w-full bg-obsidian border border-borderDark rounded px-3 py-2 mt-1" />
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400">Bio / Description</label>
+            <textarea rows="2" class="w-full bg-obsidian border border-borderDark rounded px-3 py-2 mt-1">Android Developer • Custom Linux ISO Maker • Modder</textarea>
+          </div>
+          <button onclick="alert('Channel Profile Saved!')" class="px-5 py-2 rounded-lg bg-neon text-obsidian font-bold">Save Changes</button>
+        </div>
+      </section>
+
+      <!-- 7. OWNER / ADMIN CONTROL PANEL -->
+      <section id="tab-admin" class="hidden space-y-4">
+        <div class="rounded-xl bg-gradient-to-r from-gold/20 via-navy to-obsidian border border-gold/50 p-4 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-gold text-sm"><i class="fa-solid fa-crown mr-1"></i> OWNER / ADMIN CONTROL PANEL</div>
+            <div class="text-[11px] text-slate-300">Admin ID: #OWN-0001 • Full System Privileges</div>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">ACTIVE</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="bg-card border border-borderDark rounded-xl p-4 space-y-3">
+            <div class="font-bold text-sm">Quarantine & Approval Queue</div>
+            <div class="bg-obsidian p-3 rounded-lg border border-gold/30 space-y-2">
+              <div class="font-bold">custom_rom_v1.0.iso (1.8 GB)</div>
+              <div class="text-[10px] text-emerald-400">Scan: CLEAN (0/68 engines) • 14h left</div>
+              <div class="flex gap-2">
+                <button onclick="alert('Approved & Published!')" class="px-3 py-1 rounded bg-emerald-500/20 text-emerald-400 font-bold">Approve</button>
+                <button onclick="alert('Moved to Hold!')" class="px-3 py-1 rounded bg-gold/20 text-gold font-bold">Hold</button>
+                <button onclick="alert('Rejected!')" class="px-3 py-1 rounded bg-crimson/20 text-crimson font-bold">Ban</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-card border border-borderDark rounded-xl p-4 space-y-3">
+            <div class="font-bold text-sm">Admin ID Requests & System Toggles</div>
+            <div class="bg-obsidian p-3 rounded-lg border border-borderDark flex justify-between items-center">
+              <span>#ADM-77724: @WAX777</span>
+              <button onclick="alert('Admin ID Approved!')" class="px-2.5 py-1 rounded bg-neon text-obsidian font-bold">Approve ID</button>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <span>Beta / No Server Mode</span>
+              <span class="px-2 py-0.5 rounded bg-neon/20 text-neon font-bold">ON</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
   </div>
 
-  <!-- Account & Hidden Admin (@423) Modal -->
-  <div class="modal-backdrop" id="accountModal">
-    <div class="modal-card">
-      <div class="panel-title">
-        <span>Account & Google Sign-In</span>
-        <button id="closeAccountModalBtn">Close</button>
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 glass border-t border-borderDark z-40 flex items-center justify-around py-2 text-[10px] text-slate-400">
+    <button onclick="showTab('home')" id="mob-home" class="flex flex-col items-center gap-0.5 active-nav">
+      <i class="fa-solid fa-house text-base"></i><span>Home</span>
+    </button>
+    <button onclick="showTab('chat')" id="mob-chat" class="flex flex-col items-center gap-0.5">
+      <i class="fa-regular fa-comment-dots text-base"></i><span>Live Chat</span>
+    </button>
+    <button onclick="showTab('live')" id="mob-live" class="flex flex-col items-center gap-0.5">
+      <i class="fa-solid fa-tower-broadcast text-base"></i><span>Live</span>
+    </button>
+    <button onclick="showTab('search')" id="mob-search" class="flex flex-col items-center gap-0.5">
+      <i class="fa-solid fa-magnifying-glass text-base"></i><span>Search</span>
+    </button>
+    <button onclick="showTab('upload')" id="mob-upload" class="flex flex-col items-center gap-0.5">
+      <i class="fa-solid fa-cloud-arrow-up text-base"></i><span>Studio</span>
+    </button>
+  </nav>
+
+  <!-- LOGIN / ADMIN CODE MODAL -->
+  <div id="loginModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-card border border-borderDark rounded-2xl w-full max-w-sm p-5 space-y-4">
+      <div class="flex justify-between items-center">
+        <div class="font-bold text-gold">Sign in to WELL ROXX STORE</div>
+        <button onclick="closeModal('loginModal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <p class="small">Sign in with your Google account to post feedback, upload files, or access hidden Admin controls.</p>
-      <div class="row mt-12">
-        <input id="googleEmailInput" type="email" placeholder="Enter Google email (e.g. creator@gmail.com)" />
-        <button id="googleSignInBtn" class="primary">Continue with Google</button>
+      <button onclick="alert('Signed in with Google!'); closeModal('loginModal')" class="w-full py-2.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold flex items-center justify-center gap-2 hover:bg-slate-700">
+        <i class="fa-brands fa-google text-neon"></i> Continue with Google
+      </button>
+      <div class="border-t border-borderDark pt-3 space-y-2">
+        <div class="text-xs font-bold text-gold"><i class="fa-solid fa-lock mr-1"></i> Admin Access Login (Code: 777777)</div>
+        <input id="adminCodeInput" type="password" placeholder="Enter 6-digit admin code..." class="w-full bg-obsidian border border-gold/40 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-gold" />
+        <button onclick="verifyAdminCode()" class="w-full py-2 rounded-lg bg-gold text-obsidian font-bold text-xs hover:brightness-110">
+          Verify Admin Code & Open Panel
+        </button>
       </div>
-      <div id="adminClaimSection" class="mt-12" style="display:none; border-top:1px solid var(--border); padding-top:12px;">
-        <div class="small">Admin Access:</div>
-        <div class="row mt-8">
-          <input id="adminPinInput" type="password" placeholder="Enter Admin PIN" />
-          <button id="unlockAdminBtn" class="success">Unlock Admin</button>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS MODAL -->
+  <div id="notifModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-card border border-borderDark rounded-2xl w-full max-w-md p-5 space-y-3 text-xs">
+      <div class="flex justify-between items-center border-b border-borderDark pb-2">
+        <div class="font-bold text-sm">Notifications Center</div>
+        <button onclick="closeModal('notifModal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="bg-obsidian p-3 rounded-lg border border-crimson/30">
+        <div class="font-bold text-crimson">● LIVE NOW: WAX 777</div>
+        <p class="text-slate-300">Free Fire & Custom ROM Review • 1080p60</p>
+      </div>
+      <div class="bg-obsidian p-3 rounded-lg border border-neon/30">
+        <div class="font-bold text-neon">App Update: Well Roxx Maker v2.4</div>
+        <p class="text-slate-300">Kernel optimizations & security scan clear.</p>
+      </div>
+      <div class="bg-obsidian p-3 rounded-lg border border-gold/30">
+        <div class="font-bold text-gold">Admin Request: #ADM-77724</div>
+        <p class="text-slate-300">@WAX777 requested Stream Moderator ID.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP DETAIL MODAL -->
+  <div id="appDetailModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-card border border-borderDark rounded-2xl w-full max-w-md p-5 space-y-4 text-xs">
+      <div class="flex justify-between items-start">
+        <div>
+          <div id="modalAppName" class="font-bold text-base text-white">App Name</div>
+          <div id="modalAppMeta" class="text-slate-400">Meta</div>
         </div>
+        <button onclick="closeModal('appDetailModal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
-    </div>
-  </div>
-
-  <!-- Admin Command Center Modal -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal-card" style="max-width:740px;">
-      <div class="panel-title">
-        <span>Admin Command Center (@423)</span>
-        <button id="closeAdminModalBtn">Close</button>
+      <div class="flex gap-3 text-[11px] text-slate-300">
+        <span id="modalAppRating" class="px-2 py-1 rounded bg-obsidian border border-borderDark">4.9★</span>
+        <span id="modalAppSize" class="px-2 py-1 rounded bg-obsidian border border-borderDark">18 MB</span>
+        <span class="px-2 py-1 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Verified Safe</span>
       </div>
-      <div class="small">
-        Role Hooks Ready: Secondary Admin, Owner, Manager, Business • Auto-Ban Trigger: 100+ weekly violations • Dismantle 50K Re-Qualification Active.
-      </div>
-
-      <div class="panel mt-12">
-        <div class="panel-title"><span>Priority Request Queue (Malayalam Translate)</span></div>
-        <div id="adminQueueList"></div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title"><span>Blue Tick Certification (🔵) & Dismantle Controls</span></div>
-        <div id="adminCreatorsList"></div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title"><span>Pending App / ISO Quarantine Approvals</span></div>
-        <div id="adminPendingAppsList"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 65+ Global Social Platforms Modal -->
-  <div class="modal-backdrop" id="socialModal">
-    <div class="modal-card">
-      <div class="panel-title">
-        <span>65+ Global Social Media Platforms</span>
-        <button id="closeSocialModalBtn">Close</button>
-      </div>
-      <div class="row">
-        <select id="socialPlatformSelect"></select>
-        <input id="socialUrlInput" type="url" placeholder="https://..." />
-        <button id="addSocialLinkBtn" class="primary">Add Link</button>
-      </div>
-      <div id="socialDirectoryList" class="social-grid mt-12"></div>
+      <button onclick="alert('Download / Install Started!'); closeModal('appDetailModal')" class="w-full py-2.5 rounded-lg bg-neon text-obsidian font-bold">
+        <i class="fa-solid fa-download mr-1"></i> Install Now
+      </button>
     </div>
   </div>
 
   <script>
-    const GLOBAL_PLATFORMS = [
-      "YouTube", "Instagram", "X / Twitter", "Discord", "Telegram", "GitHub", "Reddit",
-      "Twitch", "Kick", "TikTok", "Snapchat", "WhatsApp Channel", "Facebook", "LinkedIn",
-      "Threads", "Bluesky", "Mastodon", "Steam", "Itch.io", "Epic Games", "Patreon",
-      "Ko-fi", "Buy Me a Coffee", "Medium", "Substack", "Pinterest", "Quora", "VK",
-      "LINE", "KakaoTalk", "WeChat", "Weibo", "Bilibili", "Niconico", "Trovo", "DLive",
-      "Rumble", "Odysee", "PeerTube", "Vimeo", "Dailymotion", "SoundCloud", "Spotify",
-      "Bandcamp", "Mixcloud", "Behance", "Dribbble", "ArtStation", "Figma", "CodePen",
-      "Stack Overflow", "Hugging Face", "SourceForge", "Bitbucket", "GitLab", "Product Hunt",
-      "Tumblr", "Flickr", "500px", "goodreads", "Letterboxd", "Strava", "Chess.com",
-      "Roblox", "Minecraft Marketplace"
-    ];
+    const tabs = ['home', 'channels', 'chat', 'live', 'search', 'upload', 'admin'];
+    let isAdmin = false;
 
-    const STORAGE_KEY = "well_roxx_store_state_v1";
-
-    const defaultState = {
-      user: null,
-      adminPinClaimed: false,
-      isAdminUnlocked: false,
-      orientation: "landscape",
-      liveActive: true,
-      liveHost: "WELL ROXX MAKER 🔵",
-      aiModMode: "healthy",
-      bannedWords: ["scam", "spam", "cheat"],
-      pinnedNotice: "Beta rules active: 1 upload/day, ISO next-day quarantine, own-risk downloads.",
-      socialLinks: [
-        { platform: "GitHub", url: "https://github.com/wellroxxgaming-maker" },
-        { platform: "YouTube", url: "https://youtube.com" },
-        { platform: "Discord", url: "https://discord.com" }
-      ],
-      apps: [
-        {
-          id: "app-1",
-          title: "WellRoxx Utility Suite",
-          category: "Utility",
-          author: "WELL ROXX MAKER",
-          certified: true,
-          sourceBadge: "Original Build",
-          sizeLabel: "42 MB",
-          quarantined: false,
-          thumb: ""
-        },
-        {
-          id: "app-2",
-          title: "Custom Linux ISO Preview",
-          category: "ISO Build",
-          author: "WELL ROXX MAKER",
-          certified: true,
-          sourceBadge: "Original Build",
-          sizeLabel: "1.8 GB",
-          quarantined: true,
-          thumb: ""
-        }
-      ],
-      pendingApps: [],
-      creators: [
-        { name: "WELL ROXX MAKER", certified: true, dismantled: false, followers: 100000, violations: 0 },
-        { name: "IndieDev Studio", certified: false, dismantled: false, followers: 18500, violations: 2 }
-      ],
-      requests: [
-        {
-          id: "req-1",
-          author: "PlayerOne",
-          text: "Please add dark mode game controller mapping support.",
-          priority: "1st",
-          done: false,
-          mlText: ""
-        }
-      ],
-      reports: [
-        {
-          id: "rep-1",
-          target: "WellRoxx Utility Suite",
-          reason: "Checked build — smooth performance on test device.",
-          status: "Resolved"
-        }
-      ],
-      liveChat: [
-        { sender: "WELL ROXX MAKER 🔵", text: "Welcome to the live stage! Ask questions about builds or ISO rules." }
-      ]
-    };
-
-    let state = loadState();
-    let selectedCategory = "All";
-    let inspectedFileMeta = { name: "", sizeLabel: "", isIso: false, thumbDataUrl: "" };
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
-      } catch {
-        return structuredClone(defaultState);
-      }
+    function showTab(tab) {
+      tabs.forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (el) el.classList.add('hidden');
+        const side = document.getElementById('side-' + t);
+        if (side) { side.classList.remove('active-sidebar'); side.classList.add('text-slate-400'); }
+        const mob = document.getElementById('mob-' + t);
+        if (mob) mob.classList.remove('active-nav');
+      });
+      const target = document.getElementById('tab-' + tab);
+      if (target) target.classList.remove('hidden');
+      const activeSide = document.getElementById('side-' + tab);
+      if (activeSide) { activeSide.classList.add('active-sidebar'); activeSide.classList.remove('text-slate-400'); }
+      const activeMob = document.getElementById('mob-' + tab);
+      if (activeMob) activeMob.classList.add('active-nav');
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
+    function showSubTab(sub) {
+      ['sub-upload', 'sub-studio', 'sub-profile'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(sub).classList.remove('hidden');
     }
 
-    function formatBytes(bytes) {
-      if (!bytes) return "0 B";
-      const gb = bytes / (1024 ** 3);
-      if (gb >= 1) return gb.toFixed(2) + " GB";
-      const mb = bytes / (1024 ** 2);
-      return mb.toFixed(1) + " MB";
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function openAdminOrLogin() {
+      if (isAdmin) showTab('admin');
+      else openModal('loginModal');
     }
 
-    function renderAll() {
-      // Top bar
-      const badge = document.getElementById("currentUserBadge");
-      badge.textContent = state.user ? `${state.user.email}${state.isAdminUnlocked ? " • ADMIN" : ""}` : "Guest Visitor";
-
-      const adminBtn = document.getElementById("adminPanelBtn");
-      adminBtn.style.display = state.isAdminUnlocked ? "inline-flex" : "none";
-
-      // Live rings
-      const liveBar = document.getElementById("liveRingsBar");
-      liveBar.innerHTML = "";
-      state.creators.forEach((c, idx) => {
-        const isLive = state.liveActive && idx === 0;
-        const el = document.createElement("div");
-        el.className = "live-item";
-        el.innerHTML = `
-          <div class="avatar-ring ${isLive ? "is-live" : ""}">
-            <div class="avatar-inner">${c.name.slice(0, 2).toUpperCase()}</div>
-          </div>
-          <div class="small" style="max-width:78px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-            ${c.name} ${c.certified ? "🔵" : ""}
-          </div>
-          ${isLive ? `<span class="live-tag">LIVE</span>` : `<span class="small">Channel</span>`}
-        `;
-        el.onclick = () => {
-          state.liveHost = `${c.name}${c.certified ? " 🔵" : ""}`;
-          state.liveActive = true;
-          saveState();
-        };
-        liveBar.appendChild(el);
-      });
-
-      // Official social links
-      const socialEl = document.getElementById("officialSocialList");
-      socialEl.innerHTML = `<div class="social-grid">${
-        state.socialLinks.map(s => `<a class="social-tag" href="${s.url}" target="_blank" rel="noopener">${s.platform}</a>`).join("")
-      }</div>`;
-
-      // GitHub repos
-      const ghEl = document.getElementById("githubRepoList");
-      const repos = [
-        { name: "wellroxx-store", desc: "Community app store & studio hub" },
-        { name: "custom-rom-notes", desc: "Android build & device configs" },
-        { name: "utility-scripts", desc: "Lightweight automation tools" }
-      ];
-      ghEl.innerHTML = repos.map(r => `
-        <div class="app-card">
-          <strong>${r.name}</strong>
-          <div class="small">${r.desc}</div>
-        </div>
-      `).join("");
-
-      // Categories & Store Feed
-      const cats = ["All", "Mobile APK", "Games", "TV Apps", "ISO Build", "Utility"];
-      const chipsEl = document.getElementById("categoryChips");
-      chipsEl.innerHTML = cats.map(cat => `
-        <button class="chip ${selectedCategory === cat ? "active" : ""}" data-cat="${cat}">${cat}</button>
-      `).join("");
-      chipsEl.querySelectorAll("[data-cat]").forEach(btn => {
-        btn.onclick = () => {
-          selectedCategory = btn.dataset.cat;
-          renderAll();
-        };
-      });
-
-      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const filtered = state.apps.filter(a => {
-        const catOk = selectedCategory === "All" || a.category === selectedCategory;
-        const qOk = !q || a.title.toLowerCase().includes(q) || a.author.toLowerCase().includes(q);
-        return catOk && qOk;
-      });
-
-      const feedEl = document.getElementById("storeFeed");
-      feedEl.innerHTML = filtered.length ? filtered.map(app => {
-        const thumbHtml = app.thumb
-          ? `<img class="app-thumb" src="${app.thumb}" alt="${app.title}" />`
-          : `<div class="app-thumb" style="display:grid;place-items:center;font-size:11px;color:#94a3b8;">${app.category.slice(0, 3)}</div>`;
-
-        return `
-          <div class="app-card">
-            <div class="app-head">
-              <div class="row" style="align-items:flex-start;">
-                ${thumbHtml}
-                <div>
-                  <strong>${app.title}</strong>
-                  <div class="small">
-                    By <strong>${app.author}</strong>
-                    ${app.certified ? `<span class="pill blue-tick">🔵 Certified</span>` : ""}
-                    <span class="pill">${app.category}</span>
-                    <span class="pill warn">${app.sourceBadge}</span>
-                    <span class="small">• ${app.sizeLabel}</span>
-                  </div>
-                </div>
-              </div>
-              <div>
-                ${app.quarantined
-                  ? `<span class="pill danger">Next-Day ISO Quarantine</span>`
-                  : `<button class="primary" onclick="alert('Download started at your own risk: ${app.title}')">Download</button>`}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("") : `<div class="small">No matching builds found.</div>`;
-
-      // Live stage
-      const stage = document.getElementById("liveStage");
-      stage.classList.toggle("portrait-mode", state.orientation === "portrait");
-      document.getElementById("toggleOrientationBtn").textContent =
-        state.orientation === "landscape" ? "Landscape" : "Portrait";
-      document.getElementById("liveHostTitle").textContent = state.liveHost;
-      document.getElementById("liveStatusTag").textContent = state.liveActive ? "LIVE" : "ENDED & WIPED";
-      document.getElementById("liveStatusTag").style.background = state.liveActive ? "#e11d48" : "#475569";
-      document.getElementById("aiModModeSelect").value = state.aiModMode;
-      document.getElementById("bannedWordsInput").value = state.bannedWords.join(", ");
-
-      // Live chat
-      const chatBox = document.getElementById("liveChatBox");
-      chatBox.innerHTML = state.liveChat.map(m => `
-        <div class="msg">
-          <div class="msg-meta"><span><strong>${m.sender}</strong></span><span>Live</span></div>
-          <div>${m.text}</div>
-        </div>
-      `).join("");
-
-      // Public requests preview
-      const pubReq = document.getElementById("publicQueuePreview");
-      pubReq.innerHTML = state.requests.map(r => `
-        <div class="app-card">
-          <div class="row" style="justify-content:space-between;">
-            <strong>${r.author}</strong>
-            <span class="pill">${r.priority}</span>
-          </div>
-          <div class="small mt-8">${r.text}</div>
-          ${r.mlText ? `<div class="small mt-8" style="color:#6ee7b7;">മലയാളം: ${r.mlText}</div>` : ""}
-          <div class="small mt-8">Status: ${r.done ? "✅ Approved" : "In Queue"}</div>
-        </div>
-      `).join("");
-
-      // Reports & pinned notice
-      document.getElementById("pinnedNoticeBadge").textContent = `Pinned: ${state.pinnedNotice}`;
-      const repEl = document.getElementById("reportsList");
-      repEl.innerHTML = state.reports.map(rep => `
-        <div class="app-card">
-          <div class="row" style="justify-content:space-between;">
-            <strong>${rep.target}</strong>
-            <span class="pill warn">${rep.status}</span>
-          </div>
-          <div class="small mt-8">${rep.reason}</div>
-        </div>
-      `).join("");
-
-      if (state.isAdminUnlocked) renderAdminModalLists();
-    }
-
-    function moderateChatMessage(text) {
-      const lower = text.toLowerCase();
-      for (const w of state.bannedWords) {
-        const clean = w.trim().toLowerCase();
-        if (clean && lower.includes(clean)) {
-          return { blocked: true, reason: `Blocked by custom banned word: "${clean}"` };
-        }
-      }
-      if (state.aiModMode === "healthy") {
-        const toxicHits = ["idiot", "stupid", "trash", "fake", "scammer"];
-        if (toxicHits.some(t => lower.includes(t))) {
-          return { blocked: true, reason: "Healthy AI filtered aggressive/unhealthy wording." };
-        }
-      }
-      return { blocked: false, text };
-    }
-
-    // Event bindings
-    document.getElementById("searchInput").addEventListener("input", renderAll);
-
-    document.querySelectorAll("#mobileTabs [data-pane]").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll("#mobileTabs [data-pane]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.dataset.pane;
-        document.querySelectorAll(".col-pane").forEach(p => {
-          p.classList.toggle("active-pane", p.id === `pane-${target}`);
-        });
-      };
-    });
-
-    // File browser inspection
-    document.getElementById("appFileInput").addEventListener("change", e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const isIso = file.name.toLowerCase().endsWith(".iso");
-      inspectedFileMeta.name = file.name;
-      inspectedFileMeta.sizeLabel = formatBytes(file.size);
-      inspectedFileMeta.isIso = isIso;
-      document.getElementById("fileInspectBox").textContent =
-        `Selected: ${file.name} (${inspectedFileMeta.sizeLabel})${isIso ? " • ISO detected -> Next-Day Quarantine" : ""}`;
-    });
-
-    document.getElementById("appThumbInput").addEventListener("change", e => {
-      const imgFile = e.target.files && e.target.files[0];
-      if (!imgFile) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        inspectedFileMeta.thumbDataUrl = reader.result;
-      };
-      reader.readAsDataURL(imgFile);
-    });
-
-    document.getElementById("uploadForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const title = document.getElementById("appTitleInput").value.trim();
-      const category = document.getElementById("appCatInput").value;
-      const author = document.getElementById("appAuthorInput").value.trim();
-      const sourceBadge = document.getElementById("appSourceInput").value;
-      if (!title || !author) return;
-
-      const isIso = category === "ISO Build" || inspectedFileMeta.isIso;
-      state.pendingApps.push({
-        id: "pend-" + Date.now(),
-        title,
-        category: isIso ? "ISO Build" : category,
-        author,
-        certified: author.toLowerCase().includes("well roxx"),
-        sourceBadge,
-        sizeLabel: inspectedFileMeta.sizeLabel || "25 MB",
-        quarantined: isIso,
-        thumb: inspectedFileMeta.thumbDataUrl || ""
-      });
-      inspectedFileMeta = { name: "", sizeLabel: "", isIso: false, thumbDataUrl: "" };
-      e.target.reset();
-      document.getElementById("fileInspectBox").textContent = "Submitted for review.";
-      saveState();
-    });
-
-    // Live controls & chat
-    document.getElementById("toggleOrientationBtn").onclick = () => {
-      state.orientation = state.orientation === "landscape" ? "portrait" : "landscape";
-      saveState();
-    };
-
-    document.getElementById("endLiveBtn").onclick = () => {
-      state.liveActive = false;
-      state.liveChat = [{ sender: "System", text: "Ephemeral live ended — stream data auto-wiped." }];
-      saveState();
-    };
-
-    document.getElementById("aiModModeSelect").onchange = e => {
-      state.aiModMode = e.target.value;
-      saveState();
-    };
-
-    document.getElementById("saveBannedWordsBtn").onclick = () => {
-      const raw = document.getElementById("bannedWordsInput").value;
-      state.bannedWords = raw.split(",").map(s => s.trim()).filter(Boolean);
-      saveState();
-    };
-
-    document.getElementById("liveChatForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const input = document.getElementById("liveChatInput");
-      const val = input.value.trim();
-      if (!val) return;
-      const check = moderateChatMessage(val);
-      if (check.blocked) {
-        alert(check.reason);
-        return;
-      }
-      const sender = state.user ? state.user.email.split("@")[0] : "Viewer";
-      state.liveChat.push({ sender, text: val });
-      input.value = "";
-      saveState();
-    });
-
-    // Requests & Reports
-    document.getElementById("requestForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const input = document.getElementById("requestInput");
-      const text = input.value.trim();
-      if (!text) return;
-      state.requests.push({
-        id: "req-" + Date.now(),
-        author: state.user ? state.user.email.split("@")[0] : "Community User",
-        text,
-        priority: "2nd",
-        done: false,
-        mlText: ""
-      });
-      input.value = "";
-      saveState();
-    });
-
-    document.getElementById("reportForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const target = document.getElementById("reportTargetInput").value.trim();
-      const reason = document.getElementById("reportReasonInput").value.trim();
-      if (!target || !reason) return;
-      state.reports.unshift({
-        id: "rep-" + Date.now(),
-        target,
-        reason,
-        status: "Pending"
-      });
-      e.target.reset();
-      saveState();
-    });
-
-    // Account & Hidden @423 Admin
-    const accountModal = document.getElementById("accountModal");
-    const adminModal = document.getElementById("adminModal");
-    const socialModal = document.getElementById("socialModal");
-
-    document.getElementById("openAccountBtn").onclick = () => {
-      document.getElementById("adminClaimSection").style.display =
-        (!state.adminPinClaimed && state.user) ? "block" : "none";
-      accountModal.classList.add("open");
-    };
-    document.getElementById("closeAccountModalBtn").onclick = () => accountModal.classList.remove("open");
-
-    document.getElementById("googleSignInBtn").onclick = () => {
-      const email = document.getElementById("googleEmailInput").value.trim() || "user@gmail.com";
-      state.user = { email };
-      if (!state.adminPinClaimed) {
-        document.getElementById("adminClaimSection").style.display = "block";
-      }
-      saveState();
-    };
-
-    document.getElementById("unlockAdminBtn").onclick = () => {
-      const pin = document.getElementById("adminPinInput").value.trim();
-      if (pin === "@423") {
-        state.adminPinClaimed = true;
-        state.isAdminUnlocked = true;
-        accountModal.classList.remove("open");
-        saveState();
-        adminModal.classList.add("open");
+    function verifyAdminCode() {
+      const code = document.getElementById('adminCodeInput').value.trim();
+      if (code === '777777') {
+        isAdmin = true;
+        document.getElementById('roleBadge').innerHTML = '<i class="fa-solid fa-crown text-gold"></i> OWNER / ADMIN';
+        closeModal('loginModal');
+        showTab('admin');
       } else {
-        alert("Invalid PIN.");
+        alert('Invalid Admin Code! Demo code is: 777777');
       }
-    };
-
-    document.getElementById("adminPanelBtn").onclick = () => {
-      renderAdminModalLists();
-      adminModal.classList.add("open");
-    };
-    document.getElementById("closeAdminModalBtn").onclick = () => adminModal.classList.remove("open");
-
-    function renderAdminModalLists() {
-      const qList = document.getElementById("adminQueueList");
-      qList.innerHTML = state.requests.map((r, i) => `
-        <div class="app-card">
-          <strong>${r.author}</strong> <span class="pill">${r.priority}</span>
-          <div class="small mt-8">${r.text}</div>
-          ${r.mlText ? `<div class="small mt-8" style="color:#6ee7b7;">മലയാളം: ${r.mlText}</div>` : ""}
-          <div class="row mt-8">
-            <button onclick="translateReq(${i})">Translate to Malayalam</button>
-            <button class="success" onclick="approveReq(${i})">✅ Tick Approve</button>
-          </div>
-        </div>
-      `).join("");
-
-      const cList = document.getElementById("adminCreatorsList");
-      cList.innerHTML = state.creators.map((c, i) => `
-        <div class="app-card">
-          <div class="row" style="justify-content:space-between;">
-            <strong>${c.name}</strong>
-            <span class="pill ${c.certified ? "blue-tick" : ""}">${c.certified ? "🔵 Certified" : "Standard"}</span>
-          </div>
-          <div class="small mt-8">Followers: ${c.followers} • Dismantled: ${c.dismantled ? "Yes (50K Re-qualify)" : "No"}</div>
-          <div class="row mt-8">
-            <button onclick="toggleBlueTick(${i})">Toggle Blue Tick 🔵</button>
-            <button class="danger" onclick="toggleDismantle(${i})">Dismantle / Restore</button>
-          </div>
-        </div>
-      `).join("");
-
-      const pList = document.getElementById("adminPendingAppsList");
-      pList.innerHTML = state.pendingApps.length ? state.pendingApps.map((p, i) => `
-        <div class="app-card">
-          <strong>${p.title}</strong> (${p.category} • ${p.sizeLabel})
-          <div class="row mt-8">
-            <button class="success" onclick="approvePendingApp(${i})">Approve to Store</button>
-          </div>
-        </div>
-      `).join("") : `<div class="small">No pending items.</div>`;
     }
 
-    window.translateReq = idx => {
-      const orig = state.requests[idx].text;
-      state.requests[idx].mlText = `അഭ്യർത്ഥന വിവർത്തനം: ${orig}`;
-      saveState();
-    };
-
-    window.approveReq = idx => {
-      state.requests[idx].done = true;
-      saveState();
-    };
-
-    window.toggleBlueTick = idx => {
-      state.creators[idx].certified = !state.creators[idx].certified;
-      saveState();
-    };
-
-    window.toggleDismantle = idx => {
-      const c = state.creators[idx];
-      c.dismantled = !c.dismantled;
-      if (c.dismantled) c.certified = false;
-      saveState();
-    };
-
-    window.approvePendingApp = idx => {
-      const item = state.pendingApps.splice(idx, 1)[0];
-      state.apps.unshift(item);
-      saveState();
-    };
-
-    // Social modal
-    const platformSel = document.getElementById("socialPlatformSelect");
-    GLOBAL_PLATFORMS.forEach(p => {
-      const opt = document.createElement("option");
-      opt.value = p;
-      opt.textContent = p;
-      platformSel.appendChild(opt);
-    });
-
-    document.getElementById("openSocialManagerBtn").onclick = () => {
-      renderSocialModal();
-      socialModal.classList.add("open");
-    };
-    document.getElementById("closeSocialModalBtn").onclick = () => socialModal.classList.remove("open");
-
-    function renderSocialModal() {
-      document.getElementById("socialDirectoryList").innerHTML = state.socialLinks.map(s => `
-        <a class="social-tag" href="${s.url}" target="_blank" rel="noopener">${s.platform}</a>
-      `).join("");
+    function openAppDetail(name, meta, rating, size) {
+      document.getElementById('modalAppName').innerText = name;
+      document.getElementById('modalAppMeta').innerText = meta;
+      document.getElementById('modalAppRating').innerText = rating;
+      document.getElementById('modalAppSize').innerText = size;
+      openModal('appDetailModal');
     }
 
-    document.getElementById("addSocialLinkBtn").onclick = () => {
-      const platform = platformSel.value;
-      const url = document.getElementById("socialUrlInput").value.trim();
-      if (!url) return;
-      state.socialLinks.push({ platform, url });
-      document.getElementById("socialUrlInput").value = "";
-      renderSocialModal();
-      saveState();
-    };
+    function toggleFollow(btn) {
+      if (btn.innerText.includes('Following')) {
+        btn.innerText = '+ Follow';
+        btn.classList.remove('bg-neon', 'text-obsidian');
+        btn.classList.add('bg-slate-800', 'text-white');
+      } else {
+        btn.innerText = '✓ Following';
+        btn.classList.add('bg-neon', 'text-obsidian');
+        btn.classList.remove('bg-slate-800', 'text-white');
+      }
+    }
 
-    document.getElementById("openCourtInfoBtn").onclick = () => {
-      alert("Future Hook: Community Court & Dispute Resolution is reserved for upcoming releases.");
-    };
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.innerHTML = `<span class="font-bold text-gold">You:</span> ${msg}`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      input.value = '';
+    }
 
-    document.getElementById("exportStateBtn").onclick = () => {
-      navigator.clipboard?.writeText(JSON.stringify(state, null, 2));
-      document.getElementById("backupStatus").textContent = "JSON backup copied to clipboard.";
-    };
-
-    document.getElementById("resetDemoBtn").onclick = () => {
-      localStorage.removeItem(STORAGE_KEY);
-      state = structuredClone(defaultState);
-      renderAll();
-    };
-
-    renderAll();
+    function addFilesToQueue(files, type) {
+      const queue = document.getElementById('uploadQueue');
+      Array.from(files).forEach(f => {
+        const sizeMB = (f.size / (1024 * 1024)).toFixed(2);
+        const div = document.createElement('div');
+        div.className = 'flex justify-between items-center bg-obsidian p-2.5 rounded-lg border border-neon/30';
+        div.innerHTML = `<span>${f.name} (${sizeMB} MB) • ${type}</span><span class="text-gold text-[10px]">⏳ Quarantine Queue</span>`;
+        queue.prepend(div);
+      });
+    }
   </script>
 </body>
 </html>
