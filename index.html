@@ -1,1451 +1,829 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>WellROXX Store — Gaming Developer Hub</title>
-<link rel="icon" type="image/png" href="logo.png">
-<style>
-  :root {
-    --bg-main: #0e0e10;
-    --bg-card: #151518;
-    --bg-card-hover: #1c1c21;
-    --bg-input: #1f1f24;
-    --border: rgba(255,255,255,0.08);
-    --border-copper: rgba(217,119,69,0.45);
-    --accent: #d97745;
-    --accent-light: #e88d5d;
-    --accent-soft: rgba(217,119,69,0.14);
-    --text-main: #f4f4f6;
-    --text-muted: #9a9aa2;
-    --text-dim: #666670;
-    --live-red: #ef4444;
-    --ok-green: #22c55e;
-    --blue-tick: #38bdf8;
-    --radius: 16px;
-    --nav-h: 64px;
-    --header-h: 62px;
-    --sidebar-w: 228px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    background: var(--bg-main);
-    color: var(--text-main);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Malayalam", sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* App Shell — Mobile first (9:16) */
-  .app-shell {
-    max-width: 480px;
-    margin: 0 auto;
-    min-height: 100vh;
-    padding-top: var(--header-h);
-    padding-bottom: calc(var(--nav-h) + 20px);
-    position: relative;
-    background: var(--bg-main);
-  }
-
-  /* Header */
-  .top-header {
-    position: fixed;
-    top: 0; left: 50%; transform: translateX(-50%);
-    width: 100%; max-width: 480px;
-    height: var(--header-h);
-    background: rgba(14,14,16,0.92);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 14px;
-    z-index: 120;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-  .brand-logo {
-    width: 36px; height: 36px; border-radius: 10px;
-    background: linear-gradient(135deg, #241913, #121215);
-    border: 1px solid var(--border-copper);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; color: var(--accent-light); font-size: 16px;
-    overflow: hidden; flex-shrink: 0;
-  }
-  .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
-  .brand-name { font-weight: 700; font-size: 15px; letter-spacing: 0.2px; }
-  .brand-sub { font-size: 10px; color: var(--accent-light); display: block; line-height: 1.1; }
-  .header-actions { display: flex; align-items: center; gap: 8px; }
-  .icon-btn {
-    width: 36px; height: 36px; border-radius: 12px;
-    background: var(--bg-card); border: 1px solid var(--border);
-    color: var(--text-main); display: flex; align-items: center; justify-content: center;
-    cursor: pointer; position: relative;
-  }
-  .icon-btn:hover { border-color: var(--border-copper); }
-  .dot-badge {
-    position: absolute; top: 7px; right: 7px;
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--accent); border: 2px solid var(--bg-card);
-  }
-  .signin-btn {
-    height: 36px; padding: 0 14px; border-radius: 999px;
-    background: var(--accent-soft); border: 1px solid var(--border-copper);
-    color: var(--accent-light); font-size: 12px; font-weight: 600;
-    cursor: pointer; display: flex; align-items: center; gap: 6px;
-  }
-  .signin-btn.signed {
-    background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.4); color: #86efac;
-  }
-
-  /* Bottom Nav (Mobile) */
-  .bottom-nav {
-    position: fixed;
-    bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 100%; max-width: 480px;
-    height: var(--nav-h);
-    background: rgba(14,14,16,0.95);
-    backdrop-filter: blur(16px);
-    border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(5, 1fr);
-    z-index: 120;
-  }
-  .nav-item {
-    background: none; border: none; color: var(--text-muted);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 4px; font-size: 10px; font-weight: 500; cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .nav-item.active { color: var(--accent-light); }
-  .nav-item svg { width: 20px; height: 20px; }
-
-  /* Desktop Sidebar (hidden on mobile) */
-  .sidebar-nav { display: none; }
-
-  /* Views */
-  .view { display: none; padding: 14px; }
-  .view.active { display: block; }
-  .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px;
-    margin-bottom: 12px;
-  }
-  .card-copper {
-    background: linear-gradient(145deg, rgba(217,119,69,0.11), var(--bg-card));
-    border-color: var(--border-copper);
-  }
-  .section-head {
-    display: flex; align-items: center; justify-content: space-between;
-    margin: 6px 0 10px;
-  }
-  .section-title { font-size: 14px; font-weight: 700; color: var(--text-main); }
-  .section-link { font-size: 12px; color: var(--accent-light); background: none; border: none; cursor: pointer; }
-  .disclaimer { font-size: 11.5px; line-height: 1.5; color: #c7b5aa; }
-  .disclaimer strong { color: var(--accent-light); }
-
-  /* Live Now */
-  .live-row {
-    display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px;
-    scrollbar-width: none;
-  }
-  .live-row::-webkit-scrollbar { display: none; }
-  .live-item {
-    flex: 0 0 76px; text-align: center; cursor: pointer; text-decoration: none; color: inherit;
-  }
-  .live-ring {
-    width: 62px; height: 62px; margin: 0 auto 6px; border-radius: 50%;
-    padding: 3px; background: var(--live-red);
-    position: relative;
-  }
-  .live-avatar {
-    width: 100%; height: 100%; border-radius: 50%;
-    background: #1f1f24; display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 16px; color: #fff; border: 2px solid var(--bg-main);
-  }
-  .live-pill {
-    position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
-    background: var(--live-red); color: #fff; font-size: 8.5px; font-weight: 800;
-    padding: 1px 6px; border-radius: 999px; letter-spacing: 0.4px;
-    border: 1.5px solid var(--bg-main);
-  }
-  .live-name { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  /* Chips */
-  .chip-row {
-    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none;
-  }
-  .chip-row::-webkit-scrollbar { display: none; }
-  .chip {
-    flex: 0 0 auto; padding: 7px 14px; border-radius: 999px;
-    background: var(--bg-card); border: 1px solid var(--border);
-    color: var(--text-muted); font-size: 12px; font-weight: 500; cursor: pointer;
-  }
-  .chip.active {
-    background: var(--accent-soft); border-color: var(--border-copper); color: var(--accent-light);
-  }
-
-  /* Responsive Grids */
-  .apps-grid, .channels-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .home-top-grid {
-    display: block;
-  }
-
-  /* App Card */
-  .app-item {
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px; background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 14px; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
-  }
-  .app-item:hover { background: var(--bg-card-hover); border-color: rgba(217,119,69,0.28); }
-  .app-icon {
-    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
-    background: linear-gradient(135deg, #272220, #16161a);
-    border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; color: var(--accent-light); font-size: 18px;
-    overflow: hidden;
-  }
-  .app-info { flex: 1; min-width: 0; }
-  .app-name { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-  .app-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-  .badge-assured {
-    font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
-    background: rgba(34,197,94,0.14); color: #86efac; border: 1px solid rgba(34,197,94,0.3);
-  }
-  .badge-soon {
-    font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-    background: rgba(255,255,255,0.06); color: var(--text-dim); border: 1px solid var(--border);
-  }
-  .btn {
-    border: none; border-radius: 10px; padding: 8px 14px;
-    font-size: 12px; font-weight: 600; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  }
-  .btn-copper { background: var(--accent); color: #fff; }
-  .btn-copper:hover { background: var(--accent-light); }
-  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
-  .btn-danger { background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.35); color: #fca5a5; }
-  .btn-green { background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.35); color: #86efac; }
-  .btn-full { width: 100%; padding: 11px; }
-
-  /* Grayed Out / Disabled */
-  .disabled-box { opacity: 0.45; pointer-events: none; filter: grayscale(1); }
-  .soon-wrap {
-    border: 1px dashed rgba(255,255,255,0.16);
-    border-radius: 12px; padding: 12px; margin-bottom: 10px;
-    background: rgba(255,255,255,0.02);
-  }
-  .soon-overlay { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-
-  /* Forms */
-  .input, .textarea, .select {
-    width: 100%; background: var(--bg-input); border: 1px solid var(--border);
-    color: var(--text-main); border-radius: 11px; padding: 10px 12px;
-    font-size: 12.5px; margin-bottom: 10px; outline: none; font-family: inherit;
-  }
-  .input:focus, .textarea:focus, .select:focus { border-color: var(--border-copper); }
-  .label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; display: block; font-weight: 600; }
-
-  /* Banner Grid */
-  .banner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-  .banner-slot {
-    aspect-ratio: 16/9; border-radius: 10px; background: var(--bg-input);
-    border: 1px dashed rgba(255,255,255,0.18); display: flex; flex-direction: column;
-    align-items: center; justify-content: center; font-size: 10px; color: var(--text-muted);
-    overflow: hidden; text-align: center; padding: 4px;
-  }
-
-  /* Sub Tabs */
-  .sub-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 14px; scrollbar-width: none; }
-  .sub-tabs::-webkit-scrollbar { display: none; }
-  .sub-tab {
-    flex: 0 0 auto; padding: 8px 14px; border-radius: 10px;
-    background: var(--bg-card); border: 1px solid var(--border);
-    color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer;
-  }
-  .sub-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  /* Chat */
-  .chat-box { max-height: 56vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-  .chat-msg {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 10px 12px; font-size: 12.5px;
-  }
-  .chat-msg.pinned { border-color: var(--border-copper); background: rgba(217,119,69,0.08); }
-  .chat-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; }
-  .chat-author { font-weight: 700; font-size: 11.5px; color: var(--accent-light); }
-  .chat-time { font-size: 10px; color: var(--text-dim); }
-  .chat-actions { display: flex; gap: 10px; margin-top: 6px; }
-  .chat-act { font-size: 10.5px; color: var(--text-muted); background: none; border: none; cursor: pointer; }
-  .chat-composer { display: flex; gap: 8px; align-items: center; }
-  .chat-composer .input { margin-bottom: 0; }
-
-  /* Stats Grid */
-  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-  .stat-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-  .stat-val { font-size: 20px; font-weight: 800; color: var(--accent-light); }
-  .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-  .tick { color: var(--blue-tick); font-weight: 800; font-size: 12px; }
-
-  /* Modals */
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.78);
-    display: none; align-items: flex-end; justify-content: center; z-index: 200;
-  }
-  .modal-backdrop.center { align-items: center; padding: 16px; }
-  .modal-backdrop.open { display: flex; }
-  .modal-sheet {
-    width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
-    background: #141417; border: 1px solid var(--border);
-    border-radius: 20px 20px 0 0; padding: 18px 18px 24px;
-  }
-  .modal-backdrop.center .modal-sheet { border-radius: 20px; }
-  .modal-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
-  .close-btn { background: none; border: none; color: var(--text-muted); font-size: 22px; cursor: pointer; }
-  .toast {
-    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
-    background: #232328; color: #fff; border: 1px solid var(--border-copper);
-    padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
-    z-index: 300; display: none; white-space: nowrap;
-  }
-  .toast.show { display: block; }
-
-  /* ================= DESKTOP 16:9 RESPONSIVE LAYOUT ================= */
-  @media (min-width: 900px) {
-    .app-shell {
-      max-width: 1440px;
-      padding-top: var(--header-h);
-      padding-left: var(--sidebar-w);
-      padding-bottom: 32px;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WellROXX Store</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.12);
+      --accent-border: rgba(234, 88, 12, 0.3);
+      --ok-bg: #ecfdf5;
+      --ok-text: #059669;
+      --err-bg: #fef2f2;
+      --err-text: #dc2626;
+      --nav-bg: rgba(255, 255, 255, 0.94);
     }
-    .top-header {
-      left: 0; transform: none; max-width: none; width: 100%;
-      padding: 0 24px;
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #070709;
+        --surface: #111115;
+        --surface-2: #18181f;
+        --border: #26262e;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #f97316;
+        --accent-soft: rgba(249, 115, 22, 0.14);
+        --accent-border: rgba(249, 115, 22, 0.34);
+        --ok-bg: rgba(16, 185, 129, 0.15);
+        --ok-text: #34d399;
+        --err-bg: rgba(239, 68, 68, 0.15);
+        --err-text: #f87171;
+        --nav-bg: rgba(10, 10, 13, 0.94);
+      }
     }
-    .bottom-nav { display: none; }
-    .sidebar-nav {
-      display: flex; flex-direction: column; gap: 6px;
-      position: fixed; top: var(--header-h); left: 0; bottom: 0;
-      width: var(--sidebar-w);
-      background: #111114;
-      border-right: 1px solid var(--border);
-      padding: 18px 12px;
-      z-index: 110;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
     }
-    .sidebar-btn {
-      width: 100%; border: 1px solid transparent; background: transparent;
-      color: var(--text-muted); padding: 11px 14px; border-radius: 12px;
-      display: flex; align-items: center; gap: 12px;
-      font-size: 13.5px; font-weight: 600; cursor: pointer;
-      transition: all 0.15s ease; text-align: left;
+
+    .app { max-width: 960px; margin: 0 auto; display: flex; gap: 20px; padding: 0 14px; }
+    .sidebar {
+      display: none;
+      width: 220px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 76px;
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      flex-direction: column;
+      gap: 6px;
     }
-    .sidebar-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-    .sidebar-btn:hover { background: var(--bg-card); color: var(--text-main); }
-    .sidebar-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--border-copper);
-      color: var(--accent-light);
+    @media (min-width: 820px) {
+      .sidebar { display: flex; }
+      .bottom-nav { display: none !important; }
     }
-    .view { padding: 24px 28px; max-width: 1180px; }
-    .home-top-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 16px;
-      align-items: start;
-      margin-bottom: 10px;
+
+    .main-wrap { flex: 1; min-width: 0; max-width: 640px; width: 100%; margin: 0 auto; }
+
+    .header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--nav-bg); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .apps-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .channels-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .modal-backdrop { align-items: center; padding: 20px; }
-    .modal-sheet { border-radius: 20px; max-width: 560px; }
-    .toast { bottom: 28px; }
-  }
-  @media (min-width: 1280px) {
-    .apps-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-</style>
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: var(--accent); font-weight: 800; display: grid; place-items: center;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; }
+    .brand-sub { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.8px; }
+
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .chip {
+      font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; white-space: nowrap;
+    }
+    .chip.ok { background: var(--ok-bg); color: var(--ok-text); border-color: transparent; }
+
+    .section { padding: 14px 0; display: none; flex-direction: column; gap: 14px; }
+    .section.active { display: flex; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .notice {
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      border-radius: 14px; padding: 12px 14px; font-size: 12.5px;
+    }
+    .notice strong { color: var(--accent); }
+
+    .sec-title { font-size: 15px; font-weight: 800; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .badge {
+      font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--ok-bg); color: var(--ok-text);
+    }
+    .badge.warn { background: var(--accent-soft); color: var(--accent); }
+    .badge.err { background: var(--err-bg); color: var(--err-text); }
+
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .btn.danger { background: var(--err-bg); color: var(--err-text); border-color: transparent; }
+
+    input, select, textarea {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 13px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+    .cat {
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .cat.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+    .live-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 6px; }
+    .live-item {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      min-width: 76px; cursor: pointer; text-align: center;
+    }
+    .live-item.greyed { opacity: 0.45; filter: grayscale(1); }
+    .live-ring {
+      width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid #ef4444;
+      display: grid; place-items: center; font-weight: 800; position: relative; background: var(--surface-2);
+    }
+    .live-item.greyed .live-ring { border-color: var(--border); }
+    .live-tag {
+      position: absolute; bottom: -5px; background: #ef4444; color: #fff;
+      font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 4px;
+    }
+    .live-item.greyed .live-tag { background: var(--muted); }
+
+    .yt-frame {
+      width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px;
+      background: #000;
+    }
+
+    .nav-btn {
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px;
+      border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: 13px;
+      cursor: pointer; text-align: left;
+    }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--nav-bg); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 6px 10px;
+    }
+    .bottom-nav .nav-btn { flex-direction: column; gap: 2px; font-size: 11px; padding: 6px 8px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 500px; max-height: 88vh; overflow-y: auto; }
+
+    .toast {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+      background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; display: none; z-index: 80;
+    }
+    .toast.show { display: block; }
+  </style>
 </head>
 <body>
-
-<div class="app-shell">
-  <!-- Header -->
-  <header class="top-header">
-    <div class="brand" onclick="switchView('home')">
-      <div class="brand-logo" id="siteLogoBox"><img src="logo.png" alt="WellROXX Store" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=&quot;font-weight:900;color:#d4af37;letter-spacing:-1px;&quot;>WR</span>';" /></div>
+  <header class="header">
+    <div class="brand" onclick="switchTab('home')">
+      <div class="brand-logo">W</div>
       <div>
-        <div class="brand-name">WellROXX Store</div>
-        <span class="brand-sub" id="roleBadge">Visitor</span>
+        <div class="brand-title">WellROXX Store</div>
+        <div class="brand-sub">CREATOR HUB</div>
       </div>
     </div>
-    <div class="header-actions">
-      <button class="icon-btn" onclick="openInboxModal()" title="Direct Messages">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      </button>
-      <button class="icon-btn" onclick="openNotifModal()" title="Notifications">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <span class="dot-badge"></span>
-      </button>
-      <button class="signin-btn" id="authBtn" onclick="openAuthModal()">Sign in</button>
+    <div class="header-right">
+      <span class="chip ok" id="visitorChip">0 Visits</span>
+      <button class="chip" id="authChip" onclick="openGoogleModal()">Sign in with Google</button>
+      <button class="chip" id="ownerGateBtn" onclick="openOwnerModal()" title="Owner Verification">🔒</button>
     </div>
   </header>
 
-  <!-- Desktop Sidebar -->
-  <aside class="sidebar-nav">
-    <button class="sidebar-btn active" data-view="home" onclick="switchView('home')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-      <span>Home</span>
-    </button>
-    <button class="sidebar-btn" data-view="chat" onclick="switchView('chat')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      <span>Live Chat</span>
-    </button>
-    <button class="sidebar-btn" data-view="search" onclick="switchView('search')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
-      <span>Search</span>
-    </button>
-    <button class="sidebar-btn" data-view="channels" onclick="switchView('channels')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3l-4 4-4-4"/></svg>
-      <span>Channels</span>
-    </button>
-    <button class="sidebar-btn" data-view="studio" onclick="switchView('studio')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
-      <span>Studio</span>
-    </button>
-  </aside>
+  <div class="app">
+    <aside class="sidebar" id="sidebarNav"></aside>
 
-  <!-- HOME VIEW -->
-  <section id="view-home" class="view active">
-    <div class="home-top-grid">
-      <div>
-        <div class="card card-copper">
-          <div class="disclaimer">
-            <strong>SAFETY &amp; STORAGE NOTICE:</strong> ഈ സൈറ്റിൽ വലിയ APK/ISO ഫയലുകൾ നേരിട്ട് ഹോസ്റ്റ് ചെയ്യുന്നില്ല. ഓരോ ആപ്പിന്റെയും <strong>Install</strong> ബട്ടൺ ക്ലിക്ക് ചെയ്യുമ്പോൾ ഡെവലപ്പറുടെ ഒഫീഷ്യൽ <strong>GitHub</strong> പേജിലേക്ക് പോകും. <strong>Assured</strong> ബാഡ്ജ് ഉള്ളവ ഓണർ പരിശോധിച്ചവയാണ്.
+    <main class="main-wrap">
+      <!-- HOME -->
+      <section class="section active" id="tab-home">
+        <div class="notice">
+          <strong>STORAGE &amp; SAFETY POLICY:</strong> Max upload size is strictly <strong>20 MB</strong> (Photos, Videos, APKs). WellROXX Dual Drive Pool (15 GB + 15 GB = 30 GB) auto-rotates assets after <strong>30 days</strong>. Developers connecting their own Google Drive host without pool rotation.
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <span class="sec-title">Live now (YouTube)</span>
+            <span class="badge warn">Auto-Link</span>
+          </div>
+          <div class="live-row" id="liveRow"></div>
+          <div class="muted">Tap any live channel to watch inside the YouTube Live viewer. Offline channels stay greyed out.</div>
+        </div>
+
+        <input id="searchInput" placeholder="Search apps, channels, posts..." oninput="renderHome()" />
+        <div class="cats" id="categoryRow"></div>
+
+        <div class="card">
+          <div class="row">
+            <span class="sec-title">Featured Apps &amp; Builds</span>
+            <span class="muted" id="appCountLabel">0 items</span>
+          </div>
+          <div id="appsList" class="grid-2"></div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <span class="sec-title">Recent Photo &amp; Video Ads (30-Day Pool)</span>
+            <span class="muted">Auto-expires</span>
+          </div>
+          <div id="postsList" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- CHANNELS -->
+      <section class="section" id="tab-channels">
+        <div class="card">
+          <div class="row">
+            <span class="sec-title">Channels &amp; YouTube Live Links</span>
+            <button class="btn primary" onclick="switchTab('studio')">Publish in Studio</button>
+          </div>
+          <div id="channelsList" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- STUDIO -->
+      <section class="section" id="tab-studio">
+        <div class="card">
+          <div class="sec-title">Add / Update YouTube Live Channel</div>
+          <div class="grid-2">
+            <input id="ytChanName" placeholder="Channel Name" />
+            <input id="ytChanUrl" placeholder="YouTube Live / Video URL or ID" />
+          </div>
+          <div class="row">
+            <select id="ytChanStatus">
+              <option value="live">LIVE Now</option>
+              <option value="soon">Live (Soon) — Greyed Out</option>
+            </select>
+            <button class="btn primary" onclick="addYouTubeChannel()">Save Live Channel</button>
           </div>
         </div>
-        <div class="section-head">
-          <span class="section-title">Live now (YouTube)</span>
-          <span class="badge-assured">Auto-Link</span>
+
+        <div class="card">
+          <div class="sec-title">Upload App / APK (Max 20 MB + AI Scan)</div>
+          <div class="grid-2">
+            <input id="appName" placeholder="App / Build Title" />
+            <select id="appCategory">
+              <option value="Games">Games</option>
+              <option value="Tools">Tools</option>
+              <option value="ISO / OS">ISO / OS</option>
+              <option value="Photos">Photos</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <select id="appStorageMode">
+              <option value="pool">WellROXX 30GB Pool (30-Day Rotation)</option>
+              <option value="byo">Developer Google Drive (No Rotation)</option>
+            </select>
+            <input id="appByoUrl" placeholder="Optional Google Drive / GitHub Download URL" />
+          </div>
+          <input type="file" id="appFileInput" accept=".apk,.zip,.pdf,application/vnd.android.package-archive" onchange="scanApkFile(this)" />
+          <div class="muted" id="apkScanStatus">Select a file (&le; 20 MB) to run AI security check.</div>
+          <button class="btn primary" onclick="publishApp()">Publish Build</button>
         </div>
-        <div class="live-row" id="liveRow"></div>
-      </div>
 
-      <div>
-        <div class="section-head">
-          <span class="section-title">Suggested Ads</span>
-          <span class="section-link" id="adCounter">1 / 3</span>
+        <div class="card">
+          <div class="sec-title">Upload Photo / Video Ad (Max 20 MB &bull; 30 Days)</div>
+          <input id="postCaption" placeholder="Ad caption..." />
+          <input type="file" id="postFileInput" accept="image/*,video/*" />
+          <button class="btn primary" onclick="publishPost()">Publish Ad</button>
         </div>
-        <div class="card" id="suggestedAdCard"></div>
-      </div>
-    </div>
 
-    <div class="chip-row" id="homeChips">
-      <button class="chip active" onclick="filterHome('All', this)">All</button>
-      <button class="chip" onclick="filterHome('Games', this)">Games</button>
-      <button class="chip" onclick="filterHome('Tools', this)">Tools</button>
-      <button class="chip" onclick="filterHome('ISO', this)">ISO / OS</button>
-      <button class="chip" onclick="filterHome('Photos', this)">Photos</button>
-    </div>
-
-    <div class="section-head">
-      <span class="section-title">Featured Apps &amp; Builds</span>
-      <span class="section-link" onclick="switchView('search')">See all</span>
-    </div>
-    <div class="apps-grid" id="homeAppsList"></div>
-  </section>
-
-  <!-- CHAT VIEW -->
-  <section id="view-chat" class="view">
-    <div class="section-head">
-      <span class="section-title">Live Chat</span>
-      <span class="section-link" id="chatRoleHint">View only (Sign in to chat)</span>
-    </div>
-    <div id="chatModBar" style="display:none; margin-bottom:10px;">
-      <button class="btn btn-danger" onclick="clearChat()">Clear Chat (Mod)</button>
-    </div>
-    <div class="chat-box" id="chatBox"></div>
-    <div class="chat-composer">
-      <input class="input" id="chatInput" placeholder="Write a message..." />
-      <button class="btn btn-copper" onclick="sendChat()">Send</button>
-    </div>
-  </section>
-
-  <!-- SEARCH VIEW -->
-  <section id="view-search" class="view">
-    <input class="input" id="searchInput" placeholder="Search apps, channels, GitHub releases..." oninput="renderSearch()" />
-    <div class="chip-row">
-      <button class="chip active" onclick="setSearchCat('All', this)">All</button>
-      <button class="chip" onclick="setSearchCat('Games', this)">Games</button>
-      <button class="chip" onclick="setSearchCat('Tools', this)">Tools</button>
-      <button class="chip" onclick="setSearchCat('ISO', this)">ISO</button>
-      <button class="chip" onclick="setSearchCat('Channels', this)">Channels</button>
-    </div>
-    <div class="apps-grid" id="searchResults"></div>
-  </section>
-
-  <!-- CHANNELS VIEW -->
-  <section id="view-channels" class="view">
-    <div class="section-head">
-      <span class="section-title">Developer Channels (Limit: 100)</span>
-      <span class="badge-assured" id="devCountBadge">3 / 100</span>
-    </div>
-    <div class="channels-grid" id="channelsList"></div>
-  </section>
-
-  <!-- STUDIO / OWNER VIEW -->
-  <section id="view-studio" class="view">
-    <div id="studioGate"></div>
-    <div id="studioContent" style="display:none;">
-      <div class="sub-tabs" id="studioTabs"></div>
-      <div id="studioBody"></div>
-    </div>
-  </section>
-
-  <!-- Bottom Nav (Mobile) -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-view="home" onclick="switchView('home')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-      <span>Home</span>
-    </button>
-    <button class="nav-item" data-view="chat" onclick="switchView('chat')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      <span>Chat</span>
-    </button>
-    <button class="nav-item" data-view="search" onclick="switchView('search')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
-      <span>Search</span>
-    </button>
-    <button class="nav-item" data-view="channels" onclick="switchView('channels')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3l-4 4-4-4"/></svg>
-      <span>Channels</span>
-    </button>
-    <button class="nav-item" data-view="studio" onclick="switchView('studio')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
-      <span>Studio</span>
-    </button>
-  </nav>
-</div>
-
-<!-- MODALS -->
-<div class="modal-backdrop center" id="authModal">
-  <div class="modal-sheet">
-    <div class="modal-title">
-      <span>Google Sign-In</span>
-      <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
-    </div>
-    <div id="authBody"></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="appModal">
-  <div class="modal-sheet">
-    <div class="modal-title">
-      <span id="appModalTitle">App Details</span>
-      <button class="close-btn" onclick="closeModal('appModal')">&times;</button>
-    </div>
-    <div id="appModalBody"></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="channelModal">
-  <div class="modal-sheet">
-    <div class="modal-title">
-      <span id="channelModalTitle">Channel</span>
-      <button class="close-btn" onclick="closeModal('channelModal')">&times;</button>
-    </div>
-    <div id="channelModalBody"></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="notifModal">
-  <div class="modal-sheet">
-    <div class="modal-title">
-      <span>Notifications</span>
-      <button class="close-btn" onclick="closeModal('notifModal')">&times;</button>
-    </div>
-    <div id="notifBody"></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="inboxModal">
-  <div class="modal-sheet">
-    <div class="modal-title">
-      <span>Direct Messages</span>
-      <button class="close-btn" onclick="closeModal('inboxModal')">&times;</button>
-    </div>
-    <div id="inboxBody"></div>
-  </div>
-</div>
-
-<div class="modal-backdrop center" id="adminReqModal">
-  <div class="modal-sheet" style="text-align:center; border-color:var(--border-copper);">
-    <div style="font-size:16px; font-weight:800; color:var(--accent-light); margin-bottom:8px;">Admin Request</div>
-    <p style="font-size:13px; color:var(--text-main); margin-bottom:14px;">ഓണർ നിങ്ങളെ <strong>WellROXX Admin</strong> ആക്കാൻ ക്ഷണിച്ചിട്ടുണ്ട്. അക്സെപ്റ്റ് ചെയ്യുന്നുണ്ടോ?</p>
-    <div id="adminVerifyStep" style="display:none; text-align:left; margin-bottom:12px;">
-      <label class="label">Verify Gmail</label>
-      <input class="input" id="reqGmailInput" placeholder="Enter your Gmail" />
-      <label class="label">Admin PIN</label>
-      <input class="input" id="reqPinInput" placeholder="Enter Owner PIN" />
-      <button class="btn btn-copper btn-full" onclick="confirmAdminInvite()">Verify &amp; Activate Admin</button>
-    </div>
-    <div id="adminChoiceBtns" style="display:flex; gap:12px; justify-content:center;">
-      <button class="btn btn-danger" style="flex:1; padding:12px;" onclick="declineAdminInvite()">&times; Decline</button>
-      <button class="btn btn-green" style="flex:1; padding:12px;" onclick="showAdminVerifyStep()">&#10003; Accept</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-const OWNER_EMAIL = "wrgofficialgamerlive@gmail.com";
-const MAX_DEVS = 100;
-const STORE_KEY = "wellroxx_store_prod_v3";
-
-const DEFAULT_STATE = {
-  siteLogoDataUrl: "",
-  user: null,
-  pendingOwnerOtp: null,
-  ownerVerified: false,
-  homeCat: "All",
-  searchCat: "All",
-  studioTab: "profile",
-  adIndex: 0,
-  apps: [
-    {
-      id: "app1",
-      name: "WellROXX Linux ISO",
-      cat: "ISO",
-      author: "WELL ROXX GAMING",
-      authorEmail: OWNER_EMAIL,
-      assured: true,
-      logo: "W",
-      desc: "Custom lightweight bootable Linux ISO build for PC & recovery installation. Official release hosted on GitHub.",
-      githubUrl: "https://github.com/wellroxx",
-      banners: ["Bootable Recovery", "Fast Desktop", "Open Tools"]
-    },
-    {
-      id: "app2",
-      name: "DriftX Mobile",
-      cat: "Games",
-      author: "Arkin Dev",
-      authorEmail: "arkin@example.com",
-      assured: true,
-      logo: "D",
-      desc: "Low-spec optimized mobile racing build with touch controls. Download directly from GitHub Releases.",
-      githubUrl: "https://github.com",
-      banners: ["Garage UI", "Night Track", "60 FPS Lite"]
-    },
-    {
-      id: "app3",
-      name: "DevLite Toolkit",
-      cat: "Tools",
-      author: "KeralamDevs",
-      authorEmail: "keralam@example.com",
-      assured: false,
-      logo: "T",
-      desc: "Compact utility suite for indie creators and Android testers. Source and releases linked on GitHub.",
-      githubUrl: "https://github.com",
-      banners: ["Inspector", "Logs View", "Export"]
-    }
-  ],
-  channels: [
-    {
-      id: "ch1", name: "WELL ROXX GAMING", handle: "@wellroxx", email: OWNER_EMAIL,
-      verified: true, role: "Owner", bio: "Official WellROXX Store channel — Linux ISO & Android TV launcher builds.",
-      youtubeUrl: "https://www.youtube.com", isLive: true,
-      followers: 100000, followingCount: 349, following: false
-    },
-    {
-      id: "ch2", name: "Arkin Dev", handle: "@arkindev", email: "arkin@example.com",
-      verified: true, role: "Developer", bio: "Mobile racing & Truckers of Europe 3 creator.",
-      youtubeUrl: "https://www.youtube.com", isLive: true,
-      followers: 480, followingCount: 42, following: false
-    },
-    {
-      id: "ch3", name: "KeralamDevs", handle: "@keralamdevs", email: "keralam@example.com",
-      verified: false, role: "Developer", bio: "Indie Android tools and UI experiments.",
-      youtubeUrl: "https://www.youtube.com", isLive: false,
-      followers: 190, followingCount: 18, following: false
-    }
-  ],
-  admins: [],
-  chat: [
-    { id: 1, author: "WELL ROXX GAMING", role: "Owner", text: "Welcome to WellROXX Store! Large builds are linked directly via GitHub.", time: "7:30 PM", pinned: true },
-    { id: 2, author: "Arkin Dev", role: "Developer", text: "New racing banner screenshots uploaded on my channel!", time: "7:42 PM", pinned: false }
-  ],
-  messages: [
-    { id: 1, from: "WELL ROXX GAMING", to: "all", text: "Official notice: Image uploads are limited to 1 MB each (max 3 MB for 3 banners)." }
-  ],
-  notifications: [
-    { id: 1, title: "Owner Broadcast", body: "Welcome to WellROXX Store! Upload photo banners up to 1 MB each.", type: "alert" },
-    { id: 2, title: "Storage Mode", body: "Direct APK/ISO uploads are disabled (Coming Soon). Use GitHub links for app downloads.", type: "info" }
-  ],
-  reports: [
-    { id: 1, target: "KeralamDevs", text: "Check GitHub link description formatting.", ml: "GitHub ലിങ്ക് വിവരണത്തിന്റെ ഫോർമാറ്റിംഗ് പരിശോധിക്കുക." }
-  ]
-};
-
-let state = loadState();
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-    return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
-  } catch (e) {
-    return JSON.parse(JSON.stringify(DEFAULT_STATE));
-  }
-}
-function saveState() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
-}
-function fmtCount(n) {
-  if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
-  if (n >= 1000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + "K";
-  return String(n);
-}
-function getUploadCountFor(email) {
-  return state.apps.filter(a => a.authorEmail === email).length;
-}
-function getPhotoCountFor(email) {
-  return state.apps.filter(a => a.authorEmail === email && a.cat === "Photos").length;
-}
-function renderSiteLogo() {
-  const box = document.getElementById("siteLogoBox");
-  if (state.siteLogoDataUrl) {
-    box.innerHTML = `<img src="${state.siteLogoDataUrl}" alt="WellROXX Store" />`;
-  } else {
-    box.innerHTML = `<img src="logo.png" alt="WellROXX Store" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=&quot;font-weight:900;color:#d4af37;letter-spacing:-1px;&quot;>WR</span>';" />`;
-  }
-}
-function uploadSiteLogo(input) {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  if (file.size > 1024 * 1024) {
-    toast("Logo must be under 1 MB");
-    input.value = "";
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = () => {
-    state.siteLogoDataUrl = reader.result;
-    saveState();
-    renderSiteLogo();
-    toast("Site logo updated!");
-  };
-  reader.readAsDataURL(file);
-}
-
-function toast(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(window._t);
-  window._t = setTimeout(() => el.classList.remove("show"), 2600);
-}
-
-function switchView(name) {
-  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  document.getElementById("view-" + name).classList.add("active");
-  document.querySelectorAll(".nav-item, .sidebar-btn").forEach(n => n.classList.toggle("active", n.dataset.view === name));
-  if (name === "home") renderHome();
-  if (name === "chat") renderChat();
-  if (name === "search") renderSearch();
-  if (name === "channels") renderChannels();
-  if (name === "studio") renderStudio();
-}
-
-function requireAuth(action) {
-  if (!state.user) {
-    openAuthModal();
-    toast("Sign in with Google to " + action);
-    return false;
-  }
-  return true;
-}
-
-function updateHeader() {
-  renderSiteLogo();
-  const btn = document.getElementById("authBtn");
-  const badge = document.getElementById("roleBadge");
-  if (!state.user) {
-    btn.textContent = "Sign in";
-    btn.classList.remove("signed");
-    badge.textContent = "Visitor";
-  } else {
-    btn.textContent = state.user.name.split(" ")[0];
-    btn.classList.add("signed");
-    badge.textContent = state.user.role.toUpperCase();
-  }
-  document.getElementById("chatRoleHint").textContent = state.user ? "Signed in as " + state.user.role : "View only (Sign in to chat)";
-  const canMod = state.user && (state.user.role === "admin" || state.user.role === "owner");
-  document.getElementById("chatModBar").style.display = canMod ? "block" : "none";
-}
-
-/* HOME */
-function renderHome() {
-  const liveRow = document.getElementById("liveRow");
-  const lives = state.channels.filter(c => c.isLive);
-  liveRow.innerHTML = lives.map(c => `
-    <a class="live-item" href="${c.youtubeUrl}" target="_blank" rel="noopener">
-      <div class="live-ring">
-        <div class="live-avatar">${c.name[0]}</div>
-        <span class="live-pill">LIVE</span>
-      </div>
-      <div class="live-name">${c.name}</div>
-    </a>
-  `).join("");
-
-  renderAdCard();
-  const list = document.getElementById("homeAppsList");
-  const items = state.homeCat === "All" ? state.apps : state.apps.filter(a => a.cat === state.homeCat);
-  if (!items.length) {
-    list.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);font-size:12px;">No items in ${state.homeCat} yet.</div>`;
-    return;
-  }
-  list.innerHTML = items.map(a => appCardHTML(a)).join("");
-}
-
-function renderAdCard() {
-  const app = state.apps[state.adIndex % state.apps.length];
-  document.getElementById("adCounter").textContent = `${(state.adIndex % state.apps.length) + 1} / ${state.apps.length}`;
-  document.getElementById("suggestedAdCard").innerHTML = `
-    <div style="display:flex;align-items:center;gap:12px;">
-      <div class="app-icon" style="background:linear-gradient(135deg,#3a2216,#19191d);color:#fff;">${app.logo}</div>
-      <div class="app-info">
-        <div class="app-name">${app.name} ${app.assured ? '<span class="badge-assured">Assured</span>' : ''}</div>
-        <div class="app-meta">by ${app.author} &bull; ${app.cat}</div>
-      </div>
-      <button class="btn btn-copper" onclick="installApp('${app.id}')">Install</button>
-    </div>
-  `;
-}
-setInterval(() => {
-  state.adIndex = (state.adIndex + 1) % state.apps.length;
-  if (document.getElementById("view-home").classList.contains("active")) renderAdCard();
-}, 6000);
-
-function filterHome(cat, el) {
-  state.homeCat = cat;
-  document.querySelectorAll("#homeChips .chip").forEach(c => c.classList.remove("active"));
-  el.classList.add("active");
-  renderHome();
-}
-
-function appCardHTML(a) {
-  return `
-    <div class="app-item" onclick="openAppModal('${a.id}')">
-      <div class="app-icon">${a.logo}</div>
-      <div class="app-info">
-        <div class="app-name">${a.name} ${a.assured ? '<span class="badge-assured">Assured</span>' : ''}</div>
-        <div class="app-meta">${a.author} &bull; ${a.cat} &bull; GitHub Release</div>
-      </div>
-      <button class="btn btn-copper" onclick="event.stopPropagation(); installApp('${a.id}')">Install</button>
-    </div>
-  `;
-}
-
-function installApp(id) {
-  if (!requireAuth("download / open app")) return;
-  const app = state.apps.find(x => x.id === id);
-  if (!app) return;
-  window.open(app.githubUrl, "_blank", "noopener");
-  toast("Opening GitHub page for " + app.name);
-}
-
-function openAppModal(id) {
-  const a = state.apps.find(x => x.id === id);
-  if (!a) return;
-  document.getElementById("appModalTitle").textContent = a.name;
-  document.getElementById("appModalBody").innerHTML = `
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-      <div class="app-icon" style="width:56px;height:56px;font-size:22px;">${a.logo}</div>
-      <div class="app-info">
-        <div class="app-name">${a.name} ${a.assured ? '<span class="badge-assured">Assured</span>' : ''}</div>
-        <div class="app-meta">Channel: ${a.author} &bull; ${a.cat}</div>
-      </div>
-    </div>
-    <div class="banner-grid">
-      ${a.banners.map(b => `<div class="banner-slot" style="border-style:solid;background:#1e1e24;color:var(--accent-light);font-weight:600;">${b}</div>`).join("")}
-    </div>
-    <p style="font-size:12.5px;line-height:1.5;color:#d4d4d8;margin-bottom:14px;">${a.desc}</p>
-    <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">Official download link opens securely via the Install button.</p>
-    <button class="btn btn-copper btn-full" onclick="installApp('${a.id}')">Install via GitHub</button>
-  `;
-  document.getElementById("appModal").classList.add("open");
-}
-
-/* CHAT */
-function renderChat() {
-  const box = document.getElementById("chatBox");
-  const canMod = state.user && (state.user.role === "admin" || state.user.role === "owner");
-  box.innerHTML = state.chat.map(m => `
-    <div class="chat-msg ${m.pinned ? 'pinned' : ''}">
-      <div class="chat-head">
-        <span class="chat-author">${m.pinned ? '&#128204; ' : ''}${m.author} (${m.role})</span>
-        <span class="chat-time">${m.time}</span>
-      </div>
-      <div>${m.text}</div>
-      <div class="chat-actions">
-        ${canMod ? `<button class="chat-act" onclick="togglePin(${m.id})">${m.pinned ? 'Unpin' : 'Pin'}</button>
-        <button class="chat-act" style="color:#fca5a5" onclick="deleteChat(${m.id})">Delete</button>` : ''}
-        <button class="chat-act" onclick="reportItem('Chat: ${m.author}')">Report</button>
-      </div>
-    </div>
-  `).join("");
-  box.scrollTop = box.scrollHeight;
-}
-function sendChat() {
-  if (!requireAuth("send chat messages")) return;
-  const inp = document.getElementById("chatInput");
-  const text = inp.value.trim();
-  if (!text) return;
-  state.chat.push({
-    id: Date.now(),
-    author: state.user.channelName || state.user.name,
-    role: state.user.role,
-    text,
-    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-    pinned: false
-  });
-  inp.value = "";
-  saveState(); renderChat();
-}
-function togglePin(id) {
-  const m = state.chat.find(x => x.id === id);
-  if (m) m.pinned = !m.pinned;
-  saveState(); renderChat();
-}
-function deleteChat(id) {
-  state.chat = state.chat.filter(x => x.id !== id);
-  saveState(); renderChat(); toast("Message removed");
-}
-function clearChat() {
-  if (!confirm("Clear all live chat messages?")) return;
-  state.chat = [];
-  saveState(); renderChat(); toast("Chat cleared");
-}
-function reportItem(target) {
-  if (!requireAuth("report")) return;
-  state.reports.unshift({ id: Date.now(), target, text: "User submitted report.", ml: "യൂസർ നൽകിയ റിപ്പോർട്ട്." });
-  saveState(); toast("Report sent to Owner");
-}
-
-/* SEARCH */
-function setSearchCat(cat, el) {
-  state.searchCat = cat;
-  el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-  el.classList.add("active");
-  renderSearch();
-}
-function renderSearch() {
-  const q = (document.getElementById("searchInput").value || "").toLowerCase();
-  const res = document.getElementById("searchResults");
-  if (state.searchCat === "Channels") {
-    const ch = state.channels.filter(c => c.name.toLowerCase().includes(q) || c.handle.toLowerCase().includes(q));
-    res.innerHTML = ch.map(c => channelCardHTML(c)).join("") || `<div class="card" style="font-size:12px;color:var(--text-muted);">No channels found.</div>`;
-    return;
-  }
-  const apps = state.apps.filter(a =>
-    (state.searchCat === "All" || a.cat === state.searchCat) &&
-    (a.name.toLowerCase().includes(q) || a.author.toLowerCase().includes(q))
-  );
-  res.innerHTML = apps.map(a => appCardHTML(a)).join("") || `<div class="card" style="font-size:12px;color:var(--text-muted);">No matching apps found.</div>`;
-}
-
-/* CHANNELS */
-function channelCardHTML(c) {
-  const uploads = getUploadCountFor(c.email);
-  return `
-    <div class="app-item" onclick="openChannelModal('${c.id}')">
-      <div class="app-icon" style="border-radius:50%;">${c.name[0]}</div>
-      <div class="app-info">
-        <div class="app-name">${c.name} ${c.verified ? '<span class="tick">&#10004;</span>' : ''}</div>
-        <div class="app-meta">${c.handle} &bull; ${fmtCount(c.followers)} followers &bull; ${c.followingCount || 0} following &bull; ${uploads} uploads</div>
-      </div>
-      <button class="btn ${c.following ? 'btn-outline' : 'btn-copper'}" onclick="event.stopPropagation(); toggleFollow('${c.id}')">${c.following ? 'Following' : 'Follow'}</button>
-    </div>
-  `;
-}
-function renderChannels() {
-  document.getElementById("devCountBadge").textContent = `${state.channels.length} / ${MAX_DEVS}`;
-  document.getElementById("channelsList").innerHTML = state.channels.map(c => channelCardHTML(c)).join("");
-}
-function toggleFollow(id) {
-  if (!requireAuth("follow channels")) return;
-  const c = state.channels.find(x => x.id === id);
-  if (!c) return;
-  c.following = !c.following;
-  c.followers += c.following ? 1 : -1;
-  saveState(); renderChannels();
-}
-function openChannelModal(id) {
-  const c = state.channels.find(x => x.id === id);
-  if (!c) return;
-  const isOwner = state.user && state.user.role === "owner";
-  const chApps = state.apps.filter(a => a.author === c.name || a.authorEmail === c.email);
-  const photoCnt = getPhotoCountFor(c.email);
-  document.getElementById("channelModalTitle").textContent = c.name;
-  document.getElementById("channelModalBody").innerHTML = `
-    <div class="card" style="background:#1c1c21;">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div class="app-icon" style="border-radius:50%;width:52px;height:52px;">${c.name[0]}</div>
-        <div>
-          <div class="app-name">${c.name} ${c.verified ? '<span class="tick">&#10004;</span>' : ''}</div>
-          <div class="app-meta">${c.handle} &bull; ${c.role}</div>
+        <div class="card">
+          <div class="sec-title">Channel Analytics</div>
+          <div class="grid-2" id="analyticsGrid"></div>
         </div>
-      </div>
-      <div class="stats-grid" style="margin-top:12px;margin-bottom:8px;grid-template-columns:repeat(3,1fr);">
-        <div class="stat-card" style="padding:8px;"><div class="stat-val" style="font-size:15px;">${fmtCount(c.followers)}</div><div class="stat-lbl">Followers</div></div>
-        <div class="stat-card" style="padding:8px;"><div class="stat-val" style="font-size:15px;">${c.followingCount || 0}</div><div class="stat-lbl">Following</div></div>
-        <div class="stat-card" style="padding:8px;"><div class="stat-val" style="font-size:15px;">${chApps.length}</div><div class="stat-lbl">Uploads (${photoCnt} photos)</div></div>
-      </div>
-      <p style="font-size:12px;color:#d4d4d8;margin-top:6px;">${c.bio}</p>
-      <div style="display:flex;gap:8px;margin-top:10px;">
-        <button class="btn btn-copper" onclick="toggleFollow('${c.id}');openChannelModal('${c.id}')">${c.following ? 'Following' : 'Follow'}</button>
-        <button class="btn btn-outline" onclick="openDirectMsg('${c.name}')">Message</button>
-        ${isOwner && c.email !== OWNER_EMAIL ? `<button class="btn btn-green" onclick="sendAdminInvite('${c.email}','${c.name}')">Make Admin</button>` : ''}
-      </div>
-    </div>
-    <div class="section-title" style="margin:8px 0;">Channel Uploads (GitHub Linked)</div>
-    ${chApps.length ? chApps.map(a => appCardHTML(a)).join("") : '<div style="font-size:12px;color:var(--text-muted);">No uploads listed yet.</div>'}
-  `;
-  document.getElementById("channelModal").classList.add("open");
-}
+      </section>
 
-/* AUTH & OWNER OTP */
-function openAuthModal() {
-  const body = document.getElementById("authBody");
-  if (state.user) {
-    const ch = state.channels.find(c => c.email === state.user.email);
-    body.innerHTML = `
-      <div class="card">
-        <div style="font-weight:700;">${state.user.name}</div>
-        <div style="font-size:12px;color:var(--text-muted);">${state.user.email} &bull; Role: <strong>${state.user.role}</strong></div>
-        ${ch ? `<div style="font-size:11.5px;color:var(--accent-light);margin-top:6px;">${fmtCount(ch.followers)} followers &bull; ${ch.followingCount || 0} following &bull; ${getUploadCountFor(ch.email)} uploads</div>` : ''}
-      </div>
-      <button class="btn btn-danger btn-full" onclick="logout()">Sign Out</button>
-    `;
-  } else {
-    body.innerHTML = `
-      <label class="label">Google Email</label>
-      <input class="input" id="loginEmail" placeholder="name@gmail.com" />
-      <label class="label">Display Name</label>
-      <input class="input" id="loginName" placeholder="Your name" />
-      <div id="otpBox" style="display:none;">
-        <label class="label">5-Digit Owner Verification Code</label>
-        <input class="input" id="otpInput" placeholder="Enter 5-digit code" maxlength="5" />
-        <p style="font-size:11px;color:var(--accent-light);margin-bottom:8px;" id="otpHint"></p>
-      </div>
-      <button class="btn btn-copper btn-full" onclick="handleLogin()">Continue with Google</button>
-      <p style="font-size:10.5px;color:var(--text-dim);margin-top:10px;line-height:1.4;">
-        Owner Gmail (${OWNER_EMAIL}) automatically opens the official WELL ROXX GAMING channel (100K followers, 349 following) without needing channel creation.
-      </p>
-    `;
-  }
-  document.getElementById("authModal").classList.add("open");
-}
-
-function handleLogin() {
-  const email = (document.getElementById("loginEmail").value || "").trim().toLowerCase();
-  const name = (document.getElementById("loginName").value || "WELL ROXX GAMING").trim();
-  if (!email || !email.includes("@")) return toast("Enter a valid Gmail address");
-
-  if (email === OWNER_EMAIL) {
-    const otpBox = document.getElementById("otpBox");
-    if (otpBox.style.display === "none") {
-      state.pendingOwnerOtp = String(Math.floor(10000 + Math.random() * 90000));
-      otpBox.style.display = "block";
-      document.getElementById("otpHint").textContent = "Verification Code: " + state.pendingOwnerOtp;
-      toast("Owner Gmail detected! Enter 5-digit code.");
-      return;
-    }
-    const entered = (document.getElementById("otpInput").value || "").trim();
-    if (entered !== state.pendingOwnerOtp) return toast("Invalid 5-digit code");
-    // Ensure Owner channel always exists with 100K followers & 349 following
-    let ownerCh = state.channels.find(c => c.email === OWNER_EMAIL);
-    if (!ownerCh) {
-      ownerCh = {
-        id: "ch1", name: "WELL ROXX GAMING", handle: "@wellroxx", email: OWNER_EMAIL,
-        verified: true, role: "Owner", bio: "Official WellROXX Store channel — Linux ISO & Android TV launcher builds.",
-        youtubeUrl: "https://www.youtube.com", isLive: true,
-        followers: 100000, followingCount: 349, following: false
-      };
-      state.channels.unshift(ownerCh);
-    }
-    state.user = {
-      email, name: ownerCh.name, role: "owner", hasChannel: true,
-      channelName: ownerCh.name, handle: ownerCh.handle, bio: ownerCh.bio
-    };
-    state.ownerVerified = true;
-    state.pendingOwnerOtp = null;
-    saveState(); updateHeader(); closeModal("authModal");
-    toast("Owner verified — Official channel active!");
-    switchView(document.querySelector(".nav-item.active, .sidebar-btn.active").dataset.view);
-    return;
-  }
-
-  const activeAdmin = state.admins.find(a => a.email === email && a.status === "active");
-  const existingCh = state.channels.find(c => c.email === email);
-  state.user = {
-    email,
-    name: existingCh ? existingCh.name : name,
-    role: activeAdmin ? "admin" : (existingCh ? "dev" : "user"),
-    hasChannel: !!existingCh,
-    channelName: existingCh ? existingCh.name : "",
-    handle: existingCh ? existingCh.handle : "",
-    bio: existingCh ? existingCh.bio : ""
-  };
-  saveState(); updateHeader(); closeModal("authModal");
-  checkAdminInvitePopup();
-  toast("Signed in as " + state.user.role);
-  switchView(document.querySelector(".nav-item.active, .sidebar-btn.active").dataset.view);
-}
-function logout() {
-  state.user = null;
-  state.ownerVerified = false;
-  saveState(); updateHeader(); closeModal("authModal");
-  toast("Signed out (data preserved)");
-  switchView("home");
-}
-
-/* ADMIN INVITE FLOW */
-function sendAdminInvite(email, name) {
-  const pin = String(Math.floor(1000 + Math.random() * 9000));
-  if (state.admins.length >= 50) return toast("Max 50 admin slots reached");
-  const existing = state.admins.find(a => a.email === email);
-  if (existing) { existing.pin = pin; existing.status = "invited"; }
-  else state.admins.push({ email, name, pin, status: "invited" });
-  saveState();
-  toast(`Admin invite sent to ${email} (PIN: ${pin})`);
-}
-function checkAdminInvitePopup() {
-  if (!state.user) return;
-  const inv = state.admins.find(a => a.email === state.user.email && a.status === "invited");
-  if (inv) {
-    document.getElementById("adminVerifyStep").style.display = "none";
-    document.getElementById("adminChoiceBtns").style.display = "flex";
-    document.getElementById("adminReqModal").classList.add("open");
-  }
-}
-function showAdminVerifyStep() {
-  document.getElementById("adminChoiceBtns").style.display = "none";
-  document.getElementById("adminVerifyStep").style.display = "block";
-}
-function declineAdminInvite() {
-  state.admins = state.admins.filter(a => a.email !== state.user.email);
-  saveState(); closeModal("adminReqModal"); toast("Invite declined.");
-}
-function confirmAdminInvite() {
-  const g = (document.getElementById("reqGmailInput").value || "").trim().toLowerCase();
-  const p = (document.getElementById("reqPinInput").value || "").trim();
-  const inv = state.admins.find(a => a.email === state.user.email && a.status === "invited");
-  if (!inv || g !== inv.email || p !== inv.pin) return toast("Gmail or PIN does not match Owner's invite");
-  inv.status = "active";
-  state.user.role = "admin";
-  saveState(); updateHeader(); closeModal("adminReqModal");
-  toast("Admin role activated!");
-}
-
-/* STUDIO */
-function renderStudio() {
-  const gate = document.getElementById("studioGate");
-  const content = document.getElementById("studioContent");
-  if (!state.user) {
-    gate.style.display = "block"; content.style.display = "none";
-    gate.innerHTML = `
-      <div class="card card-copper" style="text-align:center;">
-        <h3 style="margin-bottom:8px;">Sign in to access Studio</h3>
-        <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Guest users can browse only. Sign in with Google to create a channel or manage content.</p>
-        <button class="btn btn-copper" onclick="openAuthModal()">Google Sign-In</button>
-      </div>`;
-    return;
-  }
-  if (!state.user.hasChannel && state.user.role !== "owner") {
-    gate.style.display = "block"; content.style.display = "none";
-    gate.innerHTML = `
-      <div class="card">
-        <h3 style="margin-bottom:6px;">Create Your Developer Channel</h3>
-        <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:12px;">Developer slots: ${state.channels.length} / ${MAX_DEVS}. Create a channel to list your GitHub apps &amp; upload banners (max 1 MB each).</p>
-        <label class="label">Channel Name</label>
-        <input class="input" id="newChName" placeholder="e.g. PixelCraft Studio" />
-        <label class="label">Handle</label>
-        <input class="input" id="newChHandle" placeholder="@pixelcraft" />
-        <label class="label">Bio</label>
-        <textarea class="textarea" id="newChBio" rows="2" placeholder="What games/tools do you build?"></textarea>
-        <button class="btn btn-copper btn-full" onclick="createChannel()">Create Channel</button>
-      </div>`;
-    return;
-  }
-  gate.style.display = "none"; content.style.display = "block";
-  const tabs = [
-    { id: "upload", label: "Apps & Photos" },
-    { id: "profile", label: "Profile" },
-    { id: "live", label: "Live (Soon)" }
-  ];
-  if (state.user.role === "owner") tabs.push({ id: "owner", label: "Owner Panel" });
-  if (!tabs.find(t => t.id === state.studioTab)) state.studioTab = tabs[0].id;
-
-  document.getElementById("studioTabs").innerHTML = tabs.map(t =>
-    `<button class="sub-tab ${state.studioTab === t.id ? 'active' : ''}" onclick="state.studioTab='${t.id}';renderStudio()">${t.label}</button>`
-  ).join("");
-  renderStudioBody();
-}
-
-function createChannel() {
-  if (state.channels.length >= MAX_DEVS) return toast("Developer limit (100) reached");
-  const name = (document.getElementById("newChName").value || "").trim();
-  const handle = (document.getElementById("newChHandle").value || "@dev").trim();
-  const bio = (document.getElementById("newChBio").value || "Indie Developer").trim();
-  if (!name) return toast("Enter a channel name");
-  state.channels.push({
-    id: "ch" + Date.now(), name, handle, email: state.user.email,
-    verified: false, role: "Developer", bio, youtubeUrl: "https://www.youtube.com",
-    isLive: false, followers: 1, followingCount: 0, following: false
-  });
-  state.user.hasChannel = true;
-  state.user.channelName = name;
-  state.user.handle = handle;
-  state.user.bio = bio;
-  if (state.user.role === "user") state.user.role = "dev";
-  saveState(); updateHeader(); renderStudio(); toast("Channel created!");
-}
-
-function renderStudioBody() {
-  const body = document.getElementById("studioBody");
-  const myCh = state.channels.find(c => c.email === state.user.email) || { followers: 0, followingCount: 0 };
-  const myUploads = getUploadCountFor(state.user.email);
-  const myPhotos = getPhotoCountFor(state.user.email);
-
-  if (state.studioTab === "upload") {
-    body.innerHTML = `
-      <div class="card">
-        <div class="section-title" style="margin-bottom:8px;">List App via GitHub Link + 3 Banners</div>
-        <label class="label">App / Photo Title</label>
-        <input class="input" id="upAppName" placeholder="App, Game or Photo Title" />
-        <label class="label">Category</label>
-        <select class="select" id="upAppCat">
-          <option>Games</option><option>Tools</option><option>ISO</option><option>Photos</option>
-        </select>
-        <label class="label">Official GitHub Link (Hidden behind Install button)</label>
-        <input class="input" id="upAppGh" placeholder="https://github.com/username/repo" />
-        <label class="label">Short Description</label>
-        <textarea class="textarea" id="upAppDesc" rows="2" placeholder="Describe your release..."></textarea>
-        <label class="label">Upload Banners / Photos (Max 1 MB each, 3 MB total)</label>
-        <input class="input" type="file" accept="image/*" multiple onchange="validateBannerFiles(this)" />
-        <button class="btn btn-copper btn-full" onclick="publishApp()">Publish to Store</button>
-      </div>
-      <div class="soon-wrap">
-        <div class="soon-overlay">
-          <span class="section-title" style="font-size:12.5px;">Direct File Uploads (APK / ISO / Source)</span>
-          <span class="badge-soon">Coming Soon</span>
-        </div>
-        <div class="disabled-box">
-          <input class="input" type="file" disabled />
-          <p style="font-size:11px;color:var(--text-muted);">Disabled due to cloud storage limits. Use GitHub Releases link above.</p>
-        </div>
-      </div>
-    `;
-  } else if (state.studioTab === "profile") {
-    body.innerHTML = `
-      <div class="stats-grid">
-        <div class="stat-card"><div class="stat-val">${fmtCount(myCh.followers)}</div><div class="stat-lbl">Followers</div></div>
-        <div class="stat-card"><div class="stat-val">${myCh.followingCount || 0}</div><div class="stat-lbl">Following</div></div>
-        <div class="stat-card"><div class="stat-val">${myUploads}</div><div class="stat-lbl">Total Uploads</div></div>
-        <div class="stat-card"><div class="stat-val">${myPhotos}</div><div class="stat-lbl">Photos Uploaded</div></div>
-      </div>
-      <div class="card">
-        <div class="section-title" style="margin-bottom:8px;">Channel Profile</div>
-        <label class="label">Channel Name</label>
-        <input class="input" id="profName" value="${state.user.channelName || state.user.name}" />
-        <label class="label">Bio</label>
-        <textarea class="textarea" id="profBio" rows="2">${state.user.bio || ''}</textarea>
-        <label class="label">Avatar / Banner Photo (Max 1 MB)</label>
-        <input class="input" type="file" accept="image/*" onchange="validateBannerFiles(this, 1)" />
-        <button class="btn btn-copper btn-full" onclick="saveProfile()">Save Profile</button>
-      </div>
-    `;
-  } else if (state.studioTab === "live") {
-    body.innerHTML = `
-      <div class="soon-wrap">
-        <div class="soon-overlay">
-          <span class="section-title">Live Stream Key (RTMP)</span>
-          <span class="badge-soon">Coming Soon</span>
-        </div>
-        <div class="disabled-box">
-          <input class="input" value="rtmp://live.wellroxx.store/app/••••-••••" disabled />
-          <button class="btn btn-outline btn-full" disabled>Copy Stream Key</button>
-        </div>
-      </div>
-      <div class="card">
-        <p style="font-size:12px;color:var(--text-muted);">Live status on the Home screen links out directly to your YouTube Live channel.</p>
-      </div>
-    `;
-  } else if (state.studioTab === "owner") {
-    body.innerHTML = `
-      <div class="stats-grid">
-        <div class="stat-card"><div class="stat-val">${state.apps.length}</div><div class="stat-lbl">Total Store Uploads</div></div>
-        <div class="stat-card"><div class="stat-val">${state.channels.length}/${MAX_DEVS}</div><div class="stat-lbl">Developers</div></div>
-        <div class="stat-card"><div class="stat-val">${state.admins.length}/50</div><div class="stat-lbl">Admins</div></div>
-        <div class="stat-card"><div class="stat-val">${state.reports.length}</div><div class="stat-lbl">Reports</div></div>
-      </div>
-      <div class="card">
-        <div class="section-title" style="margin-bottom:8px;">Upload Site Logo (Max 1 MB)</div>
-        <input class="input" type="file" accept="image/*" onchange="uploadSiteLogo(this)" />
-        <p style="font-size:11px;color:var(--text-muted);">Updates the WellROXX Store logo in the top header across Desktop &amp; Mobile.</p>
-      </div>
-      <div class="card">
-        <div class="section-title" style="margin-bottom:8px;">Global Broadcast Alert</div>
-        <input class="input" id="ownerAlertTxt" placeholder="Send alert to all users..." />
-        <button class="btn btn-copper btn-full" onclick="sendBroadcast()">Send Alert</button>
-      </div>
-      <div class="card">
-        <div class="section-title" style="margin-bottom:8px;">Manage Admins (50+ Slots)</div>
-        <input class="input" id="addAdminEmail" placeholder="Admin Gmail" />
-        <input class="input" id="addAdminPin" placeholder="Set PIN (e.g. 4821)" />
-        <button class="btn btn-green btn-full" onclick="ownerAddAdmin()">Send Admin Invite</button>
-        <div style="margin-top:10px;">
-          ${state.admins.map(a => `
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:11.5px;">
-              <span>${a.email} (${a.status})</span>
-              <button class="btn btn-danger" style="padding:4px 8px;font-size:10px;" onclick="removeAdmin('${a.email}')">Remove</button>
+      <!-- PROFILE -->
+      <section class="section" id="tab-profile">
+        <div class="card">
+          <div class="row">
+            <div>
+              <div class="sec-title" id="profileName">Guest Creator</div>
+              <div class="muted" id="profileEmail">Not signed in with Google</div>
             </div>
-          `).join("") || '<div style="font-size:11px;color:var(--text-dim);">No admins added yet.</div>'}
+            <button class="btn" onclick="openGoogleModal()">Google Account &amp; Drive</button>
+          </div>
+          <div class="grid-2">
+            <input id="linkLabel" placeholder="Link Title (e.g., YouTube)" />
+            <input id="linkUrl" placeholder="https://..." />
+          </div>
+          <button class="btn" onclick="addProfileLink()">Add Link</button>
+          <div id="profileLinks"></div>
         </div>
+      </section>
+
+      <!-- OWNER (STRICTLY HIDDEN UNTIL OWNER GMAIL + PIN MATCH) -->
+      <section class="section" id="tab-owner">
+        <div class="card">
+          <div class="row">
+            <span class="sec-title">Owner Control Panel</span>
+            <button class="btn danger" onclick="logoutOwner()">Lock Owner Panel</button>
+          </div>
+          <div class="grid-2">
+            <input id="ownerEmailCfg" placeholder="Authorized Owner Gmail" />
+            <input id="oauthClientId" placeholder="Google OAuth 2.0 Client ID (GIS)" />
+          </div>
+          <div class="grid-2">
+            <input id="pool1Url" placeholder="Drive Pool 1 (15 GB) Folder/ID" />
+            <input id="pool2Url" placeholder="Drive Pool 2 (15 GB) Folder/ID" />
+          </div>
+          <div class="row">
+            <button class="btn primary" onclick="saveOwnerConfig()">Save Owner &amp; Pool Config</button>
+            <button class="btn" onclick="purgeExpired()">Purge Expired (30d)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">AI Security Blocks Log</div>
+          <div id="securityLog" class="muted">No blocked files yet.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav"></nav>
+
+  <!-- YOUTUBE LIVE WATCH MODAL -->
+  <div class="modal-backdrop" id="ytModal">
+    <div class="card modal">
+      <div class="row">
+        <span class="sec-title" id="ytModalTitle">YouTube Live</span>
+        <button class="btn" onclick="closeYtModal()">Close</button>
       </div>
-      <div class="card">
-        <div class="section-title" style="margin-bottom:8px;">Data Backup &amp; Restore</div>
-        <button class="btn btn-outline btn-full" style="margin-bottom:8px;" onclick="exportBackup()">Download JSON Backup</button>
-        <input class="input" type="file" accept=".json" onchange="importBackup(this)" />
+      <div id="ytModalBody"></div>
+    </div>
+  </div>
+
+  <!-- GOOGLE SIGN-IN & DRIVE MODAL -->
+  <div class="modal-backdrop" id="googleModal">
+    <div class="card modal">
+      <div class="row">
+        <span class="sec-title">Google Sign-In &amp; Drive</span>
+        <button class="btn" onclick="closeModal('googleModal')">Close</button>
       </div>
-      <div class="card">
-        <div class="section-title" style="margin-bottom:8px;">Reports</div>
-        ${state.reports.map(r => `<div style="font-size:11.5px;padding:6px 0;border-bottom:1px solid var(--border);"><strong>${r.target}:</strong> ${r.ml}</div>`).join("")}
+      <p class="muted">Sign in with your Google email and link your personal Google Drive file/folder for direct downloads.</p>
+      <input id="demoGoogleEmail" type="email" placeholder="Your Google Gmail address" />
+      <input id="devDriveLink" placeholder="Developer Google Drive File/Folder Link" />
+      <button class="btn primary" onclick="saveGoogleSession()">Save Google Session</button>
+    </div>
+  </div>
+
+  <!-- OWNER GMAIL + PIN MODAL -->
+  <div class="modal-backdrop" id="ownerModal">
+    <div class="card modal">
+      <div class="row">
+        <span class="sec-title">Owner Verification</span>
+        <button class="btn" onclick="closeModal('ownerModal')">Close</button>
       </div>
-    `;
-  }
-}
-
-function validateBannerFiles(input, maxCount = 3) {
-  const files = Array.from(input.files || []);
-  if (files.length > maxCount) { toast(`Max ${maxCount} images allowed`); input.value = ""; return; }
-  let total = 0;
-  for (const f of files) {
-    if (f.size > 1024 * 1024) { toast(`${f.name} exceeds 1 MB limit`); input.value = ""; return; }
-    total += f.size;
-  }
-  if (total > 3 * 1024 * 1024) { toast("Total image size exceeds 3 MB"); input.value = ""; return; }
-  toast(`${files.length} image(s) accepted`);
-}
-
-function publishApp() {
-  const name = (document.getElementById("upAppName").value || "").trim();
-  const cat = document.getElementById("upAppCat").value;
-  const gh = (document.getElementById("upAppGh").value || "").trim();
-  const desc = (document.getElementById("upAppDesc").value || "Official GitHub release.").trim();
-  if (!name || !gh) return toast("Enter App Name and GitHub Link");
-  state.apps.unshift({
-    id: "app" + Date.now(), name, cat, author: state.user.channelName || state.user.name,
-    authorEmail: state.user.email, assured: state.user.role === "owner", logo: name[0].toUpperCase(),
-    desc, githubUrl: gh, banners: ["Banner 1", "Banner 2", "Banner 3"]
-  });
-  saveState(); toast("Published! Upload count updated.");
-  document.getElementById("upAppName").value = "";
-  document.getElementById("upAppGh").value = "";
-  document.getElementById("upAppDesc").value = "";
-}
-function saveProfile() {
-  state.user.channelName = document.getElementById("profName").value.trim() || state.user.name;
-  state.user.bio = document.getElementById("profBio").value.trim();
-  const ch = state.channels.find(c => c.email === state.user.email);
-  if (ch) { ch.name = state.user.channelName; ch.bio = state.user.bio; }
-  saveState(); toast("Profile saved!");
-}
-function sendBroadcast() {
-  const t = (document.getElementById("ownerAlertTxt").value || "").trim();
-  if (!t) return;
-  state.notifications.unshift({ id: Date.now(), title: "Owner Alert", body: t, type: "alert" });
-  saveState(); document.getElementById("ownerAlertTxt").value = ""; toast("Alert broadcast sent");
-}
-function ownerAddAdmin() {
-  const email = (document.getElementById("addAdminEmail").value || "").trim().toLowerCase();
-  const pin = (document.getElementById("addAdminPin").value || "").trim();
-  if (!email || !pin) return toast("Enter Gmail & PIN");
-  const existing = state.admins.find(a => a.email === email);
-  if (existing) { existing.pin = pin; existing.status = "invited"; }
-  else state.admins.push({ email, name: email.split("@")[0], pin, status: "invited" });
-  saveState(); renderStudioBody(); toast("Admin invite created");
-}
-function removeAdmin(email) {
-  state.admins = state.admins.filter(a => a.email !== email);
-  saveState(); renderStudioBody(); toast("Admin removed");
-}
-function exportBackup() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "wellroxx-backup.json";
-  a.click();
-  toast("Backup downloaded");
-}
-function importBackup(input) {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try {
-      state = Object.assign(state, JSON.parse(r.result));
-      saveState(); updateHeader(); renderStudio(); toast("Backup restored!");
-    } catch (e) { toast("Invalid JSON file"); }
-  };
-  r.readAsText(file);
-}
-
-/* MODALS */
-function openNotifModal() {
-  document.getElementById("notifBody").innerHTML = state.notifications.map(n => `
-    <div class="card" style="margin-bottom:8px;">
-      <div style="font-size:12.5px;font-weight:700;color:var(--accent-light);">${n.title}</div>
-      <div style="font-size:12px;color:#d4d4d8;margin-top:3px;">${n.body}</div>
+      <p class="muted" id="ownerGateHint">Sign in with the authorized Owner Gmail first, then enter the Owner PIN.</p>
+      <input id="ownerPinInput" type="password" placeholder="Enter Owner PIN" />
+      <button class="btn primary" onclick="verifyOwnerPin()">Verify &amp; Unlock</button>
     </div>
-  `).join("");
-  document.getElementById("notifModal").classList.add("open");
-}
-function openInboxModal() {
-  if (!requireAuth("use Direct Messages")) return;
-  document.getElementById("inboxBody").innerHTML = `
-    <div style="margin-bottom:10px;">
-      ${state.messages.map(m => `<div class="chat-msg" style="margin-bottom:6px;"><strong>${m.from}:</strong> ${m.text}</div>`).join("")}
-    </div>
-    <div class="chat-composer">
-      <input class="input" id="dmInput" placeholder="Write a direct message..." />
-      <button class="btn btn-copper" onclick="sendDM()">Send</button>
-    </div>
-  `;
-  document.getElementById("inboxModal").classList.add("open");
-}
-function openDirectMsg(targetName) {
-  closeModal("channelModal");
-  openInboxModal();
-  setTimeout(() => {
-    const inp = document.getElementById("dmInput");
-    if (inp) inp.value = `@${targetName} `;
-  }, 80);
-}
-function sendDM() {
-  const inp = document.getElementById("dmInput");
-  if (!inp || !inp.value.trim()) return;
-  state.messages.push({ id: Date.now(), from: state.user.channelName || state.user.name, to: "all", text: inp.value.trim() });
-  saveState(); openInboxModal(); toast("Message sent");
-}
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+  </div>
 
-// Init
-updateHeader();
-renderHome();
-</script>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "wellroxx_store_v3";
+    const MAX_BYTES = 20 * 1024 * 1024;
+    const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+    const OWNER_PIN = "1234";
+
+    const DEFAULT_STATE = {
+      activeTab: "home",
+      activeCategory: "All",
+      ownerUnlocked: false,
+      visits: 0,
+      dwellSeconds: 0,
+      downloads: 0,
+      githubRedirects: 0,
+      peakHour: "20:00",
+      googleSession: { email: "", driveLink: "" },
+      ownerConfig: { ownerEmail: "", pool1: "", pool2: "", clientId: "" },
+      profileLinks: [],
+      blockedLogs: [],
+      channels: [
+        { id: "c1", name: "WELL ROXX GAMING", live: true, visits: 420, ytUrl: "https://www.youtube.com/live" },
+        { id: "c2", name: "Arkin Dev", live: true, visits: 215, ytUrl: "https://www.youtube.com/live" },
+        { id: "c3", name: "Creator Stream (Soon)", live: false, visits: 90, ytUrl: "" }
+      ],
+      apps: [
+        { id: "a1", name: "WellROXX Linux ISO", category: "ISO / OS", storage: "byo", url: "https://github.com", sizeMB: 18.4, expiresAt: null, downloads: 84 }
+      ],
+      posts: []
+    };
+
+    let state = loadState();
+    let pendingApk = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          ownerConfig: { ...DEFAULT_STATE.ownerConfig, ...(parsed.ownerConfig || {}) },
+          googleSession: { ...DEFAULT_STATE.googleSession, ...(parsed.googleSession || {}) }
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function extractYtId(url) {
+      if (!url) return "";
+      const s = url.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+      const m = s.match(/(?:v=|youtu\.be\/|live\/|embed\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    function openYtChannel(id) {
+      const ch = state.channels.find(c => c.id === id);
+      if (!ch) return;
+      ch.visits += 1;
+      saveState();
+      renderChannels();
+
+      document.getElementById("ytModalTitle").textContent = ch.name;
+      const vidId = extractYtId(ch.ytUrl);
+      const body = document.getElementById("ytModalBody");
+
+      if (!ch.live) {
+        body.innerHTML = `<div class="muted">This stream is currently offline / Live (Soon).</div>`;
+      } else if (vidId) {
+        body.innerHTML = `
+          <iframe class="yt-frame" src="https://www.youtube.com/embed/${vidId}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <a class="btn primary" style="display:inline-block;margin-top:8px;text-decoration:none" href="https://www.youtube.com/watch?v=${vidId}" target="_blank" rel="noopener">Open on YouTube</a>
+        `;
+      } else {
+        const safeUrl = ch.ytUrl || "https://www.youtube.com/live";
+        body.innerHTML = `
+          <div class="muted">Live channel link is ready. Tap below to open the live stream on YouTube.</div>
+          <a class="btn primary" style="display:inline-block;margin-top:8px;text-decoration:none" href="${safeUrl}" target="_blank" rel="noopener">Watch Live on YouTube</a>
+        `;
+      }
+      document.getElementById("ytModal").classList.add("open");
+    }
+
+    function closeYtModal() {
+      document.getElementById("ytModalBody").innerHTML = "";
+      closeModal("ytModal");
+    }
+
+    function addYouTubeChannel() {
+      const name = document.getElementById("ytChanName").value.trim();
+      const ytUrl = document.getElementById("ytChanUrl").value.trim();
+      const live = document.getElementById("ytChanStatus").value === "live";
+      if (!name) return toast("Enter channel name");
+      state.channels.unshift({ id: "c_" + Date.now(), name, ytUrl, live, visits: 0 });
+      document.getElementById("ytChanName").value = "";
+      document.getElementById("ytChanUrl").value = "";
+      saveState();
+      renderAll();
+      toast("YouTube Live channel saved");
+    }
+
+    function purgeExpired() {
+      const now = Date.now();
+      const beforePosts = state.posts.length;
+      state.posts = state.posts.filter(p => !p.expiresAt || p.expiresAt > now);
+      state.apps = state.apps.filter(a => a.storage === "byo" || !a.expiresAt || a.expiresAt > now);
+      saveState();
+      renderAll();
+      toast(`Purged ${beforePosts - state.posts.length} expired post(s)`);
+    }
+
+    function isAuthorizedOwnerEmail() {
+      const cur = (state.googleSession.email || "").trim().toLowerCase();
+      const target = (state.ownerConfig.ownerEmail || "").trim().toLowerCase();
+      if (!cur) return false;
+      if (!target) return true; // first-time setup binds current signed-in Gmail on correct PIN
+      return cur === target;
+    }
+
+    function buildNav() {
+      const items = [
+        { id: "home", label: "Home" },
+        { id: "channels", label: "Channels" },
+        { id: "studio", label: "Studio" },
+        { id: "profile", label: "Profile" }
+      ];
+      if (state.ownerUnlocked && isAuthorizedOwnerEmail()) {
+        items.splice(2, 0, { id: "owner", label: "Owner" });
+      }
+      const html = items.map(i =>
+        `<button class="nav-btn ${state.activeTab === i.id ? "active" : ""}" onclick="switchTab('${i.id}')">${i.label}</button>`
+      ).join("");
+      document.getElementById("sidebarNav").innerHTML = html;
+      document.getElementById("bottomNav").innerHTML = html;
+    }
+
+    function switchTab(tab) {
+      if (tab === "owner" && !(state.ownerUnlocked && isAuthorizedOwnerEmail())) {
+        openOwnerModal();
+        return;
+      }
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("tab-" + tab)?.classList.add("active");
+      buildNav();
+      renderAll();
+    }
+
+    function renderHome() {
+      const cats = ["All", "Games", "Tools", "ISO / OS", "Photos"];
+      document.getElementById("categoryRow").innerHTML = cats.map(c =>
+        `<button class="cat ${state.activeCategory === c ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
+
+      document.getElementById("liveRow").innerHTML = state.channels.map(ch => `
+        <div class="live-item ${ch.live ? "" : "greyed"}" onclick="openYtChannel('${ch.id}')">
+          <div class="live-ring">${ch.name[0]}<span class="live-tag">${ch.live ? "LIVE" : "SOON"}</span></div>
+          <span class="muted">${ch.name.split(" ")[0]}</span>
+        </div>
+      `).join("");
+
+      const q = (document.getElementById("searchInput").value || "").toLowerCase();
+      const filtered = state.apps.filter(a =>
+        (state.activeCategory === "All" || a.category === state.activeCategory) &&
+        (!q || a.name.toLowerCase().includes(q))
+      );
+      document.getElementById("appCountLabel").textContent = `${filtered.length} items`;
+      document.getElementById("appsList").innerHTML = filtered.map(a => `
+        <div class="card">
+          <div class="row"><strong>${a.name}</strong><span class="badge">${a.storage === "byo" ? "Drive" : "30d Pool"}</span></div>
+          <div class="muted">${a.category} &bull; ${a.sizeMB} MB &bull; ${a.downloads} downloads</div>
+          <button class="btn primary" onclick="trackDownload('${a.id}')">Download</button>
+        </div>
+      `).join("") || `<div class="muted">No builds found.</div>`;
+
+      document.getElementById("postsList").innerHTML = state.posts.map(p => {
+        const daysLeft = Math.max(0, Math.ceil((p.expiresAt - Date.now()) / 86400000));
+        return `
+          <div class="card">
+            <div class="row"><strong>${p.type.toUpperCase()} Ad</strong><span class="badge warn">${daysLeft}d left</span></div>
+            <div class="muted">${p.caption || "Sponsored asset"} (${p.sizeMB} MB)</div>
+          </div>
+        `;
+      }).join("") || `<div class="muted">No active 30-day ads.</div>`;
+    }
+
+    function setCat(c) { state.activeCategory = c; saveState(); renderHome(); }
+
+    function trackDownload(id) {
+      const app = state.apps.find(x => x.id === id);
+      if (!app) return;
+      app.downloads += 1;
+      state.downloads += 1;
+      state.githubRedirects += 1;
+      state.peakHour = new Date().getHours().toString().padStart(2, "0") + ":00";
+      saveState();
+      renderAll();
+      if (app.url) window.open(app.url, "_blank", "noopener");
+      toast("Download tracked");
+    }
+
+    function scanApkFile(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      if (file.size > MAX_BYTES) {
+        blockFile(file.name, "Exceeds strict 20 MB limit");
+        input.value = "";
+        return;
+      }
+      const lower = file.name.toLowerCase();
+      if (["hack", "cheat", "crack", "stealer", "trojan"].some(k => lower.includes(k))) {
+        blockFile(file.name, "AI heuristic flagged suspicious APK signature");
+        input.value = "";
+        return;
+      }
+      pendingApk = { name: file.name, sizeMB: +(file.size / 1048576).toFixed(2) };
+      document.getElementById("apkScanStatus").textContent = `AI Scan Passed: ${file.name} (${pendingApk.sizeMB} MB)`;
+    }
+
+    function blockFile(name, reason) {
+      state.blockedLogs.unshift({ name, reason, at: new Date().toLocaleString() });
+      saveState();
+      renderOwner();
+      document.getElementById("apkScanStatus").textContent = `Blocked: ${reason}`;
+      toast(`Blocked: ${reason}`);
+    }
+
+    function publishApp() {
+      const name = document.getElementById("appName").value.trim();
+      if (!name) return toast("Enter app title");
+      const storage = document.getElementById("appStorageMode").value;
+      const url = document.getElementById("appByoUrl").value.trim() || state.googleSession.driveLink || "https://github.com";
+      state.apps.unshift({
+        id: "a_" + Date.now(),
+        name,
+        category: document.getElementById("appCategory").value,
+        storage,
+        url,
+        sizeMB: pendingApk ? pendingApk.sizeMB : 12.0,
+        expiresAt: storage === "pool" ? Date.now() + THIRTY_DAYS_MS : null,
+        downloads: 0
+      });
+      pendingApk = null;
+      document.getElementById("appName").value = "";
+      document.getElementById("appFileInput").value = "";
+      saveState();
+      renderAll();
+      toast("Build published");
+    }
+
+    function publishPost() {
+      const file = document.getElementById("postFileInput").files?.[0];
+      if (!file) return toast("Choose a photo or video");
+      if (file.size > MAX_BYTES) return toast("File exceeds 20 MB limit");
+      state.posts.unshift({
+        id: "p_" + Date.now(),
+        type: file.type.startsWith("video/") ? "video" : "photo",
+        caption: document.getElementById("postCaption").value.trim(),
+        sizeMB: +(file.size / 1048576).toFixed(2),
+        expiresAt: Date.now() + THIRTY_DAYS_MS
+      });
+      document.getElementById("postCaption").value = "";
+      document.getElementById("postFileInput").value = "";
+      saveState();
+      renderAll();
+      toast("30-day ad published");
+    }
+
+    function renderAnalytics() {
+      document.getElementById("analyticsGrid").innerHTML = `
+        <div class="card"><span class="muted">Total Visits</span><strong>${state.visits}</strong></div>
+        <div class="card"><span class="muted">Dwell Time</span><strong>${state.dwellSeconds}s</strong></div>
+        <div class="card"><span class="muted">Downloads</span><strong>${state.downloads}</strong></div>
+        <div class="card"><span class="muted">GitHub Redirects / Peak</span><strong>${state.githubRedirects} &bull; ${state.peakHour}</strong></div>
+      `;
+    }
+
+    function renderChannels() {
+      document.getElementById("channelsList").innerHTML = state.channels.map(c => `
+        <div class="card" style="${c.live ? "" : "opacity:0.55"}">
+          <div class="row">
+            <strong>${c.name}</strong>
+            <span class="badge ${c.live ? "" : "warn"}">${c.live ? "LIVE" : "SOON"}</span>
+          </div>
+          <span class="muted">Visits: ${c.visits}</span>
+          <button class="btn ${c.live ? "primary" : ""}" onclick="openYtChannel('${c.id}')">${c.live ? "Watch Live" : "Offline"}</button>
+        </div>
+      `).join("");
+    }
+
+    function renderProfile() {
+      const em = state.googleSession.email;
+      document.getElementById("profileName").textContent = em ? em.split("@")[0] : "Guest Creator";
+      document.getElementById("profileEmail").textContent = em || "Not signed in with Google";
+      document.getElementById("authChip").textContent = em ? "Google Linked" : "Sign in with Google";
+      document.getElementById("profileLinks").innerHTML = state.profileLinks.map(l =>
+        `<div class="muted"><a href="${l.url}" target="_blank" rel="noopener">${l.label}</a></div>`
+      ).join("");
+    }
+
+    function addProfileLink() {
+      const label = document.getElementById("linkLabel").value.trim();
+      const url = document.getElementById("linkUrl").value.trim();
+      if (!label || !url) return;
+      state.profileLinks.push({ label, url });
+      saveState();
+      renderProfile();
+    }
+
+    function renderOwner() {
+      document.getElementById("ownerEmailCfg").value = state.ownerConfig.ownerEmail || "";
+      document.getElementById("pool1Url").value = state.ownerConfig.pool1 || "";
+      document.getElementById("pool2Url").value = state.ownerConfig.pool2 || "";
+      document.getElementById("oauthClientId").value = state.ownerConfig.clientId || "";
+      document.getElementById("securityLog").innerHTML = state.blockedLogs.length
+        ? state.blockedLogs.map(b => `<div>${b.at} — <strong>${b.name}</strong>: ${b.reason}</div>`).join("")
+        : "No blocked files yet.";
+    }
+
+    function saveOwnerConfig() {
+      state.ownerConfig = {
+        ownerEmail: document.getElementById("ownerEmailCfg").value.trim().toLowerCase(),
+        pool1: document.getElementById("pool1Url").value.trim(),
+        pool2: document.getElementById("pool2Url").value.trim(),
+        clientId: document.getElementById("oauthClientId").value.trim()
+      };
+      saveState();
+      buildNav();
+      toast("Owner & Dual Drive 30GB config saved");
+    }
+
+    function openGoogleModal() {
+      document.getElementById("demoGoogleEmail").value = state.googleSession.email || "";
+      document.getElementById("devDriveLink").value = state.googleSession.driveLink || "";
+      document.getElementById("googleModal").classList.add("open");
+    }
+
+    function saveGoogleSession() {
+      const email = document.getElementById("demoGoogleEmail").value.trim().toLowerCase();
+      state.googleSession = {
+        email,
+        driveLink: document.getElementById("devDriveLink").value.trim()
+      };
+      if (!isAuthorizedOwnerEmail()) state.ownerUnlocked = false;
+      saveState();
+      closeModal("googleModal");
+      buildNav();
+      renderProfile();
+      toast("Google Drive session saved");
+    }
+
+    function openOwnerModal() {
+      const hint = document.getElementById("ownerGateHint");
+      if (!state.googleSession.email) {
+        hint.textContent = "Please sign in with the authorized Owner Gmail first.";
+      } else {
+        hint.textContent = `Verifying access for: ${state.googleSession.email}`;
+      }
+      document.getElementById("ownerPinInput").value = "";
+      document.getElementById("ownerModal").classList.add("open");
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function verifyOwnerPin() {
+      if (!state.googleSession.email) {
+        closeModal("ownerModal");
+        openGoogleModal();
+        return toast("Sign in with Gmail first");
+      }
+      if (!isAuthorizedOwnerEmail()) {
+        return toast("Access denied: Gmail not authorized");
+      }
+      if (document.getElementById("ownerPinInput").value !== OWNER_PIN) {
+        return toast("Invalid Owner PIN");
+      }
+      if (!state.ownerConfig.ownerEmail) {
+        state.ownerConfig.ownerEmail = state.googleSession.email.toLowerCase();
+      }
+      state.ownerUnlocked = true;
+      saveState();
+      closeModal("ownerModal");
+      switchTab("owner");
+      toast("Owner Panel unlocked");
+    }
+
+    function logoutOwner() {
+      state.ownerUnlocked = false;
+      saveState();
+      switchTab("home");
+      toast("Owner Panel locked");
+    }
+
+    function renderAll() {
+      document.getElementById("visitorChip").textContent = `${state.visits} Visits`;
+      renderHome();
+      renderChannels();
+      renderAnalytics();
+      renderProfile();
+      renderOwner();
+    }
+
+    state.visits += 1;
+    purgeExpired();
+    buildNav();
+    renderAll();
+    setInterval(() => { state.dwellSeconds += 1; saveState(); renderAnalytics(); }, 1000);
+  </script>
 </body>
 </html>
